@@ -142,7 +142,7 @@ a:hover {
 
 /* ---------- Unstyled lists (zero-width space keeps list semantics in Safari) ---------- */
 .nav-links,
-.certs,
+.creds,
 .hero-links,
 .timeline,
 .tags,
@@ -155,7 +155,7 @@ a:hover {
 }
 
 .nav-links > li::before,
-.certs > li::before,
+.creds > li::before,
 .hero-links > li::before,
 .timeline > li::before,
 .tags > li::before,
@@ -287,38 +287,27 @@ section[id] {
   line-height: 1.35;
 }
 
+.hero-open {
+  display: inline-block;
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
 .hero-note {
   max-width: var(--measure);
   color: var(--muted);
-}
-
-.certs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 2rem;
-  font-size: 0.875rem;
-}
-
-.certs a {
-  display: inline-block;
-  padding: 0.3rem 0.75rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: var(--card);
-  text-decoration: none;
-}
-
-.certs a:hover {
-  background: var(--accent-wash);
-  color: var(--accent-ink);
 }
 
 .hero-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.5rem;
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
 }
 
 /* ---------- Timeline ---------- */
@@ -567,7 +556,7 @@ section[id] {
   margin: 0;
 }
 
-.edu > li + li {
+.creds > li + li {
   margin-top: 1.5rem;
 }
 
@@ -575,8 +564,26 @@ section[id] {
   font-size: 1.25rem;
 }
 
-.edu p {
+.creds h3 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.edu p,
+.creds p {
   margin: 0.15rem 0 0;
+}
+
+.edu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem 3rem;
+}
+
+.edu .edu-roles {
+  max-width: var(--measure);
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
 }
 
 .muted {
