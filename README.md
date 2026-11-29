@@ -1,16 +1,30 @@
 # Kartik Karkera · Portfolio
 
-Personal portfolio of Kartik Karkera: experience, projects, and certifications.
+Personal portfolio of Kartik Karkera: experience, projects, skills, certifications and education.
 
 **Live:** https://kartik11082.github.io/Portfolio/
 
 ## Stack
 
-A single static, semantic HTML page (`index.html`) with one stylesheet (`src/styles.css`), built with Vite. No framework, no client-side rendering: all content is in the HTML.
+A single static, semantic HTML page (`index.html`) with one stylesheet (`src/styles.css`), built with Vite. No framework, no client-side rendering: all content is in the HTML. The Newsreader variable font is self-hosted through `@fontsource-variable/newsreader`. ESLint and Prettier handle linting and formatting.
 
 ## Notable details
 
-- **Analytics:** optional, cookie-free [Umami](https://umami.is/). Disabled unless `VITE_UMAMI_WEBSITE_ID` is set (see `.env.example`).
+- **Role filter:** the Projects and Skills sections share a filter for data engineering, backend engineering and applied data science. It can be preset with `?role=data-engineering`, `?role=backend` or `?role=applied-data-science`. The filter buttons only appear once JavaScript runs, so without it every project and skill stays visible.
+- **Analytics:** optional, cookie-free [Umami](https://umami.is/). Disabled unless `VITE_UMAMI_WEBSITE_ID` is set (see `.env.example`). Clicks are tracked with `data-umami-event` attributes in the markup.
+
+## Layout
+
+```
+index.html                 the whole page: experience, projects, skills, certifications, education, contact
+src/styles.css             all styles
+src/main.js                entry point; starts analytics and the role filter
+src/role-filter.js         project and skill filter
+src/analytics.js           loads Umami when a website ID is set
+src/assets/projects/       project cover illustrations (SVG)
+public/                    resume.pdf and og-image.png, copied as-is into the build
+.github/workflows/deploy.yml   GitHub Pages deploy
+```
 
 ## Run locally
 
@@ -19,4 +33,13 @@ npm install
 npm run dev
 ```
 
-`npm run build` outputs the static site to `dist/`. `npm run lint` runs ESLint.
+`npm run build` outputs the static site to `dist/`. `npm run preview` serves that build. `npm run lint` runs ESLint.
+
+To enable analytics locally, copy `.env.example` to `.env.local` and set `VITE_UMAMI_WEBSITE_ID=<your-umami-website-id>`. Analytics stays off in dev mode.
+
+## Deploy
+
+`.github/workflows/deploy.yml` runs on every push to `main` (or manually). It installs with `npm ci` on Node 24, runs `npm run build`, and publishes `dist/` to GitHub Pages.
+
+- `BASE_PATH` comes from the Pages configuration, so the build works under the `/Portfolio/` subpath. It defaults to `/` locally. To reproduce the Pages build: `BASE_PATH=/Portfolio/ npm run build`.
+- `VITE_UMAMI_WEBSITE_ID` is read from a repository secret of the same name.
