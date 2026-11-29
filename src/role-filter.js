@@ -1,5 +1,6 @@
-// Filters the project list by role (?role=data-engineering etc.).
-// Without JavaScript every project stays visible, so bots and ATS see the full list.
+// Role filter shared by the Projects and Skills sections (?role=data-engineering etc.).
+// The filter buttons start hidden and only appear once this script runs, so without
+// JavaScript every project and skill stays visible for bots and ATS parsers.
 
 const ROLE_LABELS = {
   "data-engineering": "data engineering",
@@ -8,55 +9,48 @@ const ROLE_LABELS = {
 };
 
 export function initRoleFilter() {
-  const section = document.getElementById("projects");
-  if (!section) return;
+  const bars = [...document.querySelectorAll(".role-filter")];
+  if (!bars.length) return;
 
-  const heading = section.querySelector("h2");
-  const status = section.querySelector(".filter-status");
-  const clear = section.querySelector(".filter-clear");
-  const items = [...section.querySelectorAll("[data-roles]")];
-  const moreTitle = section.querySelector(".more-title");
-  const moreItems = [...section.querySelectorAll(".more-list [data-roles]")];
+  const buttons = bars.flatMap((bar) => [...bar.querySelectorAll("[data-role-filter]")]);
+  const items = [...document.querySelectorAll("#projects [data-roles], #skills [data-roles]")];
+  const moreTitle = document.querySelector("#projects .more-title");
+  const moreItems = [...document.querySelectorAll("#projects .more-list [data-roles]")];
+  const status = document.querySelector(".filter-status");
 
-  function apply(role) {
+  function apply(role, announce) {
     const label = ROLE_LABELS[role];
-    let shown = 0;
+    const active = label ? role : "";
+    let projects = 0;
+    let skills = 0;
     for (const item of items) {
       const match = !label || item.dataset.roles.split(" ").includes(role);
       item.hidden = !match;
-      if (match) shown += 1;
+      if (match && item.closest("#projects")) projects += 1;
+      if (match && item.closest("#skills")) skills += 1;
     }
     if (moreTitle) moreTitle.hidden = moreItems.every((item) => item.hidden);
-    status.textContent = label
-      ? `Showing ${shown} ${shown === 1 ? "project" : "projects"} for ${label}.`
-      : "";
-    clear.hidden = !label;
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.roleFilter === active));
+    }
+    if (announce && status) {
+      status.textContent = label
+        ? `Showing ${projects} projects and ${skills} skill groups for ${label}.`
+        : "Showing all projects and skills.";
+    }
+    return active;
   }
 
-  function setUrl(role) {
-    const url = new URL(window.location.href);
-    if (role) url.searchParams.set("role", role);
-    else url.searchParams.delete("role");
-    url.hash = "projects";
-    history.replaceState(null, "", url);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const role = apply(button.dataset.roleFilter, true);
+      const url = new URL(window.location.href);
+      if (role) url.searchParams.set("role", role);
+      else url.searchParams.delete("role");
+      history.replaceState(null, "", url);
+    });
   }
 
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("[data-role-filter]");
-    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-    event.preventDefault();
-    const role = link.dataset.roleFilter;
-    apply(role);
-    setUrl(role);
-    section.scrollIntoView();
-    heading.focus({ preventScroll: true });
-  });
-
-  clear.addEventListener("click", () => {
-    apply(null);
-    setUrl(null);
-    heading.focus();
-  });
-
-  apply(new URLSearchParams(window.location.search).get("role"));
+  for (const bar of bars) bar.hidden = false;
+  apply(new URLSearchParams(window.location.search).get("role"), false);
 }

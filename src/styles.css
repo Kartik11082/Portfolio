@@ -162,8 +162,6 @@ a:hover {
 .cards,
 .card-links,
 .proof,
-.role-list,
-.role-links,
 .edu {
   margin: 0;
   padding: 0;
@@ -178,8 +176,6 @@ a:hover {
 .cards > li::before,
 .card-links > li::before,
 .proof > li::before,
-.role-list > li::before,
-.role-links > li::before,
 .edu > li::before {
   content: "\200B";
   position: absolute;
@@ -343,39 +339,6 @@ section[id] {
 .proof strong {
   color: var(--ink);
   font-weight: 650;
-}
-
-/* ---------- Explore by role ---------- */
-.role-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
-}
-
-.role-list > li {
-  padding: 1.25rem;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  background: var(--card);
-}
-
-.role-list h3 {
-  font-size: 1.25rem;
-}
-
-.role-list p {
-  margin: 0.35rem 0 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.role-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin-top: 0.875rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
 }
 
 /* ---------- Timeline ---------- */
@@ -602,42 +565,43 @@ section[id] {
   color: var(--ink);
 }
 
-.filter-bar {
+.role-filter {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  margin: -1.25rem 0 1.5rem;
+  gap: 0.5rem;
+  margin: -1rem 0 1.75rem;
 }
 
-.filter-status {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.filter-clear {
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--accent);
+.role-filter button {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--rule);
   border-radius: 999px;
-  background: var(--paper);
-  color: var(--accent);
+  background: var(--card);
+  color: var(--ink);
   font: inherit;
   font-size: 0.9375rem;
-  font-weight: 600;
   cursor: pointer;
 }
 
-.filter-clear:hover {
-  background: var(--accent-wash);
+.role-filter button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.role-filter button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.role-filter button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 [hidden] {
   display: none !important;
-}
-
-#projects-title:focus {
-  outline: none;
 }
 
 .more-title {
@@ -667,6 +631,10 @@ section[id] {
   grid-template-columns: max-content 1fr;
   gap: 0.625rem 1.5rem;
   margin: 0;
+}
+
+.skills > div {
+  display: contents;
 }
 
 .skills dt {
