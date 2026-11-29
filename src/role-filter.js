@@ -43,7 +43,15 @@ export function initRoleFilter() {
 
   for (const button of buttons) {
     button.addEventListener("click", () => {
+      // Filtering changes the height of the other section, which would shift the page.
+      // Keep the clicked button at the same spot on screen instead.
+      const root = document.documentElement;
+      const before = button.getBoundingClientRect().top;
+      root.style.overflowAnchor = "none";
       const role = apply(button.dataset.roleFilter, true);
+      window.scrollBy(0, button.getBoundingClientRect().top - before);
+      requestAnimationFrame(() => root.style.removeProperty("overflow-anchor"));
+
       const url = new URL(window.location.href);
       if (role) url.searchParams.set("role", role);
       else url.searchParams.delete("role");
