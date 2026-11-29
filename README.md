@@ -1,8 +1,8 @@
-# madebykartik.us
+# Kartik Karkera · Portfolio
 
 Personal portfolio of Kartik Karkera: experience, projects, and certifications.
 
-**Live:** https://madebykartik.us/
+**Live:** https://kartik11082.github.io/Portfolio/
 
 ## Stack
 
