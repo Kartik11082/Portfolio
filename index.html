@@ -59,7 +59,7 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a class="nav-resume" href="Kartik_Karkera_Data_Engineer_Resume.pdf" data-umami-event="resume-open" data-umami-event-from="nav" target="_blank" rel="noopener noreferrer">Resume<span class="sr-only"> (opens in new tab)</span></a></li>
+        <li><a class="nav-resume" href="resume.pdf" data-umami-event="resume-open" data-umami-event-from="nav" target="_blank" rel="noopener noreferrer">Resume<span class="sr-only"> (opens in new tab)</span></a></li>
       </ul>
     </nav>
   </header>
@@ -82,37 +82,7 @@
         <li><a href="https://github.com/Kartik11082" data-umami-event="profile-click" data-umami-event-to="github" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
         <li><a href="https://www.linkedin.com/in/kartikkarkera/" data-umami-event="profile-click" data-umami-event-to="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
         <li><a href="mailto:karkerakartik27@gmail.com" data-umami-event="email-click" data-umami-event-from="hero">Email</a></li>
-        <li><a href="Kartik_Karkera_Data_Engineer_Resume.pdf" data-umami-event="resume-open" data-umami-event-from="hero" target="_blank" rel="noopener noreferrer">Resume (PDF)<span class="sr-only"> (opens in new tab)</span></a></li>
-      </ul>
-    </section>
-
-    <section class="band roles" id="roles" aria-labelledby="roles-title">
-      <h2 id="roles-title">Explore by role</h2>
-      <ul class="role-list">
-        <li>
-          <h3>Data Engineering</h3>
-          <p>Pipelines, ETL, streaming and data modeling on AWS.</p>
-          <ul class="role-links">
-            <li><a href="?role=data-engineering#projects" data-role-filter="data-engineering">Relevant projects<span class="sr-only">, data engineering</span></a></li>
-            <li><a href="Kartik_Karkera_Data_Engineer_Resume.pdf" data-umami-event="resume-open" data-umami-event-from="role-data-engineering" target="_blank" rel="noopener noreferrer">Résumé (PDF)<span class="sr-only">, data engineering, opens in new tab</span></a></li>
-          </ul>
-        </li>
-        <li>
-          <h3>Backend Engineering</h3>
-          <p>Event-driven services, APIs and serverless backends.</p>
-          <ul class="role-links">
-            <li><a href="?role=backend#projects" data-role-filter="backend">Relevant projects<span class="sr-only">, backend engineering</span></a></li>
-            <li><a href="Kartik_Karkera_Backend_Engineer_Resume.pdf" data-umami-event="resume-open" data-umami-event-from="role-backend" target="_blank" rel="noopener noreferrer">Résumé (PDF)<span class="sr-only">, backend engineering, opens in new tab</span></a></li>
-          </ul>
-        </li>
-        <li>
-          <h3>Applied Data Science</h3>
-          <p>Data-centric ML, RAG and anomaly detection.</p>
-          <ul class="role-links">
-            <li><a href="?role=applied-data-science#projects" data-role-filter="applied-data-science">Relevant projects<span class="sr-only">, applied data science</span></a></li>
-            <li><a href="Kartik_Karkera_Data_Scientist_Resume.pdf" data-umami-event="resume-open" data-umami-event-from="role-applied-data-science" target="_blank" rel="noopener noreferrer">Résumé (PDF)<span class="sr-only">, applied data science, opens in new tab</span></a></li>
-          </ul>
-        </li>
+        <li><a href="resume.pdf" data-umami-event="resume-open" data-umami-event-from="hero" target="_blank" rel="noopener noreferrer">Resume (PDF)<span class="sr-only"> (opens in new tab)</span></a></li>
       </ul>
     </section>
 
@@ -161,11 +131,14 @@
     </section>
 
     <section class="band" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title" tabindex="-1">Projects</h2>
-      <div class="filter-bar">
-        <p class="filter-status" role="status" aria-live="polite"></p>
-        <button type="button" class="filter-clear" hidden>Show all projects</button>
+      <h2 id="projects-title">Projects</h2>
+      <div class="role-filter" role="group" aria-label="Filter projects and skills by role" hidden>
+        <button type="button" data-role-filter="" aria-pressed="true">All</button>
+        <button type="button" data-role-filter="data-engineering" aria-pressed="false">Data Engineering</button>
+        <button type="button" data-role-filter="backend" aria-pressed="false">Backend Engineering</button>
+        <button type="button" data-role-filter="applied-data-science" aria-pressed="false">Applied Data Science</button>
       </div>
+      <p class="sr-only filter-status" role="status" aria-live="polite"></p>
       <ul class="cards">
         <li class="card" data-roles="data-engineering backend">
           <img class="cover" src="/src/assets/projects/midnight-commits.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
@@ -231,12 +204,22 @@
     <div class="band split">
       <section id="skills" aria-labelledby="skills-title">
         <h2 id="skills-title">Skills</h2>
+        <div class="role-filter" role="group" aria-label="Filter projects and skills by role" hidden>
+          <button type="button" data-role-filter="" aria-pressed="true">All</button>
+          <button type="button" data-role-filter="data-engineering" aria-pressed="false">Data Engineering</button>
+          <button type="button" data-role-filter="backend" aria-pressed="false">Backend Engineering</button>
+          <button type="button" data-role-filter="applied-data-science" aria-pressed="false">Applied Data Science</button>
+        </div>
         <dl class="skills">
-          <dt>SQL</dt><dd>PostgreSQL</dd>
-          <dt>Data modeling</dt><dd>Relational schemas, audit and versioned history, hot–cold storage design</dd>
-          <dt>Processing</dt><dd>Python, Pandas, NumPy, Apache Spark (PySpark)</dd>
-          <dt>AWS</dt><dd>Lambda, EventBridge, DynamoDB Streams, AppSync, Bedrock</dd>
-          <dt>Storage</dt><dd>PostgreSQL, DynamoDB, Amazon S3</dd>
+          <div data-roles="data-engineering backend"><dt>SQL</dt><dd>PostgreSQL</dd></div>
+          <div data-roles="data-engineering backend"><dt>Data modeling</dt><dd>Relational schemas, audit and versioned history, hot–cold storage design</dd></div>
+          <div data-roles="data-engineering applied-data-science"><dt>Processing</dt><dd>Python, Pandas, NumPy, Apache Spark (PySpark)</dd></div>
+          <div data-roles="data-engineering backend"><dt>Streaming and events</dt><dd>Kafka, EventBridge, DynamoDB Streams</dd></div>
+          <div data-roles="data-engineering backend"><dt>AWS</dt><dd>Lambda, AppSync, S3, CloudFront, AWS SAM</dd></div>
+          <div data-roles="data-engineering backend"><dt>Storage</dt><dd>PostgreSQL, DynamoDB, Amazon S3</dd></div>
+          <div data-roles="backend"><dt>APIs and services</dt><dd>FastAPI, REST APIs, WebSockets, Docker</dd></div>
+          <div data-roles="applied-data-science"><dt>Applied ML</dt><dd>Data-centric training (relabeling, rebalancing, reweighting), embedding analysis, anomaly detection</dd></div>
+          <div data-roles="applied-data-science backend"><dt>LLMs and optimization</dt><dd>Amazon Bedrock, RAG, LangGraph, OR-Tools CP-SAT</dd></div>
         </dl>
       </section>
 
@@ -283,7 +266,7 @@
       <ul class="hero-links">
         <li><a href="https://github.com/Kartik11082" data-umami-event="profile-click" data-umami-event-to="github" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
         <li><a href="https://www.linkedin.com/in/kartikkarkera/" data-umami-event="profile-click" data-umami-event-to="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
-        <li><a href="Kartik_Karkera_Data_Engineer_Resume.pdf" data-umami-event="resume-open" data-umami-event-from="footer" target="_blank" rel="noopener noreferrer">Resume (PDF)<span class="sr-only"> (opens in new tab)</span></a></li>
+        <li><a href="resume.pdf" data-umami-event="resume-open" data-umami-event-from="footer" target="_blank" rel="noopener noreferrer">Resume (PDF)<span class="sr-only"> (opens in new tab)</span></a></li>
       </ul>
     </section>
   </main>
