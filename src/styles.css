@@ -161,6 +161,9 @@ a:hover {
 .tags,
 .cards,
 .card-links,
+.proof,
+.role-list,
+.role-links,
 .edu {
   margin: 0;
   padding: 0;
@@ -174,6 +177,9 @@ a:hover {
 .tags > li::before,
 .cards > li::before,
 .card-links > li::before,
+.proof > li::before,
+.role-list > li::before,
+.role-links > li::before,
 .edu > li::before {
   content: "\200B";
   position: absolute;
@@ -321,6 +327,55 @@ section[id] {
   flex-wrap: wrap;
   gap: 0.25rem 1.5rem;
   margin-top: 1.75rem;
+}
+
+/* ---------- Evidence (above the fold) ---------- */
+.proof {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 44rem;
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  font-size: 0.9375rem;
+}
+
+.proof strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* ---------- Explore by role ---------- */
+.role-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.role-list > li {
+  padding: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.role-list h3 {
+  font-size: 1.25rem;
+}
+
+.role-list p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.role-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 /* ---------- Timeline ---------- */
@@ -529,6 +584,60 @@ section[id] {
   gap: 1rem;
   margin-top: 0.75rem;
   font-size: 0.9375rem;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0 0 0.5rem;
+}
+
+.card-badges .badge {
+  margin: 0;
+}
+
+.card-body > p.card-result {
+  margin-top: 0.625rem;
+  color: var(--ink);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: -1.25rem 0 1.5rem;
+}
+
+.filter-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.filter-clear {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-clear:hover {
+  background: var(--accent-wash);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#projects-title:focus {
+  outline: none;
 }
 
 .more-title {
