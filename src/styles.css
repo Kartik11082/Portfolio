@@ -586,7 +586,7 @@ section[id] {
   font-size: 0.9375rem;
 }
 
-.card-badges {
+.card-body > p.card-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
