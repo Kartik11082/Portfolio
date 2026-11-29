@@ -1,286 +1,747 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kartik Karkera · Data Engineer</title>
+    <meta
+      name="description"
+      content="Kartik Karkera, data engineer in Austin, Texas, building reliable cloud data pipelines, event-driven services and applied machine learning solutions. AWS Data Engineer and Databricks Spark certified."
+    />
+    <meta name="theme-color" content="#fbfaf7" />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:title" content="Kartik Karkera · Data Engineer" />
+    <meta
+      property="og:description"
+      content="Data engineer building reliable cloud data pipelines, event-driven services and applied machine learning solutions."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kartik11082.github.io/Portfolio/" />
+    <meta property="og:image" content="https://kartik11082.github.io/Portfolio/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kartik Karkera, Data Engineer, Austin, Texas" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://kartik11082.github.io/Portfolio/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23115e59'/><text x='16' y='22' font-family='monospace' font-size='16' text-anchor='middle' fill='%23ffffff'>{K}</text></svg>"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kartik Karkera",
+        "jobTitle": "Data Engineer",
+        "knowsAbout": [
+          "SQL",
+          "Data modeling",
+          "ETL",
+          "Python",
+          "Apache Spark",
+          "AWS",
+          "PostgreSQL",
+          "DynamoDB",
+          "Event-driven architecture",
+          "Machine learning"
+        ],
+        "url": "https://kartik11082.github.io/Portfolio/",
+        "email": "mailto:karkerakartik27@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Austin",
+          "addressRegion": "TX",
+          "addressCountry": "US"
+        },
+        "worksFor": { "@type": "Organization", "name": "Kapi Advisors" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "University of Texas at Dallas" },
+          { "@type": "CollegeOrUniversity", "name": "University of Mumbai" }
+        ],
+        "sameAs": ["https://github.com/Kartik11082", "https://www.linkedin.com/in/kartikkarkera/"]
+      }
+    </script>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kartik Karkera · Data Engineer</title>
-  <meta name="description" content="Kartik Karkera, data engineer in Austin, Texas, building reliable cloud data pipelines, event-driven services and applied machine learning solutions. AWS Data Engineer and Databricks Spark certified." />
-  <meta name="theme-color" content="#fbfaf7" />
-  <meta name="color-scheme" content="light" />
-  <meta property="og:title" content="Kartik Karkera · Data Engineer" />
-  <meta property="og:description" content="Data engineer building reliable cloud data pipelines, event-driven services and applied machine learning solutions." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://kartik11082.github.io/Portfolio/" />
-  <meta property="og:image" content="https://kartik11082.github.io/Portfolio/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Kartik Karkera, Data Engineer, Austin, Texas" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://kartik11082.github.io/Portfolio/" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23115e59'/><text x='16' y='22' font-family='monospace' font-size='16' text-anchor='middle' fill='%23ffffff'>{K}</text></svg>" />
-  <link rel="stylesheet" href="/src/styles.css" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Kartik Karkera",
-      "jobTitle": "Data Engineer",
-      "knowsAbout": ["SQL", "Data modeling", "ETL", "Python", "Apache Spark", "AWS", "PostgreSQL", "DynamoDB", "Event-driven architecture", "Machine learning"],
-      "url": "https://kartik11082.github.io/Portfolio/",
-      "email": "mailto:karkerakartik27@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Austin",
-        "addressRegion": "TX",
-        "addressCountry": "US"
-      },
-      "worksFor": { "@type": "Organization", "name": "Kapi Advisors" },
-      "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "University of Texas at Dallas" },
-        { "@type": "CollegeOrUniversity", "name": "University of Mumbai" }
-      ],
-      "sameAs": [
-        "https://github.com/Kartik11082",
-        "https://www.linkedin.com/in/kartikkarkera/"
-      ]
-    }
-  </script>
-</head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-nav">
-    <nav class="nav-inner" aria-label="Primary">
-      <a class="brand" href="#top">Kartik Karkera</a>
-      <ul class="nav-links">
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a class="nav-resume" href="resume.pdf" data-umami-event="resume-open" data-umami-event-from="nav" target="_blank" rel="noopener noreferrer">Resume<span class="sr-only"> (opens in new tab)</span></a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <h1 id="hero-title">Kartik Karkera</h1>
-      <p class="hero-role">Data Engineer <span class="hero-now">· Austin, Texas</span></p>
-      <p class="hero-statement">I build reliable cloud data pipelines, event-driven services and applied machine learning solutions.</p>
-      <p class="hero-open">Open to full-time data engineering roles.</p>
-
-      <ul class="proof" aria-label="Highlights">
-        <li><strong>Financial ETL and streaming:</strong> idempotent Lambda ETL and position updates under 50 ms for an algorithmic trading platform (PyCray).</li>
-        <li><strong>RAG latency:</strong> P95 cut from 20 s to 15 s, measured from production traces and logs (Kapi Advisors).</li>
-        <li><strong>Optimization:</strong> supplier allocation under demand, budget and minimum-order constraints with OR-Tools CP-SAT (Kapi Advisors).</li>
-        <li><strong>Verified:</strong> AWS Data Engineer, AWS Solutions Architect and Databricks Spark certifications; 1st and 3rd place hackathon finishes.</li>
-      </ul>
-
-      <ul class="hero-links">
-        <li><a href="https://github.com/Kartik11082" data-umami-event="profile-click" data-umami-event-to="github" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
-        <li><a href="https://www.linkedin.com/in/kartikkarkera/" data-umami-event="profile-click" data-umami-event-to="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
-        <li><a href="mailto:karkerakartik27@gmail.com" data-umami-event="email-click" data-umami-event-from="hero">Email</a></li>
-        <li><a href="resume.pdf" data-umami-event="resume-open" data-umami-event-from="hero" target="_blank" rel="noopener noreferrer">Resume (PDF)<span class="sr-only"> (opens in new tab)</span></a></li>
-      </ul>
-    </section>
-
-    <section class="band" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
-      <ol class="timeline">
-        <li class="tl-item">
-          <p class="tl-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
-          <div class="tl-body">
-            <h3>Machine Learning Engineer Intern</h3>
-            <p class="tl-org">Kapi Advisors · Dallas, TX</p>
-            <p class="tl-summary">Supplier quotes arrived in different currencies, units of measure and price tiers, so buyers couldn't score them side by side.</p>
-            <details class="tl-details">
-              <summary>Highlights</summary>
-              <ul>
-                <li>Quotes couldn't be compared directly, so I built a conformance layer that converts each one to a single model (currency, unit of measure across five dimensions, quantity-tiered pricing). It stores every calculation's inputs and formula, so each score is traceable.</li>
-                <li>Allocation decisions needed an audit trail, so I modeled audit data in PostgreSQL: versioned quotations, an append-only clarification log, approvals that are superseded rather than overwritten, and frozen optimizer-run snapshots. Every allocation decision now traces back to its inputs.</li>
-                <li>The optimizer service expects its own request format, so I built an adapter that maps quotes, pricing tiers and eligibility records into it and returns allocation recommendations for buyer review.</li>
-                <li>Buyers must split demand across suppliers within budget, minimum-order and supplier-count limits, so I'm developing an OR-Tools CP-SAT optimizer that allocates suppliers under those constraints.</li>
-                <li>Cut the P95 latency of a retrieval-augmented generation (RAG) service from 20 s to 15 s, measured from production traces and logs.</li>
-              </ul>
-            </details>
-            <ul class="tags" aria-label="Stack"><li>PostgreSQL</li><li>Data modeling</li><li>OR-Tools CP-SAT</li><li>RAG</li><li>REST APIs</li></ul>
-          </div>
-        </li>
-        <li class="tl-item">
-          <p class="tl-date"><time datetime="2023-05">May 2023</time> – <time datetime="2024-06">Jun 2024</time></p>
-          <div class="tl-body">
-            <h3>Software Engineer</h3>
-            <p class="tl-org">PyCray Technologies · Noida, India</p>
-            <p class="tl-summary">An algorithmic trading platform kept live trades in DynamoDB but ran reporting on PostgreSQL.</p>
-            <details class="tl-details">
-              <summary>Highlights</summary>
-              <ul>
-                <li>To get trading records into reporting, I built EventBridge-triggered Lambda ETL jobs that load ~500 records per run from DynamoDB into 3 PostgreSQL tables.</li>
-                <li>A Lambda that crashed and retried could write duplicate rows, so each run records its EventBridge event ID and the keys it inserted. Retried runs never duplicate data.</li>
-                <li>The business needed a daily view of activity, so I built a pipeline that aggregates active users, open positions and profit and loss for the dashboard.</li>
-                <li>To keep reporting queries off the live trading store, I designed a hot–cold architecture: DynamoDB for live trades, PostgreSQL for historical analytics.</li>
-                <li>Clients needed live position updates, so I built an event-driven pipeline on DynamoDB Streams and AppSync that delivers them in under 50 ms end to end.</li>
-              </ul>
-            </details>
-            <ul class="tags" aria-label="Stack"><li>EventBridge</li><li>AWS Lambda</li><li>DynamoDB</li><li>DynamoDB Streams</li><li>PostgreSQL</li><li>AppSync</li></ul>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="band" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <div class="role-filter" role="group" aria-label="Filter projects and skills by role" hidden>
-        <button type="button" data-role-filter="" aria-pressed="true">All</button>
-        <button type="button" data-role-filter="data-engineering" aria-pressed="false">Data Engineering</button>
-        <button type="button" data-role-filter="backend" aria-pressed="false">Backend Engineering</button>
-        <button type="button" data-role-filter="applied-data-science" aria-pressed="false">Applied Data Science</button>
-      </div>
-      <p class="sr-only filter-status" role="status" aria-live="polite"></p>
-      <ul class="cards">
-        <li class="card" data-roles="data-engineering backend">
-          <img class="cover" src="/src/assets/projects/midnight-commits.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
-          <div class="card-body">
-            <p class="card-badges"><span class="badge badge-quiet">Personal project</span></p>
-            <h3><a href="https://github.com/Kartik11082/MidnightCommits" data-umami-event="project-click" data-umami-event-project="MidnightCommits" target="_blank" rel="noopener noreferrer">MidnightCommits<span class="sr-only"> (opens in new tab)</span></a></h3>
-            <p class="card-star"><strong>Challenge:</strong> Make the global stream of public GitHub commits visible as it happens.</p>
-            <p class="card-star"><strong>Action:</strong> Ingested commit events through Kafka and pushed them over FastAPI WebSockets to a 3D globe that separates day and night commits.</p>
-            <ul class="tags" aria-label="Stack"><li>Python</li><li>Kafka</li><li>FastAPI</li><li>WebSockets</li><li>Docker</li><li>React</li></ul>
-            <ul class="card-links">
-              <li><a href="https://github.com/Kartik11082/MidnightCommits" data-umami-event="project-click" data-umami-event-project="MidnightCommits" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in new tab)</span></a></li>
-            </ul>
-          </div>
-        </li>
-        <li class="card" data-roles="backend data-engineering">
-          <img class="cover" src="/src/assets/projects/waypoint.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
-          <div class="card-body">
-            <p class="card-badges"><span class="badge badge-quiet">Personal project</span></p>
-            <h3><a href="https://github.com/Kartik11082/Waypoint" data-umami-event="project-click" data-umami-event-project="Waypoint" target="_blank" rel="noopener noreferrer">Waypoint<span class="sr-only"> (opens in new tab)</span></a></h3>
-            <p class="card-star"><strong>Challenge:</strong> Map where each day's news happens without calling an LLM for every visitor.</p>
-            <p class="card-star"><strong>Action:</strong> A daily serverless job pulls headlines, uses Amazon Bedrock to extract each event's location as a bounding box, and caches one story set in DynamoDB.</p>
-            <p class="card-result"><strong>Result:</strong> Every user is served from that one cached set.</p>
-            <ul class="tags" aria-label="Stack"><li>AWS Lambda</li><li>FastAPI</li><li>DynamoDB</li><li>Bedrock</li><li>CloudFront</li><li>AWS SAM</li></ul>
-            <ul class="card-links">
-              <li><a href="https://github.com/Kartik11082/Waypoint" data-umami-event="project-click" data-umami-event-project="Waypoint" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in new tab)</span></a></li>
-            </ul>
-          </div>
-        </li>
-        <li class="card" data-roles="data-engineering applied-data-science">
-          <img class="cover" src="/src/assets/projects/traceline.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
-          <div class="card-body">
-            <p class="card-badges"><span class="badge badge-quiet">Hackathon project</span><span class="badge">1st place · TidalHack @ TAMU</span></p>
-            <h3><a href="https://github.com/Kartik11082/Traceline-TidalHack2026" data-umami-event="project-click" data-umami-event-project="Traceline (source)" target="_blank" rel="noopener noreferrer">Traceline: Pipeline Anomaly Detection<span class="sr-only"> (opens in new tab)</span></a></h3>
-            <p class="card-star"><strong>Challenge:</strong> Track pipeline corrosion across three inspection runs (2007–2022) from two vendors whose odometer readings drifted by up to ~178 ft.</p>
-            <p class="card-star"><strong>Action:</strong> Aligned the runs against fixed hardware anchors, then matched defects using tolerance gates, confidence scoring and negative-growth flags.</p>
-            <p class="card-result"><strong>Result:</strong> 11,346 records processed and ~1,300 defects linked across runs.</p>
-            <ul class="tags" aria-label="Stack"><li>Python</li><li>Pandas</li><li>NumPy</li></ul>
-            <ul class="card-links">
-              <li><a href="https://github.com/Kartik11082/Traceline-TidalHack2026" data-umami-event="project-click" data-umami-event-project="Traceline (source)" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in new tab)</span></a></li>
-              <li><a href="http://tidalfrontend.s3-website-us-east-1.amazonaws.com/" data-umami-event="project-click" data-umami-event-project="Traceline" target="_blank" rel="noopener noreferrer">Live demo<span class="sr-only"> (opens in new tab)</span></a></li>
-            </ul>
-          </div>
-        </li>
-        <li class="card" data-roles="applied-data-science">
-          <img class="cover" src="/src/assets/projects/chihuahua-muffin.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
-          <div class="card-body">
-            <p class="card-badges"><span class="badge badge-quiet">Hackathon project</span><span class="badge">3rd place · 3LC × AWS Club Hackathon</span></p>
-            <h3><a href="https://github.com/Kartik11082/3LCxAWSHackathon#images---accuracy935" data-umami-event="project-click" data-umami-event-project="Data-Centric AI Hackathon" target="_blank" rel="noopener noreferrer">Data-Centric AI Hackathon<span class="sr-only"> (opens in new tab)</span></a></h3>
-            <p class="card-star"><strong>Challenge:</strong> Improve a fixed ResNet-18 classifier by changing only its training data: no architecture changes, external data or pretrained weights.</p>
-            <p class="card-star"><strong>Action:</strong> Relabeled low-confidence samples, rebalanced classes and reweighted samples using embedding analysis.</p>
-            <p class="card-result"><strong>Result:</strong> 93.5% validation accuracy.</p>
-            <ul class="tags" aria-label="Stack"><li>Python</li><li>ResNet-18</li><li>3LC</li><li>AWS</li></ul>
-            <ul class="card-links">
-              <li><a href="https://github.com/Kartik11082/3LCxAWSHackathon#images---accuracy935" data-umami-event="project-click" data-umami-event-project="Data-Centric AI Hackathon" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in new tab)</span></a></li>
-            </ul>
-          </div>
-        </li>
-      </ul>
-
-      <h3 class="more-title">Other work</h3>
-      <ul class="more-list">
-        <li data-roles="data-engineering applied-data-science"><a href="https://github.com/Kartik11082/Noisy-to-Nice---Data-Centric" data-umami-event="project-click" data-umami-event-project="Noisy to Nice" target="_blank" rel="noopener noreferrer">Noisy to Nice<span class="sr-only"> (opens in new tab)</span></a>: messy CSVs need cleaning before analysis, so it runs deterministic quality checks (missing and null values, duplicate rows), then uses Amazon Bedrock to draft cleanup recommendations.</li>
-        <li data-roles="applied-data-science"><a href="https://devpost.com/software/potionwatch" data-umami-event="project-click" data-umami-event-project="PotionWatch" target="_blank" rel="noopener noreferrer">PotionWatch<span class="sr-only"> (opens in new tab)</span></a>: to surface suspicious oil and gas transactions, it runs anomaly detection and flags unusual records for review (HackUTD 2025).</li>
-        <li id="project-duo" data-roles="backend"><a href="https://github.com/Kartik11082/duo-agent" data-umami-event="project-click" data-umami-event-project="Duo" target="_blank" rel="noopener noreferrer">Duo<span class="sr-only"> (opens in new tab)</span></a> (in progress): to automate GitHub event handling while keeping a person in control, a LangGraph workflow with durable checkpoints acts only after approval over Telegram.</li>
-      </ul>
-    </section>
-
-    <div class="band split">
-      <section id="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">Skills</h2>
-        <div class="role-filter" role="group" aria-label="Filter projects and skills by role" hidden>
-          <button type="button" data-role-filter="" aria-pressed="true">All</button>
-          <button type="button" data-role-filter="data-engineering" aria-pressed="false">Data Engineering</button>
-          <button type="button" data-role-filter="backend" aria-pressed="false">Backend Engineering</button>
-          <button type="button" data-role-filter="applied-data-science" aria-pressed="false">Applied Data Science</button>
-        </div>
-        <dl class="skills">
-          <div data-roles="data-engineering backend"><dt>SQL</dt><dd>PostgreSQL</dd></div>
-          <div data-roles="data-engineering backend"><dt>Data modeling</dt><dd>Relational schemas, audit and versioned history, hot–cold storage design</dd></div>
-          <div data-roles="data-engineering applied-data-science"><dt>Processing</dt><dd>Python, Pandas, NumPy, Apache Spark (PySpark)</dd></div>
-          <div data-roles="data-engineering backend"><dt>Streaming and events</dt><dd>Kafka, EventBridge, DynamoDB Streams</dd></div>
-          <div data-roles="data-engineering backend"><dt>AWS</dt><dd>Lambda, AppSync, S3, CloudFront, AWS SAM</dd></div>
-          <div data-roles="data-engineering backend"><dt>Storage</dt><dd>PostgreSQL, DynamoDB, Amazon S3</dd></div>
-          <div data-roles="backend"><dt>APIs and services</dt><dd>FastAPI, REST APIs, WebSockets, Docker</dd></div>
-          <div data-roles="applied-data-science"><dt>Applied ML</dt><dd>Data-centric training (relabeling, rebalancing, reweighting), embedding analysis, anomaly detection</dd></div>
-          <div data-roles="applied-data-science backend"><dt>LLMs and optimization</dt><dd>Amazon Bedrock, RAG, LangGraph, OR-Tools CP-SAT</dd></div>
-        </dl>
-      </section>
-
-      <section id="certifications" aria-labelledby="certifications-title">
-        <h2 id="certifications-title">Certifications</h2>
-        <ul class="creds">
+    <header class="site-nav">
+      <nav class="nav-inner" aria-label="Primary">
+        <a class="brand" href="#top">Kartik Karkera</a>
+        <ul class="nav-links">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
           <li>
-            <h3><a href="https://www.credly.com/badges/8adf2868-1640-4895-95ec-7a0e9704d1d1/public_url" target="_blank" rel="noopener noreferrer">AWS Certified Data Engineer – Associate<span class="sr-only"> (opens in new tab)</span></a></h3>
-            <p class="muted">Amazon Web Services · <time datetime="2025-09">Sep 2025</time></p>
+            <a
+              class="nav-resume"
+              href="resume.pdf"
+              data-umami-event="resume-open"
+              data-umami-event-from="nav"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Resume<span class="sr-only"> (opens in new tab)</span></a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <h1 id="hero-title">Kartik Karkera</h1>
+        <p class="hero-role">Data Engineer <span class="hero-now">· Austin, Texas</span></p>
+        <p class="hero-statement">
+          I build reliable cloud data pipelines, event-driven services and applied machine learning
+          solutions.
+        </p>
+        <p class="hero-open">Open to full-time data engineering roles.</p>
+
+        <ul class="proof" aria-label="Highlights">
+          <li>
+            <strong>Financial ETL and streaming:</strong> idempotent Lambda ETL and position updates
+            under 50 ms for an algorithmic trading platform (PyCray).
           </li>
           <li>
-            <h3><a href="https://credentials.databricks.com/75f367a3-cf8c-45ce-b39d-c3384487bf9d#acc.JibSoBl7" target="_blank" rel="noopener noreferrer">Databricks Certified Associate Developer for Apache Spark – Python<span class="sr-only"> (opens in new tab)</span></a></h3>
-            <p class="muted">Databricks · <time datetime="2026-01">Jan 2026</time></p>
+            <strong>RAG latency:</strong> P95 cut from 20 s to 15 s, measured from production traces
+            and logs (Kapi Advisors).
           </li>
           <li>
-            <h3><a href="https://www.credly.com/badges/b15fddf3-6766-433e-b48c-aaceff853a53/public_url" target="_blank" rel="noopener noreferrer">AWS Certified Solutions Architect – Associate<span class="sr-only"> (opens in new tab)</span></a></h3>
-            <p class="muted">Amazon Web Services · <time datetime="2025-07">Jul 2025</time></p>
+            <strong>Optimization:</strong> supplier allocation under demand, budget and
+            minimum-order constraints with OR-Tools CP-SAT (Kapi Advisors).
+          </li>
+          <li>
+            <strong>Verified:</strong> AWS Data Engineer, AWS Solutions Architect and Databricks
+            Spark certifications; 1st and 3rd place hackathon finishes.
+          </li>
+        </ul>
+
+        <ul class="hero-links">
+          <li>
+            <a
+              href="https://github.com/Kartik11082"
+              data-umami-event="profile-click"
+              data-umami-event-to="github"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub<span class="sr-only"> (opens in new tab)</span></a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/kartikkarkera/"
+              data-umami-event="profile-click"
+              data-umami-event-to="linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn<span class="sr-only"> (opens in new tab)</span></a
+            >
+          </li>
+          <li>
+            <a
+              href="mailto:karkerakartik27@gmail.com"
+              data-umami-event="email-click"
+              data-umami-event-from="hero"
+              >Email</a
+            >
+          </li>
+          <li>
+            <a
+              href="resume.pdf"
+              data-umami-event="resume-open"
+              data-umami-event-from="hero"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Resume (PDF)<span class="sr-only"> (opens in new tab)</span></a
+            >
           </li>
         </ul>
       </section>
-    </div>
 
-    <section class="band" id="education" aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
-      <ul class="edu">
-        <li>
-          <h3>MS Computer Science</h3>
-          <p>University of Texas at Dallas</p>
-          <p class="muted"><time datetime="2024-08">Aug 2024</time> – <time datetime="2026-05">May 2026</time> · GPA 3.67/4.0</p>
-          <p class="edu-roles">Teaching Assistant, Computer Architecture (2025–2026) · Technical Officer (Backend), AWS Club (2024–2026)</p>
-        </li>
-        <li>
-          <h3>BE Computer Science</h3>
-          <p>University of Mumbai</p>
-          <p class="muted"><time datetime="2019-08">Aug 2019</time> – <time datetime="2023-05">May 2023</time></p>
-        </li>
-      </ul>
-    </section>
+      <section class="band" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ol class="timeline">
+          <li class="tl-item">
+            <p class="tl-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
+            <div class="tl-body">
+              <h3>Machine Learning Engineer Intern</h3>
+              <p class="tl-org">Kapi Advisors · Dallas, TX</p>
+              <p class="tl-summary">
+                Supplier quotes arrived in different currencies, units of measure and price tiers,
+                so buyers couldn't score them side by side.
+              </p>
+              <details class="tl-details">
+                <summary>Highlights</summary>
+                <ul>
+                  <li>
+                    Quotes couldn't be compared directly, so I built a conformance layer that
+                    converts each one to a single model (currency, unit of measure across five
+                    dimensions, quantity-tiered pricing). It stores every calculation's inputs and
+                    formula, so each score is traceable.
+                  </li>
+                  <li>
+                    Allocation decisions needed an audit trail, so I modeled audit data in
+                    PostgreSQL: versioned quotations, an append-only clarification log, approvals
+                    that are superseded rather than overwritten, and frozen optimizer-run snapshots.
+                    Every allocation decision now traces back to its inputs.
+                  </li>
+                  <li>
+                    The optimizer service expects its own request format, so I built an adapter that
+                    maps quotes, pricing tiers and eligibility records into it and returns
+                    allocation recommendations for buyer review.
+                  </li>
+                  <li>
+                    Buyers must split demand across suppliers within budget, minimum-order and
+                    supplier-count limits, so I'm developing an OR-Tools CP-SAT optimizer that
+                    allocates suppliers under those constraints.
+                  </li>
+                  <li>
+                    Cut the P95 latency of a retrieval-augmented generation (RAG) service from 20 s
+                    to 15 s, measured from production traces and logs.
+                  </li>
+                </ul>
+              </details>
+              <ul class="tags" aria-label="Stack">
+                <li>PostgreSQL</li>
+                <li>Data modeling</li>
+                <li>OR-Tools CP-SAT</li>
+                <li>RAG</li>
+                <li>REST APIs</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <p class="tl-date">
+              <time datetime="2023-05">May 2023</time> – <time datetime="2024-06">Jun 2024</time>
+            </p>
+            <div class="tl-body">
+              <h3>Software Engineer</h3>
+              <p class="tl-org">PyCray Technologies · Noida, India</p>
+              <p class="tl-summary">
+                An algorithmic trading platform kept live trades in DynamoDB but ran reporting on
+                PostgreSQL.
+              </p>
+              <details class="tl-details">
+                <summary>Highlights</summary>
+                <ul>
+                  <li>
+                    To get trading records into reporting, I built EventBridge-triggered Lambda ETL
+                    jobs that load ~500 records per run from DynamoDB into 3 PostgreSQL tables.
+                  </li>
+                  <li>
+                    A Lambda that crashed and retried could write duplicate rows, so each run
+                    records its EventBridge event ID and the keys it inserted. Retried runs never
+                    duplicate data.
+                  </li>
+                  <li>
+                    The business needed a daily view of activity, so I built a pipeline that
+                    aggregates active users, open positions and profit and loss for the dashboard.
+                  </li>
+                  <li>
+                    To keep reporting queries off the live trading store, I designed a hot–cold
+                    architecture: DynamoDB for live trades, PostgreSQL for historical analytics.
+                  </li>
+                  <li>
+                    Clients needed live position updates, so I built an event-driven pipeline on
+                    DynamoDB Streams and AppSync that delivers them in under 50 ms end to end.
+                  </li>
+                </ul>
+              </details>
+              <ul class="tags" aria-label="Stack">
+                <li>EventBridge</li>
+                <li>AWS Lambda</li>
+                <li>DynamoDB</li>
+                <li>DynamoDB Streams</li>
+                <li>PostgreSQL</li>
+                <li>AppSync</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
 
-    <section class="band contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <p class="contact-lead">Happy to talk about data pipelines and data modeling.</p>
-      <p class="contact-email"><a href="mailto:karkerakartik27@gmail.com" data-umami-event="email-click" data-umami-event-from="footer">karkerakartik27@gmail.com</a></p>
-      <ul class="hero-links">
-        <li><a href="https://github.com/Kartik11082" data-umami-event="profile-click" data-umami-event-to="github" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
-        <li><a href="https://www.linkedin.com/in/kartikkarkera/" data-umami-event="profile-click" data-umami-event-to="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
-        <li><a href="resume.pdf" data-umami-event="resume-open" data-umami-event-from="footer" target="_blank" rel="noopener noreferrer">Resume (PDF)<span class="sr-only"> (opens in new tab)</span></a></li>
-      </ul>
-    </section>
-  </main>
+      <section class="band" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <div
+          class="role-filter"
+          role="group"
+          aria-label="Filter projects and skills by role"
+          hidden
+        >
+          <button type="button" data-role-filter="" aria-pressed="true">All</button>
+          <button type="button" data-role-filter="data-engineering" aria-pressed="false">
+            Data Engineering
+          </button>
+          <button type="button" data-role-filter="backend" aria-pressed="false">
+            Backend Engineering
+          </button>
+          <button type="button" data-role-filter="applied-data-science" aria-pressed="false">
+            Applied Data Science
+          </button>
+        </div>
+        <p class="sr-only filter-status" role="status" aria-live="polite"></p>
+        <ul class="cards">
+          <li class="card" data-roles="data-engineering backend">
+            <img
+              class="cover"
+              src="/src/assets/projects/midnight-commits.svg"
+              alt=""
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="card-body">
+              <p class="card-badges"><span class="badge badge-quiet">Personal project</span></p>
+              <h3>
+                <a
+                  href="https://github.com/Kartik11082/MidnightCommits"
+                  data-umami-event="project-click"
+                  data-umami-event-project="MidnightCommits"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >MidnightCommits<span class="sr-only"> (opens in new tab)</span></a
+                >
+              </h3>
+              <p class="card-star">
+                <strong>Challenge:</strong> Make the global stream of public GitHub commits visible
+                as it happens.
+              </p>
+              <p class="card-star">
+                <strong>Action:</strong> Ingested commit events through Kafka and pushed them over
+                FastAPI WebSockets to a 3D globe that separates day and night commits.
+              </p>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>Kafka</li>
+                <li>FastAPI</li>
+                <li>WebSockets</li>
+                <li>Docker</li>
+                <li>React</li>
+              </ul>
+              <ul class="card-links">
+                <li>
+                  <a
+                    href="https://github.com/Kartik11082/MidnightCommits"
+                    data-umami-event="project-click"
+                    data-umami-event-project="MidnightCommits"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="card" data-roles="backend data-engineering">
+            <img
+              class="cover"
+              src="/src/assets/projects/waypoint.svg"
+              alt=""
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="card-body">
+              <p class="card-badges"><span class="badge badge-quiet">Personal project</span></p>
+              <h3>
+                <a
+                  href="https://github.com/Kartik11082/Waypoint"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Waypoint"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Waypoint<span class="sr-only"> (opens in new tab)</span></a
+                >
+              </h3>
+              <p class="card-star">
+                <strong>Challenge:</strong> Map where each day's news happens without calling an LLM
+                for every visitor.
+              </p>
+              <p class="card-star">
+                <strong>Action:</strong> A daily serverless job pulls headlines, uses Amazon Bedrock
+                to extract each event's location as a bounding box, and caches one story set in
+                DynamoDB.
+              </p>
+              <p class="card-result">
+                <strong>Result:</strong> Every user is served from that one cached set.
+              </p>
+              <ul class="tags" aria-label="Stack">
+                <li>AWS Lambda</li>
+                <li>FastAPI</li>
+                <li>DynamoDB</li>
+                <li>Bedrock</li>
+                <li>CloudFront</li>
+                <li>AWS SAM</li>
+              </ul>
+              <ul class="card-links">
+                <li>
+                  <a
+                    href="https://github.com/Kartik11082/Waypoint"
+                    data-umami-event="project-click"
+                    data-umami-event-project="Waypoint"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="card" data-roles="data-engineering applied-data-science">
+            <img
+              class="cover"
+              src="/src/assets/projects/traceline.svg"
+              alt=""
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="card-body">
+              <p class="card-badges">
+                <span class="badge badge-quiet">Hackathon project</span
+                ><span class="badge">1st place · TidalHack @ TAMU</span>
+              </p>
+              <h3>
+                <a
+                  href="https://github.com/Kartik11082/Traceline-TidalHack2026"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Traceline (source)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Traceline: Pipeline Anomaly Detection<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h3>
+              <p class="card-star">
+                <strong>Challenge:</strong> Track pipeline corrosion across three inspection runs
+                (2007–2022) from two vendors whose odometer readings drifted by up to ~178 ft.
+              </p>
+              <p class="card-star">
+                <strong>Action:</strong> Aligned the runs against fixed hardware anchors, then
+                matched defects using tolerance gates, confidence scoring and negative-growth flags.
+              </p>
+              <p class="card-result">
+                <strong>Result:</strong> 11,346 records processed and ~1,300 defects linked across
+                runs.
+              </p>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>Pandas</li>
+                <li>NumPy</li>
+              </ul>
+              <ul class="card-links">
+                <li>
+                  <a
+                    href="https://github.com/Kartik11082/Traceline-TidalHack2026"
+                    data-umami-event="project-click"
+                    data-umami-event-project="Traceline (source)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="http://tidalfrontend.s3-website-us-east-1.amazonaws.com/"
+                    data-umami-event="project-click"
+                    data-umami-event-project="Traceline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Live demo<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="card" data-roles="applied-data-science">
+            <img
+              class="cover"
+              src="/src/assets/projects/chihuahua-muffin.svg"
+              alt=""
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="card-body">
+              <p class="card-badges">
+                <span class="badge badge-quiet">Hackathon project</span
+                ><span class="badge">3rd place · 3LC × AWS Club Hackathon</span>
+              </p>
+              <h3>
+                <a
+                  href="https://github.com/Kartik11082/3LCxAWSHackathon#images---accuracy935"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Data-Centric AI Hackathon"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Data-Centric AI Hackathon<span class="sr-only"> (opens in new tab)</span></a
+                >
+              </h3>
+              <p class="card-star">
+                <strong>Challenge:</strong> Improve a fixed ResNet-18 classifier by changing only
+                its training data: no architecture changes, external data or pretrained weights.
+              </p>
+              <p class="card-star">
+                <strong>Action:</strong> Relabeled low-confidence samples, rebalanced classes and
+                reweighted samples using embedding analysis.
+              </p>
+              <p class="card-result"><strong>Result:</strong> 93.5% validation accuracy.</p>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>ResNet-18</li>
+                <li>3LC</li>
+                <li>AWS</li>
+              </ul>
+              <ul class="card-links">
+                <li>
+                  <a
+                    href="https://github.com/Kartik11082/Data-centric-chihuahua-vs-muffin#images---accuracy935"
+                    data-umami-event="project-click"
+                    data-umami-event-project="Data-Centric AI Hackathon"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ul>
 
-  <footer class="site-footer">
-    <p>© 2026 Kartik Karkera</p>
-  </footer>
+        <h3 class="more-title">Other work</h3>
+        <ul class="more-list">
+          <li data-roles="data-engineering applied-data-science">
+            <a
+              href="https://github.com/Kartik11082/Noisy-to-Nice---Data-Centric"
+              data-umami-event="project-click"
+              data-umami-event-project="Noisy to Nice"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Noisy to Nice<span class="sr-only"> (opens in new tab)</span></a
+            >: messy CSVs need cleaning before analysis, so it runs deterministic quality checks
+            (missing and null values, duplicate rows), then uses Amazon Bedrock to draft cleanup
+            recommendations.
+          </li>
+          <li data-roles="applied-data-science">
+            <a
+              href="https://devpost.com/software/potionwatch"
+              data-umami-event="project-click"
+              data-umami-event-project="PotionWatch"
+              target="_blank"
+              rel="noopener noreferrer"
+              >PotionWatch<span class="sr-only"> (opens in new tab)</span></a
+            >: to surface suspicious oil and gas transactions, it runs anomaly detection and flags
+            unusual records for review (HackUTD 2025).
+          </li>
+          <li id="project-duo" data-roles="backend">
+            <a
+              href="https://github.com/Kartik11082/duo-agent"
+              data-umami-event="project-click"
+              data-umami-event-project="Duo"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Duo<span class="sr-only"> (opens in new tab)</span></a
+            >
+            (in progress): to automate GitHub event handling while keeping a person in control, a
+            LangGraph workflow with durable checkpoints acts only after approval over Telegram.
+          </li>
+        </ul>
+      </section>
 
-  <script type="module" src="/src/main.js"></script>
-</body>
+      <div class="band split">
+        <section id="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <div
+            class="role-filter"
+            role="group"
+            aria-label="Filter projects and skills by role"
+            hidden
+          >
+            <button type="button" data-role-filter="" aria-pressed="true">All</button>
+            <button type="button" data-role-filter="data-engineering" aria-pressed="false">
+              Data Engineering
+            </button>
+            <button type="button" data-role-filter="backend" aria-pressed="false">
+              Backend Engineering
+            </button>
+            <button type="button" data-role-filter="applied-data-science" aria-pressed="false">
+              Applied Data Science
+            </button>
+          </div>
+          <dl class="skills">
+            <div data-roles="data-engineering backend">
+              <dt>SQL</dt>
+              <dd>PostgreSQL</dd>
+            </div>
+            <div data-roles="data-engineering backend">
+              <dt>Data modeling</dt>
+              <dd>Relational schemas, audit and versioned history, hot–cold storage design</dd>
+            </div>
+            <div data-roles="data-engineering applied-data-science">
+              <dt>Processing</dt>
+              <dd>Python, Pandas, NumPy, Apache Spark (PySpark)</dd>
+            </div>
+            <div data-roles="data-engineering backend">
+              <dt>Streaming and events</dt>
+              <dd>Kafka, EventBridge, DynamoDB Streams</dd>
+            </div>
+            <div data-roles="data-engineering backend">
+              <dt>AWS</dt>
+              <dd>Lambda, AppSync, S3, CloudFront, AWS SAM</dd>
+            </div>
+            <div data-roles="data-engineering backend">
+              <dt>Storage</dt>
+              <dd>PostgreSQL, DynamoDB, Amazon S3</dd>
+            </div>
+            <div data-roles="backend">
+              <dt>APIs and services</dt>
+              <dd>FastAPI, REST APIs, WebSockets, Docker</dd>
+            </div>
+            <div data-roles="applied-data-science">
+              <dt>Applied ML</dt>
+              <dd>
+                Data-centric training (relabeling, rebalancing, reweighting), embedding analysis,
+                anomaly detection
+              </dd>
+            </div>
+            <div data-roles="applied-data-science backend">
+              <dt>LLMs and optimization</dt>
+              <dd>Amazon Bedrock, RAG, LangGraph, OR-Tools CP-SAT</dd>
+            </div>
+          </dl>
+        </section>
 
+        <section id="certifications" aria-labelledby="certifications-title">
+          <h2 id="certifications-title">Certifications</h2>
+          <ul class="creds">
+            <li>
+              <h3>
+                <a
+                  href="https://www.credly.com/badges/8adf2868-1640-4895-95ec-7a0e9704d1d1/public_url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >AWS Certified Data Engineer – Associate<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h3>
+              <p class="muted">Amazon Web Services · <time datetime="2025-09">Sep 2025</time></p>
+            </li>
+            <li>
+              <h3>
+                <a
+                  href="https://credentials.databricks.com/75f367a3-cf8c-45ce-b39d-c3384487bf9d#acc.JibSoBl7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Databricks Certified Associate Developer for Apache Spark – Python<span
+                    class="sr-only"
+                  >
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h3>
+              <p class="muted">Databricks · <time datetime="2026-01">Jan 2026</time></p>
+            </li>
+            <li>
+              <h3>
+                <a
+                  href="https://www.credly.com/badges/b15fddf3-6766-433e-b48c-aaceff853a53/public_url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >AWS Certified Solutions Architect – Associate<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h3>
+              <p class="muted">Amazon Web Services · <time datetime="2025-07">Jul 2025</time></p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="band" id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <ul class="edu">
+          <li>
+            <h3>MS Computer Science</h3>
+            <p>University of Texas at Dallas</p>
+            <p class="muted">
+              <time datetime="2024-08">Aug 2024</time> – <time datetime="2026-05">May 2026</time> ·
+              GPA 3.67/4.0
+            </p>
+            <p class="edu-roles">
+              Teaching Assistant, Computer Architecture (2025–2026) · Technical Officer (Backend),
+              AWS Club (2024–2026)
+            </p>
+          </li>
+          <li>
+            <h3>BE Computer Science</h3>
+            <p>University of Mumbai</p>
+            <p class="muted">
+              <time datetime="2019-08">Aug 2019</time> – <time datetime="2023-05">May 2023</time>
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="band contact" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p class="contact-lead">Happy to talk about data pipelines and data modeling.</p>
+        <p class="contact-email">
+          <a
+            href="mailto:karkerakartik27@gmail.com"
+            data-umami-event="email-click"
+            data-umami-event-from="footer"
+            >karkerakartik27@gmail.com</a
+          >
+        </p>
+        <ul class="hero-links">
+          <li>
+            <a
+              href="https://github.com/Kartik11082"
+              data-umami-event="profile-click"
+              data-umami-event-to="github"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub<span class="sr-only"> (opens in new tab)</span></a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/kartikkarkera/"
+              data-umami-event="profile-click"
+              data-umami-event-to="linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn<span class="sr-only"> (opens in new tab)</span></a
+            >
+          </li>
+          <li>
+            <a
+              href="resume.pdf"
+              data-umami-event="resume-open"
+              data-umami-event-from="footer"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Resume (PDF)<span class="sr-only"> (opens in new tab)</span></a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Kartik Karkera</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
