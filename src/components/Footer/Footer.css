@@ -25,12 +25,12 @@
   overflow-wrap: anywhere;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--accent-blue);
+  color: var(--accent-2);
   text-decoration: none;
 }
 
 .footer-link:hover {
-  color: var(--accent-blue);
+  color: var(--accent-2);
   opacity: 0.8;
 }
 
