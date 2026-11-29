@@ -17,7 +17,7 @@ Data engineer with production pipeline experience (event-driven pipelines, hotâ€
 
 ## Capabilities and Constraints
 - Single static HTML page built with Vite; all content must be present in the served HTML (no client-side rendering).
-- Hosted on GitHub Pages, custom domain madebykartik.us; the build may also run under a /Portfolio/ subpath, so asset links must not assume the root.
+- Hosted on GitHub Pages at https://kartik11082.github.io/Portfolio/ (no custom domain). The build runs under the /Portfolio/ subpath, so asset links must not assume the root.
 - Umami analytics via data-umami-event attributes; keep them.
 - Resume is public/resume.pdf.
 
