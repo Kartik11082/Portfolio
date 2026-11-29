@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import "./ResumeModal.css";
 
+const RESUME_URL = `${import.meta.env.BASE_URL}resume.pdf`;
+
 const ResumeModal = ({ isOpen, onClose }) => {
   // Prevent background body scrolling when the modal is open
   useEffect(() => {
@@ -41,7 +43,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
           <div className="resume-modal-title">Resume Viewer</div>
           <div className="resume-modal-actions">
             <a
-              href="/resume.pdf"
+              href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="modal-action-btn open-btn"
@@ -50,7 +52,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
               Open
             </a>
             <a
-              href="/resume.pdf"
+              href={RESUME_URL}
               download="Kartik_Karkera_Resume.pdf"
               className="modal-action-btn download-btn"
               title="Download PDF directly"
@@ -70,14 +72,14 @@ const ResumeModal = ({ isOpen, onClose }) => {
           <div className="resume-fallback">
             <p>
               Preview not supported on this device?{" "}
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+              <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
                 Open resume in new tab
               </a>{" "}
               or tap Download.
             </p>
           </div>
           <iframe
-            src="/resume.pdf#toolbar=0"
+            src={`${RESUME_URL}#toolbar=0`}
             title="Kartik Karkera Resume"
             className="resume-iframe"
           />
