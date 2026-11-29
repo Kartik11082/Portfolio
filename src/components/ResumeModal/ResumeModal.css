@@ -4,7 +4,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(20, 17, 13, 0.8);
+  background: rgb(var(--rgb-bg) / 0.8);
   backdrop-filter: blur(14px);
   z-index: 2000;
   display: flex;
@@ -22,7 +22,7 @@
   overflow: hidden;
   border: 1px solid var(--surface-border);
   box-shadow: var(--shadow-strong);
-  background: rgba(27, 24, 19, 0.96);
+  background: rgb(var(--rgb-surface) / 0.96);
   border-radius: var(--radius-lg);
   animation: modalSlideUp 0.32s var(--ease-out-back) forwards;
 }
@@ -33,7 +33,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--space-4);
-  background: rgba(237, 230, 214, 0.02);
+  background: rgb(var(--rgb-text) / 0.02);
   border-bottom: 1px solid var(--surface-border);
   user-select: none;
 }
@@ -99,20 +99,20 @@
 }
 
 .download-btn {
-  color: var(--accent-gold);
-  border-color: rgba(224, 104, 46, 0.35);
-  background: rgba(224, 104, 46, 0.07);
+  color: var(--accent);
+  border-color: rgb(var(--rgb-accent) / 0.35);
+  background: rgb(var(--rgb-accent) / 0.07);
 }
 
 .open-btn {
   color: var(--text-100);
   border-color: var(--surface-border);
-  background: rgba(237, 230, 214, 0.04);
+  background: rgb(var(--rgb-text) / 0.04);
 }
 
 .open-btn:hover {
-  border-color: rgba(201, 168, 106, 0.4);
-  background: rgba(237, 230, 214, 0.07);
+  border-color: rgb(var(--rgb-line) / 0.4);
+  background: rgb(var(--rgb-text) / 0.07);
 }
 
 .resume-fallback {
@@ -120,15 +120,15 @@
   font-size: 0.78rem;
   color: var(--text-300);
   border-bottom: 1px solid var(--surface-border);
-  background: rgba(237, 230, 214, 0.02);
+  background: rgb(var(--rgb-text) / 0.02);
 }
 .resume-fallback a {
-  color: var(--accent-gold);
+  color: var(--accent);
 }
 
 .download-btn:hover {
-  background: rgba(224, 104, 46, 0.16);
-  border-color: var(--accent-gold);
+  background: rgb(var(--rgb-accent) / 0.16);
+  border-color: var(--accent);
   color: var(--text-100);
   box-shadow: none;
 }
@@ -140,13 +140,13 @@
 
 .close-btn:hover {
   color: var(--text-100);
-  border-color: rgba(201, 168, 106, 0.35);
-  background: rgba(237, 230, 214, 0.06);
+  border-color: rgb(var(--rgb-line) / 0.35);
+  background: rgb(var(--rgb-text) / 0.06);
 }
 
 .resume-modal-body {
   flex: 1;
-  background: #171410;
+  background: var(--bg-850);
   position: relative;
 }
 
@@ -154,7 +154,7 @@
   width: 100%;
   height: 100%;
   border: none;
-  background: #171410;
+  background: var(--bg-850);
 }
 
 @keyframes modalOverlayFade {

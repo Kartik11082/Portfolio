@@ -43,13 +43,13 @@
 }
 .craft-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(201, 168, 106, 0.3);
+  border-color: rgb(var(--rgb-line) / 0.3);
   box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.8);
 }
 .craft-media {
   aspect-ratio: 16/9;
   overflow: hidden;
-  border-bottom: 1px solid rgba(201, 168, 106, 0.12);
+  border-bottom: 1px solid rgb(var(--rgb-line) / 0.12);
 }
 .craft-media img {
   width: 100%;
@@ -64,13 +64,13 @@
   gap: 0.4rem;
   padding: 1rem;
   background:
-    repeating-linear-gradient(0deg, rgba(237, 230, 214, 0.035) 0 1px, transparent 1px 8px),
-    linear-gradient(135deg, rgba(224, 104, 46, 0.1), rgba(237, 230, 214, 0.02));
+    repeating-linear-gradient(0deg, rgb(var(--rgb-text) / 0.035) 0 1px, transparent 1px 8px),
+    linear-gradient(135deg, rgb(var(--rgb-accent) / 0.1), rgb(var(--rgb-text) / 0.02));
   font-family: var(--font-mono);
 }
 .craft-fallback-prompt {
   font-size: 0.82rem;
-  color: #ede6d6;
+  color: var(--text-100);
 }
 .craft-fallback-sub {
   font-size: 0.72rem;
@@ -117,7 +117,7 @@
 .craft-link {
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  color: var(--accent-gold);
+  color: var(--accent);
   text-decoration: none;
   min-height: 44px;
   display: inline-flex;
@@ -162,25 +162,25 @@
 
 .hack-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(201, 168, 106, 0.3);
+  border-color: rgb(var(--rgb-line) / 0.3);
   box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.8);
 }
 
 .hack-first {
-  border-color: rgba(201, 168, 106, 0.4);
-  box-shadow: 0 8px 24px -14px rgba(201, 168, 106, 0.15);
+  border-color: rgb(var(--rgb-line) / 0.4);
+  box-shadow: 0 8px 24px -14px rgb(var(--rgb-line) / 0.15);
 }
 
 .hack-first:hover {
-  border-color: rgba(201, 168, 106, 0.65);
-  box-shadow: 0 14px 32px -14px rgba(201, 168, 106, 0.22);
+  border-color: rgb(var(--rgb-line) / 0.65);
+  box-shadow: 0 14px 32px -14px rgb(var(--rgb-line) / 0.22);
 }
 
 .hack-media {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-bottom: 1px solid rgba(201, 168, 106, 0.12);
+  border-bottom: 1px solid rgb(var(--rgb-line) / 0.12);
 }
 
 .hack-media img {
@@ -217,21 +217,21 @@
 }
 
 .hbadge-first {
-  background: rgba(201, 168, 106, 0.92);
-  color: #1a140b;
+  background: rgb(var(--rgb-line) / 0.92);
+  color: var(--bg-900);
   box-shadow: 0 2px 8px -4px rgba(0, 0, 0, 0.5);
 }
 
 .hbadge-win {
   background: transparent;
-  color: #c9a86a;
-  border: 1px solid rgba(201, 168, 106, 0.45);
+  color: var(--accent-2);
+  border: 1px solid rgb(var(--rgb-line) / 0.45);
 }
 
 .hbadge-event {
-  background: rgba(27, 24, 19, 0.85);
+  background: rgb(var(--rgb-surface) / 0.85);
   color: var(--text-200);
-  border: 1px solid rgba(201, 168, 106, 0.16);
+  border: 1px solid rgb(var(--rgb-line) / 0.16);
   backdrop-filter: blur(6px);
   margin-left: auto;
 }
@@ -288,11 +288,11 @@
 
 .other-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(201, 168, 106, 0.3);
+  border-color: rgb(var(--rgb-line) / 0.3);
 }
 
 .other-card-wip {
-  border-color: rgba(201, 168, 106, 0.28);
+  border-color: rgb(var(--rgb-line) / 0.28);
 }
 
 .other-header {
@@ -314,8 +314,8 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #c9a86a;
-  border: 1px solid rgba(201, 168, 106, 0.4);
+  color: var(--accent-2);
+  border: 1px solid rgb(var(--rgb-line) / 0.4);
   border-radius: 999px;
   padding: 0.1rem 0.4rem;
   flex-shrink: 0;
@@ -342,7 +342,7 @@
 
 .other-card:hover .card-dest,
 .hack-card:hover .card-dest {
-  color: var(--accent-gold);
+  color: var(--accent);
 }
 
 .other-summary {
@@ -361,8 +361,8 @@
 
 /* ── Shared tech pill ───────────────────────────── */
 .tech-pill {
-  border: 1px solid rgba(201, 168, 106, 0.16);
-  background: rgba(237, 230, 214, 0.03);
+  border: 1px solid rgb(var(--rgb-line) / 0.16);
+  background: rgb(var(--rgb-text) / 0.03);
   border-radius: 999px;
   padding: 0.18rem 0.55rem;
   font-size: 0.68rem;
