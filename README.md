@@ -6,12 +6,10 @@ Personal portfolio of Kartik Karkera: experience, projects, and certifications.
 
 ## Stack
 
-React 18 and Vite, plain CSS with design tokens in `src/index.css`. No UI framework.
+A single static, semantic HTML page (`index.html`) with one stylesheet (`src/styles.css`), built with Vite. No framework, no client-side rendering: all content is in the HTML.
 
 ## Notable details
 
-- **Name intro:** `src/components/Title/IntroName.jsx` types the name with a single caret. The full text is always rendered and untyped characters are hidden, so the layout is fixed from the first frame and the overlay lands exactly on the hero heading.
-- **Motion:** scroll reveals use `IntersectionObserver`, and every animation respects `prefers-reduced-motion`.
 - **Analytics:** optional, cookie-free [Umami](https://umami.is/). Disabled unless `VITE_UMAMI_WEBSITE_ID` is set (see `.env.example`).
 
 ## Run locally
