@@ -94,14 +94,14 @@
           <div class="tl-body">
             <h3>Machine Learning Engineer Intern</h3>
             <p class="tl-org">Kapi Advisors · Dallas, TX</p>
-            <p class="tl-summary">Supplier sourcing data: a quote conformance layer, audit data modeling, a constraint-based optimizer and RAG latency work.</p>
+            <p class="tl-summary">Supplier quotes arrived in different currencies, units of measure and price tiers, so buyers couldn't score them side by side.</p>
             <details class="tl-details">
               <summary>Highlights</summary>
               <ul>
-                <li>Built a conformance layer that converts supplier quotes into one comparable model before scoring (currency, unit of measure across five dimensions, and quantity-tiered pricing), storing each calculation's inputs and formula for traceability.</li>
-                <li>Modeled audit data in PostgreSQL (versioned quotations, an append-only clarification log, superseded-not-overwritten approvals, and frozen optimizer-run snapshots) so every allocation decision is traceable.</li>
-                <li>Built an integration adapter that maps quotes, pricing tiers and eligibility records into the optimizer service's request format and returns allocation recommendations for buyer review.</li>
-                <li>Developing a sourcing optimizer on OR-Tools CP-SAT that allocates suppliers under demand, budget, minimum-order and supplier-count constraints.</li>
+                <li>Quotes couldn't be compared directly, so I built a conformance layer that converts each one to a single model (currency, unit of measure across five dimensions, quantity-tiered pricing). It stores every calculation's inputs and formula, so each score is traceable.</li>
+                <li>Allocation decisions needed an audit trail, so I modeled audit data in PostgreSQL: versioned quotations, an append-only clarification log, approvals that are superseded rather than overwritten, and frozen optimizer-run snapshots. Every allocation decision now traces back to its inputs.</li>
+                <li>The optimizer service expects its own request format, so I built an adapter that maps quotes, pricing tiers and eligibility records into it and returns allocation recommendations for buyer review.</li>
+                <li>Buyers must split demand across suppliers within budget, minimum-order and supplier-count limits, so I'm developing an OR-Tools CP-SAT optimizer that allocates suppliers under those constraints.</li>
                 <li>Cut the P95 latency of a retrieval-augmented generation (RAG) service from 20 s to 15 s, measured from production traces and logs.</li>
               </ul>
             </details>
@@ -113,15 +113,15 @@
           <div class="tl-body">
             <h3>Software Engineer</h3>
             <p class="tl-org">PyCray Technologies · Noida, India</p>
-            <p class="tl-summary">Data engineering for an algorithmic trading platform: Lambda ETL into PostgreSQL, a daily dashboard pipeline and hot–cold storage.</p>
+            <p class="tl-summary">An algorithmic trading platform kept live trades in DynamoDB but ran reporting on PostgreSQL.</p>
             <details class="tl-details">
               <summary>Highlights</summary>
               <ul>
-                <li>Built Lambda ETL jobs, triggered by EventBridge, that loaded ~500 trading records per run from DynamoDB into 3 PostgreSQL tables.</li>
-                <li>Made the loads idempotent: each run recorded its EventBridge event ID and the keys it inserted, so a Lambda that crashed and retried never wrote duplicate rows.</li>
-                <li>Built a daily pipeline that aggregated active users, open positions and profit and loss for the business dashboard.</li>
-                <li>Designed a hot–cold architecture: DynamoDB for live trades and PostgreSQL for historical analytics, keeping reporting queries off the operational store.</li>
-                <li>Built an event-driven pipeline on DynamoDB Streams and AppSync that delivered position updates to clients in under 50 ms end to end.</li>
+                <li>To get trading records into reporting, I built EventBridge-triggered Lambda ETL jobs that load ~500 records per run from DynamoDB into 3 PostgreSQL tables.</li>
+                <li>A Lambda that crashed and retried could write duplicate rows, so each run records its EventBridge event ID and the keys it inserted. Retried runs never duplicate data.</li>
+                <li>The business needed a daily view of activity, so I built a pipeline that aggregates active users, open positions and profit and loss for the dashboard.</li>
+                <li>To keep reporting queries off the live trading store, I designed a hot–cold architecture: DynamoDB for live trades, PostgreSQL for historical analytics.</li>
+                <li>Clients needed live position updates, so I built an event-driven pipeline on DynamoDB Streams and AppSync that delivers them in under 50 ms end to end.</li>
               </ul>
             </details>
             <ul class="tags" aria-label="Stack"><li>EventBridge</li><li>AWS Lambda</li><li>DynamoDB</li><li>DynamoDB Streams</li><li>PostgreSQL</li><li>AppSync</li></ul>
@@ -145,7 +145,8 @@
           <div class="card-body">
             <p class="card-badges"><span class="badge badge-quiet">Personal project</span></p>
             <h3><a href="https://github.com/Kartik11082/MidnightCommits" data-umami-event="project-click" data-umami-event-project="MidnightCommits" target="_blank" rel="noopener noreferrer">MidnightCommits<span class="sr-only"> (opens in new tab)</span></a></h3>
-            <p>Streaming pipeline that ingests public GitHub commit events through Kafka and pushes them over WebSockets to a live 3D globe, split into day and night commits.</p>
+            <p class="card-star"><strong>Challenge:</strong> Make the global stream of public GitHub commits visible as it happens.</p>
+            <p class="card-star"><strong>Action:</strong> Ingested commit events through Kafka and pushed them over FastAPI WebSockets to a 3D globe that separates day and night commits.</p>
             <ul class="tags" aria-label="Stack"><li>Python</li><li>Kafka</li><li>FastAPI</li><li>WebSockets</li><li>Docker</li><li>React</li></ul>
             <ul class="card-links">
               <li><a href="https://github.com/Kartik11082/MidnightCommits" data-umami-event="project-click" data-umami-event-project="MidnightCommits" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in new tab)</span></a></li>
@@ -157,7 +158,9 @@
           <div class="card-body">
             <p class="card-badges"><span class="badge badge-quiet">Personal project</span></p>
             <h3><a href="https://github.com/Kartik11082/Waypoint" data-umami-event="project-click" data-umami-event-project="Waypoint" target="_blank" rel="noopener noreferrer">Waypoint<span class="sr-only"> (opens in new tab)</span></a></h3>
-            <p>Serverless news-geolocation app: each day it pulls headlines, uses Amazon Bedrock to extract each event's location as a bounding box, and caches one story set in DynamoDB that every user is served from.</p>
+            <p class="card-star"><strong>Challenge:</strong> Map where each day's news happens without calling an LLM for every visitor.</p>
+            <p class="card-star"><strong>Action:</strong> A daily serverless job pulls headlines, uses Amazon Bedrock to extract each event's location as a bounding box, and caches one story set in DynamoDB.</p>
+            <p class="card-result"><strong>Result:</strong> Every user is served from that one cached set.</p>
             <ul class="tags" aria-label="Stack"><li>AWS Lambda</li><li>FastAPI</li><li>DynamoDB</li><li>Bedrock</li><li>CloudFront</li><li>AWS SAM</li></ul>
             <ul class="card-links">
               <li><a href="https://github.com/Kartik11082/Waypoint" data-umami-event="project-click" data-umami-event-project="Waypoint" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in new tab)</span></a></li>
@@ -169,8 +172,9 @@
           <div class="card-body">
             <p class="card-badges"><span class="badge badge-quiet">Hackathon project</span><span class="badge">1st place · TidalHack @ TAMU</span></p>
             <h3><a href="https://github.com/Kartik11082/Traceline-TidalHack2026" data-umami-event="project-click" data-umami-event-project="Traceline (source)" target="_blank" rel="noopener noreferrer">Traceline: Pipeline Anomaly Detection<span class="sr-only"> (opens in new tab)</span></a></h3>
-            <p>Ingests and aligns three inline inspection runs (2007–2022) from two vendors, correcting up to ~178 ft of odometer drift against fixed hardware anchors so pipeline corrosion can be tracked from run to run.</p>
-            <p class="card-result"><strong>Result:</strong> 11,346 records processed and ~1,300 defects linked across runs; tolerance gates, confidence scoring and negative-growth flags catch bad matches.</p>
+            <p class="card-star"><strong>Challenge:</strong> Track pipeline corrosion across three inspection runs (2007–2022) from two vendors whose odometer readings drifted by up to ~178 ft.</p>
+            <p class="card-star"><strong>Action:</strong> Aligned the runs against fixed hardware anchors, then matched defects using tolerance gates, confidence scoring and negative-growth flags.</p>
+            <p class="card-result"><strong>Result:</strong> 11,346 records processed and ~1,300 defects linked across runs.</p>
             <ul class="tags" aria-label="Stack"><li>Python</li><li>Pandas</li><li>NumPy</li></ul>
             <ul class="card-links">
               <li><a href="https://github.com/Kartik11082/Traceline-TidalHack2026" data-umami-event="project-click" data-umami-event-project="Traceline (source)" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in new tab)</span></a></li>
@@ -183,8 +187,9 @@
           <div class="card-body">
             <p class="card-badges"><span class="badge badge-quiet">Hackathon project</span><span class="badge">3rd place · 3LC × AWS Club Hackathon</span></p>
             <h3><a href="https://github.com/Kartik11082/3LCxAWSHackathon#images---accuracy935" data-umami-event="project-click" data-umami-event-project="Data-Centric AI Hackathon" target="_blank" rel="noopener noreferrer">Data-Centric AI Hackathon<span class="sr-only"> (opens in new tab)</span></a></h3>
-            <p>Improve an image classifier by fixing its training data instead of the model: relabel low-confidence samples, rebalance classes and reweight samples using embedding analysis.</p>
-            <p class="card-result"><strong>Result:</strong> 93.5% validation accuracy on ResNet-18, with no architecture changes, external data or pretrained weights.</p>
+            <p class="card-star"><strong>Challenge:</strong> Improve a fixed ResNet-18 classifier by changing only its training data: no architecture changes, external data or pretrained weights.</p>
+            <p class="card-star"><strong>Action:</strong> Relabeled low-confidence samples, rebalanced classes and reweighted samples using embedding analysis.</p>
+            <p class="card-result"><strong>Result:</strong> 93.5% validation accuracy.</p>
             <ul class="tags" aria-label="Stack"><li>Python</li><li>ResNet-18</li><li>3LC</li><li>AWS</li></ul>
             <ul class="card-links">
               <li><a href="https://github.com/Kartik11082/3LCxAWSHackathon#images---accuracy935" data-umami-event="project-click" data-umami-event-project="Data-Centric AI Hackathon" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in new tab)</span></a></li>
@@ -195,9 +200,9 @@
 
       <h3 class="more-title">Other work</h3>
       <ul class="more-list">
-        <li data-roles="data-engineering applied-data-science"><a href="https://github.com/Kartik11082/Noisy-to-Nice---Data-Centric" data-umami-event="project-click" data-umami-event-project="Noisy to Nice" target="_blank" rel="noopener noreferrer">Noisy to Nice<span class="sr-only"> (opens in new tab)</span></a>: CSV profiling pipeline that runs deterministic data-quality checks (missing and null values, duplicate rows), then uses Amazon Bedrock to draft cleanup recommendations.</li>
-        <li data-roles="applied-data-science"><a href="https://devpost.com/software/potionwatch" data-umami-event="project-click" data-umami-event-project="PotionWatch" target="_blank" rel="noopener noreferrer">PotionWatch<span class="sr-only"> (opens in new tab)</span></a>: anomaly detection on oil and gas transaction records, flagging unusual transactions for review (HackUTD 2025).</li>
-        <li id="project-duo" data-roles="backend"><a href="https://github.com/Kartik11082/duo-agent" data-umami-event="project-click" data-umami-event-project="Duo" target="_blank" rel="noopener noreferrer">Duo<span class="sr-only"> (opens in new tab)</span></a> (in progress): human-in-the-loop automation agent; a LangGraph workflow with durable checkpoints that acts on GitHub events only after approval over Telegram.</li>
+        <li data-roles="data-engineering applied-data-science"><a href="https://github.com/Kartik11082/Noisy-to-Nice---Data-Centric" data-umami-event="project-click" data-umami-event-project="Noisy to Nice" target="_blank" rel="noopener noreferrer">Noisy to Nice<span class="sr-only"> (opens in new tab)</span></a>: messy CSVs need cleaning before analysis, so it runs deterministic quality checks (missing and null values, duplicate rows), then uses Amazon Bedrock to draft cleanup recommendations.</li>
+        <li data-roles="applied-data-science"><a href="https://devpost.com/software/potionwatch" data-umami-event="project-click" data-umami-event-project="PotionWatch" target="_blank" rel="noopener noreferrer">PotionWatch<span class="sr-only"> (opens in new tab)</span></a>: to surface suspicious oil and gas transactions, it runs anomaly detection and flags unusual records for review (HackUTD 2025).</li>
+        <li id="project-duo" data-roles="backend"><a href="https://github.com/Kartik11082/duo-agent" data-umami-event="project-click" data-umami-event-project="Duo" target="_blank" rel="noopener noreferrer">Duo<span class="sr-only"> (opens in new tab)</span></a> (in progress): to automate GitHub event handling while keeping a person in control, a LangGraph workflow with durable checkpoints acts only after approval over Telegram.</li>
       </ul>
     </section>
 
