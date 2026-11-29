@@ -565,6 +565,15 @@ section[id] {
   color: var(--ink);
 }
 
+.card-body > p.card-star + p.card-star {
+  margin-top: 0.5rem;
+}
+
+.card-star strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
 .role-filter {
   display: flex;
   flex-wrap: wrap;
