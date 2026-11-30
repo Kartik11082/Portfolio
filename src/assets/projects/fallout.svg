@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+<defs>
+<pattern id="d" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#1d2a27" fill-opacity="0.07"/></pattern>
+</defs>
+<rect width="640" height="360" fill="#eef2ef"/>
+<rect width="640" height="360" fill="url(#d)"/>
+<!-- eleven yearly files, processed one per run -->
+<g stroke="#5b6b67" stroke-opacity="0.6" stroke-width="1.2">
+<rect x="70" y="96" width="26" height="34"/><rect x="104" y="96" width="26" height="34"/><rect x="138" y="96" width="26" height="34"/>
+<rect x="172" y="96" width="26" height="34"/><rect x="206" y="96" width="26" height="34"/><rect x="240" y="96" width="26" height="34"/>
+<rect x="274" y="96" width="26" height="34"/><rect x="308" y="96" width="26" height="34"/>
+</g>
+<g stroke="#5b6b67" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3">
+<rect x="342" y="96" width="26" height="34"/><rect x="376" y="96" width="26" height="34"/><rect x="410" y="96" width="26" height="34"/>
+</g>
+<g fill="#0f766e" fill-opacity="0.55">
+<rect x="74" y="100" width="18" height="26"/><rect x="108" y="100" width="18" height="26"/><rect x="142" y="100" width="18" height="26"/>
+<rect x="176" y="100" width="18" height="26"/><rect x="210" y="100" width="18" height="26"/><rect x="244" y="100" width="18" height="26"/>
+<rect x="278" y="100" width="18" height="26"/>
+</g>
+<rect x="312" y="100" width="18" height="26" fill="#0f766e"/>
+<!-- current year flows into cumulative state -->
+<path d="M321 136V196" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="3 4" stroke-opacity="0.7"/>
+<rect x="250" y="200" width="142" height="40" rx="4" stroke="#1d2a27" stroke-opacity="0.55" stroke-width="1.4" fill="#fbfaf7"/>
+<g stroke="#1d2a27" stroke-opacity="0.2" stroke-width="1"><path d="M262 214H380M262 226H350"/></g>
+<!-- state-level aggregates -->
+<path d="M392 220C440 220 450 250 488 250" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="3 4" stroke-opacity="0.7"/>
+<g fill="#0f766e">
+<rect x="496" y="226" width="10" height="44" fill-opacity="0.45"/>
+<rect x="512" y="208" width="10" height="62" fill-opacity="0.6"/>
+<rect x="528" y="240" width="10" height="30" fill-opacity="0.45"/>
+<rect x="544" y="218" width="10" height="52" fill-opacity="0.6"/>
+<rect x="560" y="234" width="10" height="36" fill-opacity="0.45"/>
+</g>
+<path d="M490 270H576" stroke="#1d2a27" stroke-opacity="0.45" stroke-width="1.2"/>
+</svg>
