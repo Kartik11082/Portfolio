@@ -103,25 +103,26 @@
         <ul class="proof" aria-label="Highlights">
           <li>
             <strong>Trading data pipelines:</strong> EventBridge-triggered Lambda ETL from DynamoDB
-            into PostgreSQL, and live price and position updates delivered to browsers in under 50 ms
-            (PyCray Technologies).
+            into PostgreSQL, and live price and position updates delivered to browsers in under 50
+            ms (PyCray Technologies).
           </li>
           <li>
-            <strong>RAG latency:</strong> profiled the router, planner, reranker and answer stages of
-            an Amazon Bedrock RAG assistant; P95 complex-query latency fell from 20 s to 15 s (Kapi
+            <strong>RAG latency:</strong> profiled the router, planner, reranker and answer stages
+            of an Amazon Bedrock RAG assistant; P95 complex-query latency fell from 20 s to 15 s
+            (Kapi Advisors).
+          </li>
+          <li>
+            <strong>Sourcing data:</strong> Python and PostgreSQL quote normalization feeding
+            OR-Tools CP-SAT allocation, with an auditable history of every sourcing decision (Kapi
             Advisors).
           </li>
           <li>
-            <strong>Sourcing data:</strong> Python and PostgreSQL quote normalization feeding OR-Tools
-            CP-SAT allocation, with an auditable history of every sourcing decision (Kapi Advisors).
+            <strong>Certifications:</strong> AWS Data Engineer – Associate, AWS Solutions Architect
+            – Associate and Databricks Associate Developer for Apache Spark.
           </li>
           <li>
-            <strong>Certifications:</strong> AWS Data Engineer – Associate, AWS Solutions Architect –
-            Associate and Databricks Associate Developer for Apache Spark.
-          </li>
-          <li>
-            <strong>Hackathons:</strong> winner of the RCP track at TidalHack 2026 and 3rd place at the
-            3LC × AWS Club Hackathon.
+            <strong>Hackathons:</strong> winner of the RCP track at TidalHack 2026 and 3rd place at
+            the 3LC × AWS Club Hackathon.
           </li>
         </ul>
 
@@ -174,19 +175,19 @@
             <p class="tl-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
             <div class="tl-body">
               <h3>Machine Learning Engineer Intern</h3>
-              <p class="tl-org">Kapi Advisors · Dallas, TX</p>
+              <p class="tl-org">Kapi Advisors · Carrollton, TX (Remote)</p>
               <p class="tl-summary">
-                Supplier quotes arrived in different currencies, units of measure and price tiers,
-                so buyers couldn't score them side by side.
+                Supplier quotes arrived with different currencies, pack sizes, discounts, taxes and
+                freight, so buyers couldn't compare them side by side.
               </p>
               <details class="tl-details">
                 <summary>Highlights</summary>
                 <ul>
                   <li>
-                    Quotes couldn't be compared directly, so I built a conformance layer that
-                    converts each one to a single model (currency, unit of measure across five
-                    dimensions, quantity-tiered pricing). It stores every calculation's inputs and
-                    formula, so each score is traceable.
+                    Quotes couldn't be compared directly, so I built Python and PostgreSQL quote
+                    normalization services covering currency, pack size, discounts, taxes and
+                    freight. Each calculation's inputs and formula are stored, so every score is
+                    traceable.
                   </li>
                   <li>
                     Allocation decisions needed an audit trail, so I modeled audit data in
@@ -205,8 +206,9 @@
                     allocates suppliers under those constraints.
                   </li>
                   <li>
-                    Cut the P95 latency of a retrieval-augmented generation (RAG) service from 20 s
-                    to 15 s, measured from production traces and logs.
+                    Complex queries to an Amazon Bedrock agentic RAG assistant were slow, so I
+                    profiled its router, planner, reranker and answer stages with pytest benchmarks
+                    and a QA sheet. P95 complex-query latency fell from 20 s to 15 s (25%).
                   </li>
                 </ul>
               </details>
@@ -224,7 +226,7 @@
               <time datetime="2023-05">May 2023</time> – <time datetime="2024-06">Jun 2024</time>
             </p>
             <div class="tl-body">
-              <h3>Software Engineer</h3>
+              <h3>Software Developer</h3>
               <p class="tl-org">PyCray Technologies · Noida, India</p>
               <p class="tl-summary">
                 An algorithmic trading platform kept live trades in DynamoDB but ran reporting on
@@ -235,7 +237,7 @@
                 <ul>
                   <li>
                     To get trading records into reporting, I built EventBridge-triggered Lambda ETL
-                    jobs that load ~500 records per run from DynamoDB into 3 PostgreSQL tables.
+                    jobs that load ~500 records a day from DynamoDB into 3 PostgreSQL tables.
                   </li>
                   <li>
                     A Lambda that crashed and retried could write duplicate rows, so each run
@@ -334,6 +336,62 @@
                     href="https://github.com/Kartik11082/MidnightCommits"
                     data-umami-event="project-click"
                     data-umami-event-project="MidnightCommits"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="card" data-roles="data-engineering">
+            <img
+              class="cover"
+              src="/src/assets/projects/fallout.svg"
+              alt=""
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="card-body">
+              <p class="card-badges"><span class="badge badge-quiet">Data Grand Prix 2026</span></p>
+              <h3>
+                <a
+                  href="https://github.com/Kartik11082/Data-Grand-Prix-2026"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Fallout"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Fallout: HMDA Mortgage Data Pipeline<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h3>
+              <p class="card-star">
+                <strong>Challenge:</strong> Aggregate 11 years (2007–2017) of nationwide HMDA
+                mortgage files on a machine with limited disk.
+              </p>
+              <p class="card-star">
+                <strong>Action:</strong> Built an incremental PySpark batch pipeline that processes
+                one year per run, reads every column as a string before explicit casting, and
+                deletes each raw file after aggregation.
+              </p>
+              <p class="card-result">
+                <strong>Result:</strong> Reruns are safe because cumulative state is persisted and
+                processed years are skipped; state-level aggregates export as JSON for the
+                dashboard.
+              </p>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>Apache Spark (PySpark)</li>
+              </ul>
+              <ul class="card-links">
+                <li>
+                  <a
+                    href="https://github.com/Kartik11082/Data-Grand-Prix-2026"
+                    data-umami-event="project-click"
+                    data-umami-event-project="Fallout"
                     target="_blank"
                     rel="noopener noreferrer"
                     >Source<span class="sr-only"> (opens in new tab)</span></a
