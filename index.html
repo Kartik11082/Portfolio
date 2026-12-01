@@ -93,38 +93,54 @@
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
         <h1 id="hero-title">Kartik Karkera</h1>
-        <p class="hero-role">Data Engineer <span class="hero-now">· Austin, Texas</span></p>
+        <p class="hero-role">
+          Data Engineer | Software Engineer <span class="hero-now">· Austin, Texas</span>
+        </p>
         <p class="hero-statement">
           I build reliable cloud data pipelines, event-driven services and applied machine learning
           solutions.
         </p>
-        <p class="hero-open">Open to full-time data engineering roles.</p>
 
-        <ul class="proof" aria-label="Highlights">
+        <ul class="ledger" aria-label="Highlights">
           <li>
-            <strong>Trading data pipelines:</strong> EventBridge-triggered Lambda ETL from DynamoDB
-            into PostgreSQL, and live price and position updates delivered to browsers in under 50
-            ms (PyCray Technologies).
+            <p class="ledger-figure">&lt;50<span class="ledger-unit">ms</span></p>
+            <p class="ledger-text">
+              <strong>Live trading data</strong>
+              DynamoDB-to-PostgreSQL ETL and real-time browser updates on AWS.
+              <span class="ledger-org">PyCray Technologies</span>
+            </p>
           </li>
           <li>
-            <strong>RAG latency:</strong> profiled the router, planner, reranker and answer stages
-            of an Amazon Bedrock RAG assistant; P95 complex-query latency fell from 20 s to 15 s
-            (Kapi Advisors).
-          </li>
-          <li>
-            <strong>Sourcing data:</strong> Python and PostgreSQL quote normalization feeding
-            OR-Tools CP-SAT allocation, with an auditable history of every sourcing decision (Kapi
-            Advisors).
-          </li>
-          <li>
-            <strong>Certifications:</strong> AWS Data Engineer – Associate, AWS Solutions Architect
-            – Associate and Databricks Associate Developer for Apache Spark.
-          </li>
-          <li>
-            <strong>Hackathons:</strong> winner of the RCP track at TidalHack 2026 and 3rd place at
-            the 3LC × AWS Club Hackathon.
+            <p class="ledger-figure">−25<span class="ledger-unit">%</span></p>
+            <p class="ledger-text">
+              <strong>Faster RAG answers</strong>
+              P95 latency from 20&nbsp;s to 15&nbsp;s after profiling an Amazon Bedrock assistant.
+              <span class="ledger-org">Kapi Advisors</span>
+            </p>
           </li>
         </ul>
+
+        <dl class="hero-meta">
+          <div>
+            <dt>Certified</dt>
+            <dd>
+              <ul class="tags">
+                <li>AWS Data Engineer</li>
+                <li>AWS Solutions Architect</li>
+                <li>Databricks Spark</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Awards</dt>
+            <dd>
+              <ul class="tags">
+                <li>TidalHack 2026 winner</li>
+                <li>3LC × AWS Club 3rd place</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
 
         <ul class="hero-links">
           <li>
@@ -641,44 +657,37 @@
             </button>
           </div>
           <dl class="skills">
-            <div data-roles="data-engineering backend">
-              <dt>SQL</dt>
-              <dd>PostgreSQL</dd>
-            </div>
-            <div data-roles="data-engineering backend">
-              <dt>Data modeling</dt>
-              <dd>Relational schemas, audit and versioned history, hot–cold storage design</dd>
+            <div data-roles="data-engineering backend applied-data-science">
+              <dt>Languages</dt>
+              <dd>Python, SQL, TypeScript</dd>
             </div>
             <div data-roles="data-engineering applied-data-science">
-              <dt>Processing</dt>
-              <dd>Python, Pandas, NumPy, Apache Spark (PySpark)</dd>
+              <dt>Data processing</dt>
+              <dd>Apache Spark (PySpark), Pandas, NumPy</dd>
             </div>
             <div data-roles="data-engineering backend">
-              <dt>Streaming and events</dt>
-              <dd>Kafka, EventBridge, DynamoDB Streams</dd>
+              <dt>Streaming</dt>
+              <dd>Apache Kafka, Amazon EventBridge, DynamoDB Streams</dd>
+            </div>
+            <div data-roles="data-engineering backend">
+              <dt>Databases</dt>
+              <dd>PostgreSQL, DynamoDB, Elasticsearch</dd>
             </div>
             <div data-roles="data-engineering backend">
               <dt>AWS</dt>
-              <dd>Lambda, AppSync, S3, CloudFront, AWS SAM</dd>
-            </div>
-            <div data-roles="data-engineering backend">
-              <dt>Storage</dt>
-              <dd>PostgreSQL, DynamoDB, Amazon S3</dd>
+              <dd>Lambda, S3, AppSync, CloudFront, AWS SAM</dd>
             </div>
             <div data-roles="backend">
-              <dt>APIs and services</dt>
-              <dd>FastAPI, REST APIs, WebSockets, Docker</dd>
-            </div>
-            <div data-roles="applied-data-science">
-              <dt>Applied ML</dt>
-              <dd>
-                Data-centric training (relabeling, rebalancing, reweighting), embedding analysis,
-                anomaly detection
-              </dd>
+              <dt>APIs</dt>
+              <dd>FastAPI, REST, GraphQL (Hasura), WebSockets</dd>
             </div>
             <div data-roles="applied-data-science backend">
-              <dt>LLMs and optimization</dt>
-              <dd>Amazon Bedrock, RAG, LangGraph, OR-Tools CP-SAT</dd>
+              <dt>AI and optimization</dt>
+              <dd>Amazon Bedrock, LangGraph, RAG, OR-Tools CP-SAT, 3LC</dd>
+            </div>
+            <div data-roles="data-engineering backend applied-data-science">
+              <dt>Tooling</dt>
+              <dd>Docker, Git, pytest</dd>
             </div>
           </dl>
         </section>
