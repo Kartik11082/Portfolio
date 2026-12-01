@@ -161,7 +161,7 @@ a:hover {
 .tags,
 .cards,
 .card-links,
-.proof,
+.ledger,
 .edu {
   margin: 0;
   padding: 0;
@@ -175,7 +175,7 @@ a:hover {
 .tags > li::before,
 .cards > li::before,
 .card-links > li::before,
-.proof > li::before,
+.ledger > li::before,
 .edu > li::before {
   content: "\200B";
   position: absolute;
@@ -292,25 +292,15 @@ section[id] {
 .hero-now {
   color: var(--muted);
   font-weight: 400;
+  white-space: nowrap;
 }
 
 .hero-statement {
   max-width: 36rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
   font-family: var(--serif);
   font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
   line-height: 1.35;
-}
-
-.hero-open {
-  display: inline-block;
-  margin: 0.75rem 0 1.25rem;
-  padding: 0.2rem 0.75rem;
-  border-radius: 999px;
-  background: var(--accent-wash);
-  color: var(--accent-ink);
-  font-size: 0.9375rem;
-  font-weight: 600;
 }
 
 .hero-note {
@@ -325,20 +315,89 @@ section[id] {
   margin-top: 1.75rem;
 }
 
-/* ---------- Evidence (above the fold) ---------- */
-.proof {
-  display: grid;
-  gap: 0.5rem;
+/* ---------- Evidence (above the fold): a notebook ledger ---------- */
+.ledger {
   max-width: 44rem;
   margin-top: 0.5rem;
-  padding-left: 1rem;
-  border-left: 2px solid var(--accent);
-  font-size: 0.9375rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-.proof strong {
+.ledger > li {
+  display: grid;
+  grid-template-columns: 6.75rem 1fr;
+  gap: 1.25rem;
+  align-items: baseline;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.ledger p {
+  margin: 0;
+}
+
+.ledger-figure {
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ledger-unit {
+  margin-left: 0.12em;
+  font-size: 0.55em;
+  letter-spacing: 0;
+}
+
+.ledger-text {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.ledger-text strong {
+  display: block;
   color: var(--ink);
+  font-size: 1rem;
+}
+
+.ledger-org {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 1.25rem 0 0;
+}
+
+.hero-meta > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.hero-meta dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
   font-weight: 650;
+}
+
+.hero-meta dd {
+  margin: 0;
+}
+
+.hero-meta .tags {
+  margin-top: 0;
 }
 
 /* ---------- Timeline ---------- */
@@ -485,19 +544,37 @@ section[id] {
 }
 
 /* ---------- Project cards ---------- */
+/*
+ * The grid breaks out of the 64rem column to at most 76rem on wide screens,
+ * centred on the page; the heading and filter stay on the text column.
+ * min(0px, …) stops it from ever shrinking narrower than the column.
+ */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: 1.75rem;
+  margin-inline: min(0px, calc(50% - min(38rem, 50vw - 1.5rem)));
 }
 
+/* Elevation is the shadow alone: ink-tinted, a tight contact edge plus a soft lift */
 .card {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--card);
+  box-shadow:
+    0 0 0 1px rgb(26 31 30 / 0.05),
+    0 1px 2px rgb(26 31 30 / 0.06),
+    0 10px 28px -10px rgb(26 31 30 / 0.16);
+}
+
+.card:hover,
+.card:focus-within {
+  box-shadow:
+    0 0 0 1px rgb(17 94 89 / 0.18),
+    0 2px 4px rgb(26 31 30 / 0.06),
+    0 18px 40px -12px rgb(26 31 30 / 0.24);
 }
 
 .cover {
@@ -739,6 +816,15 @@ section[id] {
     padding: 0.2rem 0.65rem;
   }
 
+  .ledger > li {
+    grid-template-columns: 5.25rem 1fr;
+    gap: 0.875rem;
+  }
+
+  .ledger-figure {
+    font-size: 1.625rem;
+  }
+
   .tl-item {
     grid-template-columns: 1fr;
     padding-left: 1.5rem;
@@ -807,5 +893,14 @@ section[id] {
   .card,
   .tl-item {
     break-inside: avoid;
+  }
+
+  .cards {
+    margin-inline: 0;
+  }
+
+  .card {
+    border: 1px solid #cccccc;
+    box-shadow: none;
   }
 }
