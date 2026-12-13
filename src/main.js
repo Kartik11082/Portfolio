@@ -1,5 +1,5 @@
 import { initAnalytics } from "./analytics.js";
-import { initRoleFilter } from "./role-filter.js";
+import { initTabs } from "./tabs.js";
 
 initAnalytics();
-initRoleFilter();
+initTabs();

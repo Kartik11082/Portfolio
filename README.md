@@ -10,16 +10,16 @@ A single static, semantic HTML page (`index.html`) with one stylesheet (`src/sty
 
 ## Notable details
 
-- **Role filter:** the Projects and Skills sections share a filter for data engineering, backend engineering and applied data science. It can be preset with `?role=data-engineering`, `?role=backend` or `?role=applied-data-science`. The filter buttons only appear once JavaScript runs, so without it every project and skill stays visible.
+- **Tabs:** the page is split into Intro, Experience, Projects and Skills panels, and the nav shows one at a time based on the URL hash (`#intro`, `#experience`, `#projects`, `#skills`). Contact stays visible under every panel. Without JavaScript all panels show as one scrolling page.
 - **Analytics:** optional, cookie-free [Umami](https://umami.is/). Disabled unless `VITE_UMAMI_WEBSITE_ID` is set (see `.env.example`). Clicks are tracked with `data-umami-event` attributes in the markup.
 
 ## Layout
 
 ```
-index.html                 the whole page: experience, projects, skills, certifications, education, contact
+index.html                 the whole page: intro, experience, projects, skills, contact
 src/styles.css             all styles
-src/main.js                entry point; starts analytics and the role filter
-src/role-filter.js         project and skill filter
+src/main.js                entry point; starts analytics and the tabs
+src/tabs.js                shows one panel at a time from the URL hash
 src/analytics.js           loads Umami when a website ID is set
 src/assets/projects/       project cover illustrations (SVG)
 public/                    resume.pdf and og-image.png, copied as-is into the build
