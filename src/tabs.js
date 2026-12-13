@@ -9,7 +9,7 @@ export function initTabs() {
   const navLinks = [...document.querySelectorAll(".nav-links a[href^='#']")];
 
   // Which element the hash points at, and the panel that contains it.
-  // No hash means the first panel (Intro). A hash outside every panel (#contact, #main)
+  // No hash means the first panel (Intro). A hash outside every panel (#main)
   // gives panel = null, and the current panel stays as it is.
   function resolve() {
     if (!location.hash) return { target: null, panel: panels[0] };
@@ -29,12 +29,6 @@ export function initTabs() {
 
   const initial = resolve();
   activate(initial.panel ?? panels[0]);
-  // Opening a link like /#projects: the browser would scroll to the panel's heading, which
-  // on phones (where the nav isn't sticky) pushes the tab links off screen. Start at the top.
-  // The browser does that jump after this script runs, so undo it once the page has loaded.
-  if (initial.target && initial.target === initial.panel) {
-    window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
-  }
 
   window.addEventListener("hashchange", () => {
     const { target, panel } = resolve();

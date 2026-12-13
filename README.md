@@ -10,13 +10,13 @@ A single static, semantic HTML page (`index.html`) with one stylesheet (`src/sty
 
 ## Notable details
 
-- **Tabs:** the page is split into Intro, Experience, Projects and Skills panels, and the nav shows one at a time based on the URL hash (`#intro`, `#experience`, `#projects`, `#skills`). Contact stays visible under every panel. Without JavaScript all panels show as one scrolling page.
+- **Tabs:** the page is split into Intro, Experience, Projects and Skills panels, and the nav shows one at a time based on the URL hash (`#intro`, `#experience`, `#projects`, `#skills`). Hero links such as the current-role pill jump straight to an item inside another panel (`#exp-kapi`, `#project-traceline`). Without JavaScript all panels show as one scrolling page.
 - **Analytics:** optional, cookie-free [Umami](https://umami.is/). Disabled unless `VITE_UMAMI_WEBSITE_ID` is set (see `.env.example`). Clicks are tracked with `data-umami-event` attributes in the markup.
 
 ## Layout
 
 ```
-index.html                 the whole page: intro, experience, projects, skills, contact
+index.html                 the whole page: intro, experience (with education), projects, skills
 src/styles.css             all styles
 src/main.js                entry point; starts analytics and the tabs
 src/tabs.js                shows one panel at a time from the URL hash

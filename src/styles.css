@@ -40,6 +40,13 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* No animation or transition anywhere, except inside the Intro linework,
+   which draws once and has its own reduced-motion guard. */
+:not(.hero-lines *),
+::before,
+::after {
   animation: none !important;
   transition: none !important;
 }
@@ -155,7 +162,7 @@ a:hover {
 
 /* ---------- Unstyled lists (zero-width space keeps list semantics in Safari) ---------- */
 .nav-links,
-.hero-links,
+.icon-links,
 .timeline,
 .tags,
 .cards,
@@ -167,7 +174,7 @@ a:hover {
 }
 
 .nav-links > li::before,
-.hero-links > li::before,
+.icon-links > li::before,
 .timeline > li::before,
 .tags > li::before,
 .cards > li::before,
@@ -188,68 +195,42 @@ a:hover {
 
 .nav-inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
+  justify-content: center;
   max-width: var(--wide);
   min-height: var(--nav-h);
   margin: 0 auto;
   padding: 0.5rem 1.25rem;
 }
 
-.brand {
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.brand:hover {
-  color: var(--accent);
-  text-decoration: none;
-}
-
+/* The four tabs, set large in the display serif so the sections read as the page's map */
 .nav-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 0.25rem 1.25rem;
-  font-size: 0.9375rem;
+  gap: 0.25rem 2.75rem;
+  font-family: var(--serif);
+  font-size: 1.375rem;
 }
 
 .nav-links a {
   color: var(--ink);
   text-decoration: none;
+  text-underline-offset: 0.4em;
 }
 
 .nav-links a:hover {
   color: var(--accent);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
 
 /* The open tab (set by src/tabs.js). No weight change, so the nav doesn't shift. */
 .nav-links a[aria-current="page"] {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.45em;
-}
-
-.nav-links a.nav-resume {
-  display: inline-block;
-  padding: 0.3rem 0.85rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.nav-links a.nav-resume:hover {
-  background: var(--accent-ink);
-  color: #ffffff;
-  text-decoration: none;
+  text-decoration-thickness: 3px;
 }
 
 /* ---------- Layout bands ---------- */
@@ -260,8 +241,20 @@ a:hover {
   padding: 0 1.25rem;
 }
 
-section[id] {
+[id] {
   scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+/* The item a hero link jumps to (e.g. #exp-kapi) gets a quiet outline */
+.card:target,
+.tl-item:target .tl-body {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.5rem;
+  border-radius: 8px;
+}
+
+.subsection {
+  padding-top: 4.5rem;
 }
 
 .band {
@@ -276,10 +269,13 @@ section[id] {
 
 /* ---------- Hero: a centred title page that fills the first screen ---------- */
 .hero {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  max-width: none;
   min-height: calc(100svh - var(--nav-h));
   padding-block: 3rem 3.5rem;
   text-align: center;
@@ -292,60 +288,127 @@ section[id] {
   line-height: 1;
 }
 
-.hero-role {
-  margin: 1.125rem 0 0;
-  color: var(--accent);
-  font-weight: 650;
-}
-
-.hero-now {
-  display: block;
-  margin-top: 0.25rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  font-weight: 400;
-}
-
 .hero-statement {
   max-width: 34rem;
   margin: 1.5rem 0 0;
   font-family: var(--serif);
-  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
-  line-height: 1.35;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  line-height: 1.3;
   text-wrap: balance;
 }
 
-.hero-roles {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 0.625rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
+.hero-sub {
+  max-width: 32rem;
+  margin: 0.875rem 0 0;
+  color: var(--muted);
+  text-wrap: balance;
 }
 
-.hero-roles > li::before {
-  content: "\200B";
-  position: absolute;
-}
-
-.hero-roles > li {
-  padding: 0.4rem 0.95rem;
+/* Current role, with a small accent dot for "now" */
+.hero-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.75rem 0 0;
+  padding: 0.4rem 1rem;
   border: 1px solid var(--rule);
   border-radius: 999px;
   background: var(--card);
   color: var(--ink);
   font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.hero-roles-when {
-  margin-right: 0.35rem;
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.hero-current:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.hero-current::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Hero linework: a pipeline graph either side of the content ---------- */
+.hero-lines {
+  position: absolute;
+  top: 50%;
+  z-index: -1;
+  /* Reaches to just short of the name, so the hubs sit beside it */
+  width: calc(50% - 21rem);
+  height: min(35rem, 75%);
+  translate: 0 -50%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero-lines-in {
+  left: 1.5rem;
+}
+
+.hero-lines-out {
+  right: 1.5rem;
+}
+
+.hero-lines path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0.42;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.hero-lines circle {
+  fill: var(--paper);
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-lines .hero-lines-hub {
+  fill: var(--accent);
+}
+
+/* Lines draw in sequence once; nodes appear as each line reaches them.
+   Without this block (reduced motion) the finished graph shows from the start. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-lines path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: hero-line-draw 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d) forwards;
+  }
+
+  .hero-lines circle {
+    opacity: 0;
+    scale: 0.3;
+    animation: hero-node-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--d) forwards;
+  }
+}
+
+@keyframes hero-line-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-node-in {
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* The side gutters get too narrow for the graph below this width */
+@media (max-width: 68rem) {
+  .hero-lines {
+    display: none;
+  }
 }
 
 .hero-meta {
@@ -390,18 +453,43 @@ section[id] {
   text-underline-offset: 0.18em;
 }
 
-/* Shared by the hero and Contact; the hero centres them as buttons */
-.hero-links {
+.hero-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  margin-top: 1.75rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.25rem;
 }
 
-.hero .hero-links {
-  justify-content: center;
-  gap: 0.625rem;
-  margin-top: 2.25rem;
+.icon-links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.icon-link {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.icon-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.icon-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- Buttons ---------- */
@@ -759,16 +847,7 @@ section[id] {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Contact + footer ---------- */
-.contact-lead {
-  color: var(--muted);
-}
-
-.contact-email {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
-}
+/* ---------- Footer ---------- */
 
 .site-footer {
   max-width: var(--wide);
@@ -785,33 +864,20 @@ section[id] {
 
 /* ---------- Small screens ---------- */
 @media (max-width: 40rem) {
-  /* On phones the nav scrolls away instead of covering a third of the screen */
-  .site-nav {
-    position: static;
-  }
-
-  section[id] {
-    scroll-margin-top: 1rem;
-  }
-
   .nav-inner {
-    padding: 0.5rem 1rem 0.625rem;
+    padding: 0.5rem 1rem;
   }
 
   .nav-links {
-    gap: 0.375rem 1rem;
-    font-size: 0.9375rem;
-  }
-
-  .nav-links a.nav-resume {
-    padding: 0.2rem 0.65rem;
+    gap: 0.25rem 1.25rem;
+    font-size: 1.0625rem;
   }
 
   .hero {
     padding-block: 2.5rem 3rem;
   }
 
-  .hero-roles {
+  .hero-current {
     margin-top: 1.5rem;
   }
 
@@ -819,7 +885,7 @@ section[id] {
     margin-top: 1.5rem;
   }
 
-  .hero .hero-links {
+  .hero-actions {
     margin-top: 1.75rem;
   }
 
@@ -856,6 +922,7 @@ section[id] {
 @media print {
   .site-nav,
   .skip-link,
+  .hero-lines,
   .cover {
     display: none;
   }
