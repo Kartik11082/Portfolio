@@ -276,6 +276,7 @@ a:hover {
 
 .band {
   padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
 }
 
 .band h2 {
@@ -1060,21 +1061,6 @@ a:hover {
   .skill-group:last-child {
     grid-column: span 2;
   }
-}
-
-/* ---------- Footer ---------- */
-
-.site-footer {
-  max-width: var(--wide);
-  margin: 4.5rem auto 0;
-  padding: 1.5rem 1.25rem 2.5rem;
-  border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.site-footer p {
-  margin: 0;
 }
 
 /* ---------- Narrow screens: case studies stack ---------- */

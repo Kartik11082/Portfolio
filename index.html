@@ -264,22 +264,43 @@
                 <h3>AI/ML Engineer</h3>
                 <p class="tl-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
               </div>
-              <p class="tl-org">Kapi Advisors · Carrollton, TX</p>
+              <p class="tl-org">
+                <a
+                  href="https://kapiadvisors.com/"
+                  data-umami-event="company-click"
+                  data-umami-event-to="kapi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Kapi Advisors<span class="sr-only"> (opens in new tab)</span></a
+                >
+                · Carrollton, TX
+              </p>
               <div class="tl-work">
                 <div class="tl-group">
                   <h4 class="kind kind-data">Data engineering</h4>
                   <ul>
                     <li>
-                      Supplier quotes arrived in different currencies, pack sizes, discounts, taxes
-                      and freight terms, so I built Python/PostgreSQL normalization services and an
-                      adapter that maps quotes and eligibility records into OR-Tools CP-SAT
-                      allocation inputs,
-                      <strong>letting buyers compare every quote side by side</strong>.
+                      Built an <strong>ETL pipeline</strong> in <strong>Python</strong> to ingest
+                      RFP/RFQ PDFs into structured <strong>PostgreSQL</strong> tables (events,
+                      request lines, requirements, evaluation criteria), automating sourcing event
+                      creation from source documents.
                     </li>
                     <li>
-                      For buyer and supplier workflows (quote submissions, clarification rounds,
-                      approvals), I designed PostgreSQL data models and REST APIs that
-                      <strong>keep an auditable history of every sourcing decision</strong>.
+                      Engineered an <strong>ETL pipeline</strong> to normalize supplier quotes,
+                      pricing tiers and eligibility records (currency, pack size, discounts, taxes,
+                      freight) into a unified <strong>PostgreSQL</strong> schema, enabling
+                      side-by-side quote comparison and clean inputs for downstream optimization.
+                    </li>
+                  </ul>
+                </div>
+                <div class="tl-group">
+                  <h4 class="kind kind-ml">Optimization</h4>
+                  <ul>
+                    <li>
+                      Designed a supplier allocation engine using <strong>OR-Tools CP-SAT</strong>
+                      and <strong>FastAPI</strong> with budget, supplier-count, demand and
+                      per-supplier quantity constraints, recommending cost-, supplier- or
+                      risk-optimal awards for 50-product requests in about 60 seconds.
                     </li>
                   </ul>
                 </div>
@@ -287,10 +308,22 @@
                   <h4 class="kind kind-ai">AI</h4>
                   <ul>
                     <li>
-                      An Amazon Bedrock agentic RAG assistant was slow on complex queries, so I
-                      profiled its router, planner, reranker and answer stages with pytest
-                      benchmarks and a QA sheet;
-                      <strong>P95 complex-query latency fell from 20 s to 15 s (25%)</strong>.
+                      Profiled router, planner, reranker and answer stages of a multi-agent
+                      <strong>Amazon Bedrock</strong> <strong>RAG</strong> assistant using
+                      <strong>pytest</strong> benchmarks and per-turn timing logs, identifying
+                      redundant <strong>LLM</strong> calls on every turn as key latency
+                      bottlenecks.
+                    </li>
+                    <li>
+                      Replaced router and memory-classifier <strong>LLM</strong> calls with a
+                      lightweight classifier over pooled <strong>HTTP</strong>, adding timeouts,
+                      confidence-based fallback and a config flag, eliminating two
+                      <strong>LLM</strong> calls per chat turn at the same intent accuracy.
+                    </li>
+                    <li>
+                      Resolved a cache-key mismatch that ran the memory classifier twice per turn,
+                      removing a duplicate <strong>LLM</strong> request and, combined with the
+                      router change, reducing P95 complex-query latency by 25% (~5 s).
                     </li>
                   </ul>
                 </div>
@@ -306,21 +339,33 @@
                   <time datetime="2024-06">Jun 2024</time>
                 </p>
               </div>
-              <p class="tl-org">PyCray Technologies · Noida, India</p>
+              <p class="tl-org">
+                <a
+                  href="https://pycray.com/"
+                  data-umami-event="company-click"
+                  data-umami-event-to="pycray"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >PyCray Technologies<span class="sr-only"> (opens in new tab)</span></a
+                >
+                · Noida, India
+              </p>
               <div class="tl-work">
                 <div class="tl-group">
                   <h4 class="kind kind-data">Data engineering</h4>
                   <ul>
                     <li>
-                      On an algorithmic trading platform, I split trading data into DynamoDB for
-                      live trades and PostgreSQL for history, which
-                      <strong>kept reporting queries off the live store</strong>.
+                      Designed hot and cold storage for an options trading platform, with
+                      current-day data in <strong>DynamoDB</strong> and history in
+                      <strong>PostgreSQL</strong>, isolating analytical queries from the live
+                      store.
                     </li>
                     <li>
-                      To move trades into the reporting database, I built Lambda ETL jobs, triggered
-                      by EventBridge, that loaded ~500 trading records a day from DynamoDB into 3
-                      PostgreSQL tables; they tracked already-inserted keys, so
-                      <strong>re-runs never created duplicate rows</strong>.
+                      Built event-driven <strong>ETL pipelines</strong> on
+                      <strong>AWS Lambda</strong> and <strong>EventBridge</strong> to load ~500
+                      daily trading records from <strong>DynamoDB</strong> into 3
+                      <strong>PostgreSQL</strong> tables at market close, handling schema evolution
+                      and ensuring idempotent re-runs with zero duplicate rows.
                     </li>
                   </ul>
                 </div>
@@ -328,23 +373,26 @@
                   <h4 class="kind kind-data">Real-time streaming</h4>
                   <ul>
                     <li>
-                      Live price and position updates ran on a custom Python WebSocket server, so I
-                      migrated them to an event-driven pipeline on DynamoDB Streams and AWS AppSync,
-                      <strong>delivering updates to browsers in under 50 ms end to end</strong>.
+                      Migrated real-time price and position updates from a custom
+                      <strong>Python</strong> <strong>WebSocket</strong> server to
+                      <strong>DynamoDB Streams</strong> and <strong>AWS AppSync</strong> pub/sub,
+                      reducing browser update latency by ~50% (50+ ms).
                     </li>
                   </ul>
                 </div>
                 <div class="tl-group">
-                  <h4 class="kind kind-api">Analytics APIs</h4>
+                  <h4 class="kind kind-api">Backend APIs</h4>
                   <ul>
                     <li>
-                      React trading dashboards needed metrics drawn from 3+ services, so I built
-                      GraphQL analytics endpoints with Hasura on PostgreSQL that combined that data
-                      to
-                      <strong
-                        >serve daily active users, open positions and profit-and-loss
-                        metrics</strong
-                      >.
+                      Developed <strong>GraphQL</strong> analytics APIs with
+                      <strong>Hasura</strong> on <strong>PostgreSQL</strong>, aggregating data
+                      from 3+ services to power daily active user, open position and PnL reporting
+                      in <strong>React</strong> dashboards.
+                    </li>
+                    <li>
+                      Built geospatial search APIs on <strong>AWS OpenSearch</strong> to match
+                      carpool riders with the nearest drivers heading to the same destination,
+                      holding seats until payment to prevent double booking.
                     </li>
                   </ul>
                 </div>
@@ -366,9 +414,9 @@
                   <h4 class="kind kind-data">Database design</h4>
                   <ul>
                     <li>
-                      For a Django application, I designed a normalized relational database schema
-                      with strict referential integrity constraints, which
-                      <strong>kept data quality high and storage efficient</strong>.
+                      Designed a normalized relational database schema for a
+                      <strong>Django</strong> application with strict referential integrity
+                      constraints, keeping data quality high and storage efficient.
                     </li>
                   </ul>
                 </div>
@@ -1469,10 +1517,6 @@
         </div>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <p>© 2026 Kartik Karkera</p>
-    </footer>
 
     <script type="module" src="/src/main.js"></script>
   </body>
