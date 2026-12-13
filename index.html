@@ -130,7 +130,11 @@
           </svg>
 
           <h1 id="hero-title">Kartik Karkera</h1>
-          <p class="hero-statement">I build data systems, backend services and AI tools.</p>
+          <p class="hero-statement">
+            I build <span class="kind-text kind-data">data systems</span>,
+            <span class="kind-text kind-api">backend services</span> and
+            <span class="kind-text kind-ai">AI tools</span>.
+          </p>
           <p class="hero-sub">
             Engineer with an M.S. in Computer Science from
             <a href="#education">UT Dallas</a>, based in Austin, Texas.
@@ -178,7 +182,7 @@
             <div>
               <dt>Awards</dt>
               <dd>
-                <ul class="tags">
+                <ul class="tags tags-award">
                   <li><a href="#project-traceline">TidalHack 2026 winner</a></li>
                   <li><a href="#project-3lc">3LC × AWS Club winner</a></li>
                 </ul>
@@ -254,134 +258,167 @@
       <section class="band" id="experience" aria-labelledby="experience-title" data-panel>
         <h2 id="experience-title">Experience</h2>
         <ol class="timeline">
-          <li class="tl-item" id="exp-kapi">
-            <p class="tl-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
+          <li class="tl-item tl-now" id="exp-kapi">
             <div class="tl-body">
-              <h3>Machine Learning Engineer Intern</h3>
-              <p class="tl-org">Kapi Advisors · Carrollton, TX (Remote)</p>
-              <p class="tl-summary">
-                Supplier quotes arrived with different currencies, pack sizes, discounts, taxes and
-                freight, so buyers couldn't compare them side by side.
-              </p>
-              <details class="tl-details">
-                <summary>Highlights</summary>
-                <ul>
-                  <li>
-                    Built Python and PostgreSQL quote normalization services covering currency, pack
-                    size, discounts, taxes and freight, plus an adapter that maps quotes and
-                    eligibility records into OR-Tools CP-SAT allocation inputs.
-                  </li>
-                  <li>
-                    Designed PostgreSQL data models and REST APIs for buyer and supplier workflows
-                    (quote submissions, clarification rounds, approvals), keeping an auditable
-                    history of every sourcing decision.
-                  </li>
-                  <li>
-                    Profiled the router, planner, reranker and answer stages of an Amazon Bedrock
-                    agentic RAG assistant with pytest benchmarks and a QA sheet. P95 complex-query
-                    latency fell from 20 s to 15 s (25%).
-                  </li>
-                </ul>
-              </details>
-              <ul class="tags" aria-label="Stack">
-                <li>Python</li>
-                <li>PostgreSQL</li>
-                <li>REST APIs</li>
-                <li>OR-Tools CP-SAT</li>
-                <li>Amazon Bedrock</li>
-                <li>pytest</li>
-              </ul>
+              <div class="tl-head">
+                <h3>AI/ML Engineer</h3>
+                <p class="tl-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
+              </div>
+              <p class="tl-org">Kapi Advisors · Carrollton, TX</p>
+              <div class="tl-work">
+                <div class="tl-group">
+                  <h4 class="kind kind-data">Data engineering</h4>
+                  <ul>
+                    <li>
+                      Supplier quotes arrived in different currencies, pack sizes, discounts, taxes
+                      and freight terms, so I built Python/PostgreSQL normalization services and an
+                      adapter that maps quotes and eligibility records into OR-Tools CP-SAT
+                      allocation inputs,
+                      <strong>letting buyers compare every quote side by side</strong>.
+                    </li>
+                    <li>
+                      For buyer and supplier workflows (quote submissions, clarification rounds,
+                      approvals), I designed PostgreSQL data models and REST APIs that
+                      <strong>keep an auditable history of every sourcing decision</strong>.
+                    </li>
+                  </ul>
+                </div>
+                <div class="tl-group">
+                  <h4 class="kind kind-ai">AI</h4>
+                  <ul>
+                    <li>
+                      An Amazon Bedrock agentic RAG assistant was slow on complex queries, so I
+                      profiled its router, planner, reranker and answer stages with pytest
+                      benchmarks and a QA sheet;
+                      <strong>P95 complex-query latency fell from 20 s to 15 s (25%)</strong>.
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </li>
           <li class="tl-item">
-            <p class="tl-date">
-              <time datetime="2023-05">May 2023</time> – <time datetime="2024-06">Jun 2024</time>
-            </p>
             <div class="tl-body">
-              <h3>Software Developer</h3>
+              <div class="tl-head">
+                <h3>Software Developer</h3>
+                <p class="tl-date">
+                  <time datetime="2023-05">May 2023</time> –
+                  <time datetime="2024-06">Jun 2024</time>
+                </p>
+              </div>
               <p class="tl-org">PyCray Technologies · Noida, India</p>
-              <p class="tl-summary">
-                An algorithmic trading platform kept live trades in DynamoDB but ran reporting on
-                PostgreSQL.
-              </p>
-              <details class="tl-details">
-                <summary>Highlights</summary>
-                <ul>
-                  <li>
-                    Split trading data into DynamoDB (live) and PostgreSQL (history), keeping
-                    reporting queries off the live store.
-                  </li>
-                  <li>
-                    Built Lambda ETL jobs, triggered by EventBridge, that load ~500 trading records
-                    a day from DynamoDB into 3 PostgreSQL tables. Each run tracks the keys it
-                    already inserted, so reruns never create duplicate rows.
-                  </li>
-                  <li>
-                    Migrated live price and position updates from a custom Python WebSocket server
-                    to an event-driven pipeline on DynamoDB Streams and AWS AppSync, delivering
-                    updates to browsers in under 50 ms end to end.
-                  </li>
-                  <li>
-                    Built GraphQL analytics endpoints with Hasura on PostgreSQL, combining data from
-                    3+ services to serve daily active users, open positions and profit-and-loss
-                    metrics to React trading dashboards.
-                  </li>
-                </ul>
-              </details>
-              <ul class="tags" aria-label="Stack">
-                <li>AWS Lambda</li>
-                <li>EventBridge</li>
-                <li>DynamoDB</li>
-                <li>DynamoDB Streams</li>
-                <li>AppSync</li>
-                <li>PostgreSQL</li>
-                <li>GraphQL (Hasura)</li>
-              </ul>
+              <div class="tl-work">
+                <div class="tl-group">
+                  <h4 class="kind kind-data">Data engineering</h4>
+                  <ul>
+                    <li>
+                      On an algorithmic trading platform, I split trading data into DynamoDB for
+                      live trades and PostgreSQL for history, which
+                      <strong>kept reporting queries off the live store</strong>.
+                    </li>
+                    <li>
+                      To move trades into the reporting database, I built Lambda ETL jobs, triggered
+                      by EventBridge, that loaded ~500 trading records a day from DynamoDB into 3
+                      PostgreSQL tables; they tracked already-inserted keys, so
+                      <strong>re-runs never created duplicate rows</strong>.
+                    </li>
+                  </ul>
+                </div>
+                <div class="tl-group">
+                  <h4 class="kind kind-data">Real-time streaming</h4>
+                  <ul>
+                    <li>
+                      Live price and position updates ran on a custom Python WebSocket server, so I
+                      migrated them to an event-driven pipeline on DynamoDB Streams and AWS AppSync,
+                      <strong>delivering updates to browsers in under 50 ms end to end</strong>.
+                    </li>
+                  </ul>
+                </div>
+                <div class="tl-group">
+                  <h4 class="kind kind-api">Analytics APIs</h4>
+                  <ul>
+                    <li>
+                      React trading dashboards needed metrics drawn from 3+ services, so I built
+                      GraphQL analytics endpoints with Hasura on PostgreSQL that combined that data
+                      to
+                      <strong
+                        >serve daily active users, open positions and profit-and-loss
+                        metrics</strong
+                      >.
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </li>
           <li class="tl-item">
-            <p class="tl-date">
-              <time datetime="2021-08">Aug 2021</time> – <time datetime="2021-09">Sep 2021</time>
-            </p>
             <div class="tl-body">
-              <h3>Software Engineer Intern</h3>
+              <div class="tl-head">
+                <h3>Software Engineer Intern</h3>
+                <p class="tl-date">
+                  <time datetime="2021-08">Aug 2021</time> –
+                  <time datetime="2021-09">Sep 2021</time>
+                </p>
+              </div>
               <p class="tl-org">Trivia Softwares · Mumbai, India</p>
-              <p class="tl-summary">
-                Designed a normalized relational database schema in Django, with strict referential
-                integrity constraints to keep data quality high and storage efficient.
-              </p>
-              <ul class="tags" aria-label="Stack">
-                <li>Python</li>
-                <li>Django</li>
-                <li>MySQL</li>
-              </ul>
+              <div class="tl-work">
+                <div class="tl-group">
+                  <h4 class="kind kind-data">Database design</h4>
+                  <ul>
+                    <li>
+                      For a Django application, I designed a normalized relational database schema
+                      with strict referential integrity constraints, which
+                      <strong>kept data quality high and storage efficient</strong>.
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </li>
         </ol>
 
         <section class="subsection" id="education" aria-labelledby="education-title">
           <h2 id="education-title">Education</h2>
-          <ul class="edu">
-            <li>
-              <h3>MS Computer Science</h3>
-              <p>University of Texas at Dallas</p>
-              <p class="muted">
-                <time datetime="2024-08">Aug 2024</time> –
-                <time datetime="2026-05">May 2026</time> · GPA 3.67/4.0
-              </p>
-              <p class="edu-roles">
-                Teaching Assistant, Computer Architecture (2025–2026) · Technical Officer (Backend),
-                AWS Club (2024–2026)
-              </p>
+          <ol class="timeline">
+            <li class="tl-item">
+              <div class="tl-body">
+                <div class="tl-head">
+                  <h3>MS Computer Science</h3>
+                  <p class="tl-date">
+                    <time datetime="2024-08">Aug 2024</time> –
+                    <time datetime="2026-05">May 2026</time>
+                  </p>
+                </div>
+                <p class="tl-org">University of Texas at Dallas · GPA&nbsp;3.67/4.0</p>
+                <div class="tl-work">
+                  <div class="tl-group">
+                    <h4 class="kind">Achievements</h4>
+                    <ul>
+                      <li>
+                        <strong>Teaching Assistant</strong>, Computer Architecture, under Prof.
+                        Alice Wang (2025–&NoBreak;2026)
+                      </li>
+                      <li>
+                        <strong>Technical Officer (Backend)</strong>, AWS Club (2024–&NoBreak;2026)
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
             </li>
-            <li>
-              <h3>BE Computer Science</h3>
-              <p>University of Mumbai</p>
-              <p class="muted">
-                <time datetime="2019-08">Aug 2019</time> – <time datetime="2023-05">May 2023</time>
-              </p>
+            <li class="tl-item">
+              <div class="tl-body">
+                <div class="tl-head">
+                  <h3>BE Computer Science</h3>
+                  <p class="tl-date">
+                    <time datetime="2019-08">Aug 2019</time> –
+                    <time datetime="2023-05">May 2023</time>
+                  </p>
+                </div>
+                <p class="tl-org">University of Mumbai</p>
+              </div>
             </li>
-          </ul>
+          </ol>
         </section>
       </section>
 
@@ -399,7 +436,10 @@
               decoding="async"
             />
             <div class="card-body">
-              <p class="card-badges"><span class="badge badge-quiet">Personal project</span></p>
+              <p class="card-badges">
+                <span class="kind kind-data">Data engineering</span
+                ><span class="badge badge-quiet">Personal project</span>
+              </p>
               <h3>
                 <a
                   href="https://github.com/Kartik11082/MidnightCommits"
@@ -481,7 +521,10 @@
               decoding="async"
             />
             <div class="card-body">
-              <p class="card-badges"><span class="badge badge-quiet">Data Grand Prix 2026</span></p>
+              <p class="card-badges">
+                <span class="kind kind-data">Data engineering</span
+                ><span class="badge badge-quiet">Data Grand Prix 2026</span>
+              </p>
               <h3>
                 <a
                   href="https://github.com/Kartik11082/Fallout"
@@ -582,6 +625,7 @@
             />
             <div class="card-body">
               <p class="card-badges">
+                <span class="kind kind-data">Data engineering</span>
                 <span class="badge badge-quiet">Hackathon project</span
                 ><span class="badge">Winner, RCP Track · TidalHack 2026</span>
               </p>
@@ -682,7 +726,10 @@
               decoding="async"
             />
             <div class="card-body">
-              <p class="card-badges"><span class="badge badge-quiet">Personal project</span></p>
+              <p class="card-badges">
+                <span class="kind kind-ai">AI</span
+                ><span class="badge badge-quiet">Personal project</span>
+              </p>
               <h3>
                 <a
                   href="https://github.com/Kartik11082/Waypoint"
@@ -739,6 +786,7 @@
             />
             <div class="card-body">
               <p class="card-badges">
+                <span class="kind kind-ai">AI</span>
                 <span class="badge badge-quiet">Hackathon project</span
                 ><span class="badge">3rd place · 3LC × AWS Club Hackathon</span>
               </p>
@@ -827,23 +875,23 @@
         <h2 id="skills-title">Skills</h2>
         <dl class="skills">
           <div>
-            <dt>Languages</dt>
+            <dt><span class="kind">Languages</span></dt>
             <dd>Python, SQL, TypeScript</dd>
           </div>
           <div>
-            <dt>Data engineering</dt>
+            <dt><span class="kind kind-data">Data engineering</span></dt>
             <dd>Batch ingestion, event-driven APIs, Apache Spark (PySpark), Kafka</dd>
           </div>
           <div>
-            <dt>Databases</dt>
+            <dt><span class="kind kind-data">Databases</span></dt>
             <dd>PostgreSQL, DynamoDB, Elasticsearch</dd>
           </div>
           <div>
-            <dt>Cloud and infrastructure</dt>
+            <dt><span class="kind">Cloud and infrastructure</span></dt>
             <dd>AWS Lambda, EventBridge, DynamoDB Streams, AppSync, S3, Docker</dd>
           </div>
           <div>
-            <dt>APIs and tools</dt>
+            <dt><span class="kind kind-api">APIs and tools</span></dt>
             <dd>FastAPI, REST APIs, GraphQL (Hasura), WebSockets, pytest, Git</dd>
           </div>
         </dl>

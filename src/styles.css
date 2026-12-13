@@ -8,7 +8,17 @@
  *   --accent #115e59 on --paper           7.27:1  (6.72:1 on --sheet)
  *   --tag-fg #34433f on --tag-bg          9.20:1
  *   --badge  #92400e on #fef3c7           6.37:1
+ *   --ai-fg  #7a2f6b on --ai-bg #f6e9f2    7.30:1  (8.22:1 on --paper)
+ *   --api-fg #1d4f85 on --api-bg #e5edf6   7.08:1  (8.02:1 on --paper)
+ *   --accent on --accent-wash              6.44:1
  *   white on --accent                     7.58:1
+ *
+ * Colour by kind of work, used the same way on every tab:
+ *   teal  = data (pipelines, streaming, databases)  - the brand accent
+ *   plum  = AI
+ *   blue  = backend and APIs
+ *   amber = awards (the existing badge colour)
+ * Every coloured chip also names its kind in text, so colour is never the only cue.
  */
 @import "@fontsource-variable/newsreader/opsz.css";
 
@@ -28,6 +38,12 @@
   --tag-bg: #eef2ef;
   --badge-fg: #92400e;
   --badge-bg: #fef3c7;
+  --data-fg: var(--accent);
+  --data-bg: var(--accent-wash);
+  --ai-fg: #7a2f6b;
+  --ai-bg: #f6e9f2;
+  --api-fg: #1d4f85;
+  --api-bg: #e5edf6;
   --serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --wide: 64rem;
@@ -166,8 +182,7 @@ a:hover {
 .timeline,
 .tags,
 .cards,
-.card-links,
-.edu {
+.card-links {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -178,8 +193,7 @@ a:hover {
 .timeline > li::before,
 .tags > li::before,
 .cards > li::before,
-.card-links > li::before,
-.edu > li::before {
+.card-links > li::before {
   content: "\200B";
   position: absolute;
 }
@@ -453,6 +467,16 @@ a:hover {
   text-underline-offset: 0.18em;
 }
 
+/* Awards wear the award colour, matching the winner badges on the project cards */
+.tags-award > li {
+  background: var(--badge-bg);
+}
+
+.tags-award a {
+  color: var(--badge-fg);
+  text-decoration-color: currentColor;
+}
+
 .hero-actions {
   display: flex;
   flex-direction: column;
@@ -524,76 +548,125 @@ a:hover {
   color: #ffffff;
 }
 
-/* ---------- Timeline ---------- */
-.timeline {
-  position: relative;
-  max-width: 52rem;
-}
-
+/* ---------- Timeline (Experience and Education) ----------
+   A rail on the left runs the full width of the band. Each entry has a header line
+   (role on the left, dates on the right), the company under it, then its work
+   categories side by side; they wrap to fewer columns as space runs out. */
 .tl-item {
-  display: grid;
-  grid-template-columns: 9.5rem 1fr;
-  gap: 0 2.5rem;
+  --pad: 2.25rem; /* space between the item's left edge and its text */
+  --rail-x: 0.5rem; /* where the rail sits, from the item's left edge */
+  --node-y: 0.8rem; /* top of the item to the centre of its node (the role's first line) */
   position: relative;
-  padding-bottom: 2.25rem;
+  padding: 0 0 3rem var(--pad);
 }
 
-/* rail + node live in the second column's left edge */
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+
+/* The rail: one 1px segment per item, so the line runs unbroken between nodes
+   and starts and stops on the first and last node */
 .tl-item::after {
   content: "";
   position: absolute;
-  top: 0.55rem;
+  top: 0;
   bottom: 0;
-  left: calc(9.5rem + 1.25rem);
-  border-left: 1px solid var(--rule);
+  left: var(--rail-x);
+  width: 1px;
+  /* A soft tint of the node colour: --rule was too faint to read as a connecting line */
+  background: color-mix(in srgb, var(--accent) 30%, var(--paper));
+}
+
+.tl-item:first-child::after {
+  top: var(--node-y);
 }
 
 .tl-item:last-child::after {
-  display: none;
+  bottom: auto;
+  height: var(--node-y);
 }
 
 .tl-body {
   position: relative;
 }
 
+/* The node, centred on the rail and on the role's first line */
 .tl-body::before {
   content: "";
   position: absolute;
-  top: 0.4rem;
-  left: calc(-1.25rem - 5px);
-  width: 9px;
-  height: 9px;
+  z-index: 1;
+  top: 0.45rem;
+  left: calc(var(--rail-x) - var(--pad) - 5px);
+  width: 11px;
+  height: 11px;
   border: 2px solid var(--accent);
   border-radius: 50%;
   background: var(--paper);
 }
 
-.tl-item:first-child .tl-body::before {
+/* The current role gets a filled node */
+.tl-now .tl-body::before {
   background: var(--accent);
 }
 
-.tl-date {
-  margin: 0.15rem 0 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
+/* Role and dates share a line; the dates drop below the role when space is short */
+.tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
 }
 
-.tl-body h3 {
+.tl-head h3 {
   font-size: 1.375rem;
 }
 
+.tl-date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .tl-org {
-  margin: 0.2rem 0 0;
+  margin: 0.25rem 0 0;
   color: var(--muted);
 }
 
-.tl-summary {
-  max-width: var(--measure);
-  margin: 0.75rem 0 0;
+/* What the role covered: one column per category, side by side */
+.tl-work {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem 2.5rem;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
 }
 
+/* A lone category would otherwise stretch across the band; keep its lines readable */
+.tl-group:only-child {
+  max-width: var(--measure);
+}
+
+.tl-group h4 {
+  margin: 0 0 0.5rem;
+}
+
+.tl-group ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc; /* nested in the timeline <ol>, browsers would default to hollow circles */
+}
+
+.tl-group li + li {
+  margin-top: 0.35rem;
+}
+
+.tl-group li::marker {
+  color: var(--muted);
+}
+
+/* Expandable highlights on project cards */
 .tl-details {
   max-width: var(--measure);
   margin-top: 0.5rem;
@@ -665,6 +738,40 @@ a:hover {
 .badge-quiet {
   background: var(--tag-bg);
   color: var(--tag-fg);
+}
+
+/* Kind-of-work chip. Without a kind modifier it falls back to the neutral tag colours. */
+.kind {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  background: var(--kind-bg, var(--tag-bg));
+  color: var(--kind-fg, var(--tag-fg));
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.kind-data {
+  --kind-fg: var(--data-fg);
+  --kind-bg: var(--data-bg);
+}
+
+.kind-ai {
+  --kind-fg: var(--ai-fg);
+  --kind-bg: var(--ai-bg);
+}
+
+.kind-api {
+  --kind-fg: var(--api-fg);
+  --kind-bg: var(--api-bg);
+}
+
+/* The same colours as plain text, for the Intro statement that introduces them */
+.kind-text {
+  color: var(--kind-fg);
+  white-space: nowrap; /* keep "backend services" in one colour on one line */
 }
 
 /* ---------- Project cards ---------- */
@@ -800,11 +907,12 @@ a:hover {
   margin-top: 0.35rem;
 }
 
-/* ---------- Skills + Education ---------- */
+/* ---------- Skills ---------- */
 .skills {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 0.625rem 1.5rem;
+  align-items: baseline; /* the category chip sits on the skills' first line */
+  gap: 0.75rem 1.5rem;
   margin: 0;
 }
 
@@ -819,32 +927,6 @@ a:hover {
 
 .skills dd {
   margin: 0;
-}
-
-.edu h3 {
-  font-size: 1.25rem;
-}
-
-.edu p {
-  margin: 0.15rem 0 0;
-}
-
-.edu {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: 1.5rem 3rem;
-}
-
-.edu .edu-roles {
-  max-width: var(--measure);
-  margin-top: 0.5rem;
-  font-size: 0.9375rem;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Footer ---------- */
@@ -890,22 +972,13 @@ a:hover {
   }
 
   .tl-item {
-    grid-template-columns: 1fr;
-    padding-left: 1.5rem;
+    --pad: 1.5rem;
+    --rail-x: 0.25rem;
   }
 
-  .tl-item::after {
-    left: 0.25rem;
-  }
-
-  .tl-body::before {
-    left: calc(-1.25rem - 5px);
-  }
-
-  .tl-date {
-    order: -1;
-    margin-bottom: 0.2rem;
-    text-align: left;
+  /* Always put the dates under the role, so every entry reads the same way */
+  .tl-head {
+    flex-direction: column;
   }
 
   .skills {
@@ -913,8 +986,12 @@ a:hover {
     gap: 0;
   }
 
+  .skills dt {
+    margin-bottom: 0.25rem;
+  }
+
   .skills dd {
-    margin-bottom: 0.625rem;
+    margin-bottom: 0.875rem;
   }
 }
 
