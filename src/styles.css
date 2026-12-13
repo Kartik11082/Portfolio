@@ -62,9 +62,9 @@
   box-sizing: border-box;
 }
 
-/* No animation or transition anywhere, except inside the Intro linework,
-   which draws once and has its own reduced-motion guard. */
-:not(.hero-lines *),
+/* No animation or transition anywhere, except the dot grids' pointer response,
+   which src/dot-grid.js switches off under reduced motion. */
+:not(.dot-grid *),
 ::before,
 ::after {
   animation: none !important;
@@ -322,6 +322,10 @@ a:hover {
   text-wrap: balance;
 }
 
+.hero-sub strong {
+  color: var(--ink);
+}
+
 /* Current role, with a small accent dot for "now" */
 .hero-current {
   display: inline-flex;
@@ -352,81 +356,78 @@ a:hover {
   background: var(--accent);
 }
 
-/* ---------- Hero linework: a pipeline graph either side of the content ---------- */
-.hero-lines {
-  position: absolute;
-  top: 50%;
+/* ---------- Dot grids: a quiet heatmap behind the content ----------
+ * Two of them: .hero-grid behind the Intro, .page-grid in the side margins of the other tabs.
+ * Without JavaScript they are plain grey dots, drawn as one repeating background.
+ * src/dot-grid.js swaps that for one element per dot (.is-live), colours some
+ * of them by kind of work, and grows the dots near the pointer.
+ * --cell is read by that script, so the two always agree on the spacing. */
+.dot-grid {
+  --cell: 32px;
+  --dot: 12px;
   z-index: -1;
-  /* Reaches to just short of the name, so the hubs sit beside it */
-  width: calc(50% - 21rem);
-  height: min(35rem, 75%);
-  translate: 0 -50%;
-  overflow: visible;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--cell));
+  grid-auto-rows: var(--cell);
+  justify-content: center;
+  align-content: center;
+  background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--rule) 60%, transparent) calc(var(--dot) / 2),
+      transparent calc(var(--dot) / 2 + 0.5px)
+    )
+    center / var(--cell) var(--cell);
   pointer-events: none;
 }
 
-.hero-lines-in {
-  left: 1.5rem;
+.dot-grid.is-live {
+  background: none;
 }
 
-.hero-lines-out {
-  right: 1.5rem;
+.dot-grid span {
+  place-self: center;
+  width: var(--dot);
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--kind-fg, var(--rule));
+  opacity: var(--o, 0.6);
+  scale: var(--s, 1);
+  transition:
+    opacity 0.4s ease,
+    scale 0.4s ease;
 }
 
-.hero-lines path {
-  fill: none;
-  stroke: var(--accent);
-  stroke-opacity: 0.42;
-  stroke-width: 1.75;
-  stroke-linecap: round;
+/* Intro: fills the hero, with the middle cleared so the text stays easy to read */
+.hero-grid {
+  position: absolute;
+  inset: 1.5rem 0;
+  mask-image: radial-gradient(ellipse 50% 62% at 50% 50%, transparent 62%, #000 100%);
 }
 
-.hero-lines circle {
-  fill: var(--paper);
-  stroke: var(--accent);
-  stroke-width: 1.75;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.hero-lines .hero-lines-hub {
-  fill: var(--accent);
-}
-
-/* Lines draw in sequence once; nodes appear as each line reaches them.
-   Without this block (reduced motion) the finished graph shows from the start. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-lines path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: hero-line-draw 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d) forwards;
-  }
-
-  .hero-lines circle {
-    opacity: 0;
-    scale: 0.3;
-    animation: hero-node-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--d) forwards;
-  }
-}
-
-@keyframes hero-line-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes hero-node-in {
-  to {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
-/* The side gutters get too narrow for the graph below this width */
-@media (max-width: 68rem) {
-  .hero-lines {
+/* On phones the text fills the hero edge to edge, leaving no clear space for dots */
+@media (max-width: 40rem) {
+  .hero-grid {
     display: none;
   }
+}
+
+/* Other tabs: fixed behind the page, showing only in the margins beside the content
+   column, so on screens without margins it shows nothing at all */
+.page-grid {
+  position: fixed;
+  inset: var(--nav-h) 0 0;
+  mask-image: linear-gradient(
+    to right,
+    #000,
+    transparent calc(50% - var(--wide) / 2),
+    transparent calc(50% + var(--wide) / 2),
+    #000
+  );
+}
+
+/* The Intro has its own grid */
+main:has(#intro:not([hidden])) + .page-grid {
+  display: none;
 }
 
 .hero-meta {
@@ -1137,7 +1138,7 @@ a:hover {
   .site-nav,
   .skip-link,
   .proj-nav,
-  .hero-lines {
+  .dot-grid {
     display: none;
   }
 

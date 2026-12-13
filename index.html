@@ -83,51 +83,9 @@
     <main id="main">
       <div id="intro" data-panel>
         <section class="hero" id="top" aria-labelledby="hero-title">
-          <!-- Decorative pipeline graph: sources flow in from the left, results fan out to
-               the right. Drawn once on load; static when the OS asks for reduced motion. -->
-          <svg
-            class="hero-lines hero-lines-in"
-            viewBox="0 0 360 560"
-            preserveAspectRatio="xMaxYMid meet"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path pathLength="1" style="--d: 0.1s" d="M18 70 C114 70 114 150 210 150" />
-            <path pathLength="1" style="--d: 0.18s" d="M46 190 C128 190 128 150 210 150" />
-            <path pathLength="1" style="--d: 0.26s" d="M10 330 C110 330 110 150 210 150" />
-            <path pathLength="1" style="--d: 0.3s" d="M10 330 C105 330 105 410 200 410" />
-            <path pathLength="1" style="--d: 0.36s" d="M58 470 C129 470 129 410 200 410" />
-            <path pathLength="1" style="--d: 0.95s" d="M210 150 C281 150 281 280 352 280" />
-            <path pathLength="1" style="--d: 1s" d="M200 410 C276 410 276 280 352 280" />
-            <circle style="--d: 0.05s" cx="18" cy="70" r="4" />
-            <circle style="--d: 0.13s" cx="46" cy="190" r="4" />
-            <circle style="--d: 0.21s" cx="10" cy="330" r="4" />
-            <circle style="--d: 0.31s" cx="58" cy="470" r="4" />
-            <circle style="--d: 0.95s" cx="210" cy="150" r="4" />
-            <circle style="--d: 1s" cx="200" cy="410" r="4" />
-            <circle class="hero-lines-hub" style="--d: 1.55s" cx="352" cy="280" r="5" />
-          </svg>
-          <svg
-            class="hero-lines hero-lines-out"
-            viewBox="0 0 360 560"
-            preserveAspectRatio="xMinYMid meet"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path pathLength="1" style="--d: 1.6s" d="M8 280 C79 280 79 280 150 280" />
-            <path pathLength="1" style="--d: 1.95s" d="M150 280 C240 280 240 110 330 110" />
-            <path pathLength="1" style="--d: 2s" d="M150 280 C225 280 225 250 300 250" />
-            <path pathLength="1" style="--d: 2.05s" d="M150 280 C185 280 185 420 220 420" />
-            <path pathLength="1" style="--d: 2.35s" d="M220 420 C282 420 282 380 344 380" />
-            <path pathLength="1" style="--d: 2.4s" d="M220 420 C268 420 268 500 316 500" />
-            <circle class="hero-lines-hub" style="--d: 1.55s" cx="8" cy="280" r="5" />
-            <circle style="--d: 1.95s" cx="150" cy="280" r="4" />
-            <circle style="--d: 2.35s" cx="220" cy="420" r="4" />
-            <circle style="--d: 2.6s" cx="330" cy="110" r="4" />
-            <circle style="--d: 2.55s" cx="300" cy="250" r="4" />
-            <circle style="--d: 2.9s" cx="344" cy="380" r="4" />
-            <circle style="--d: 2.95s" cx="316" cy="500" r="4" />
-          </svg>
+          <!-- Decorative dot grid: grey dots from CSS; src/hero-grid.js adds the coloured
+               patches and the pointer response. -->
+          <div class="dot-grid hero-grid" aria-hidden="true"></div>
 
           <h1 id="hero-title">Kartik Karkera</h1>
           <p class="hero-statement">
@@ -136,7 +94,8 @@
             <span class="kind-text kind-ai">AI tools</span>.
           </p>
           <p class="hero-sub">
-            Engineer with an M.S. in Computer Science from
+            Engineer with <strong>2 years of experience</strong> and an M.S. in Computer Science
+            from
             <a href="#education">UT Dallas</a>, based in Austin, Texas.
           </p>
           <a class="hero-current" href="#exp-kapi">AI/ML Engineer at Kapi Advisors</a>
@@ -1513,6 +1472,9 @@
         </div>
       </section>
     </main>
+
+    <!-- The dot grid for the other tabs, in the margins beside the content -->
+    <div class="dot-grid page-grid" aria-hidden="true"></div>
 
     <script type="module" src="/src/main.js"></script>
   </body>

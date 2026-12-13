@@ -34,4 +34,4 @@ Data engineer with production pipeline experience (event-driven pipelines, hotâ€
 - Restraint: tasteful and minimal, never a styled resume.
 
 ## Accessibility & Inclusion
-WCAG 2.2 AA. Motion only for the Intro linework, which draws once and stays still when the OS asks for reduced motion. Keyboard and screen-reader friendly; works without JavaScript.
+WCAG 2.2 AA. Motion only for the dot grids (behind the Intro, and in the side margins of the other tabs), whose dots grow near the mouse; it stays still for touch and when the OS asks for reduced motion. Keyboard and screen-reader friendly; works without JavaScript.
