@@ -424,172 +424,67 @@
 
       <section class="band" id="projects" aria-labelledby="projects-title" data-panel>
         <h2 id="projects-title">Projects</h2>
-        <ul class="cards">
-          <li class="card">
-            <img
-              class="cover"
-              src="/src/assets/projects/midnight-commits.svg"
-              alt=""
-              width="640"
-              height="360"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="card-body">
-              <p class="card-badges">
-                <span class="kind kind-data">Data engineering</span
-                ><span class="badge badge-quiet">Personal project</span>
-              </p>
-              <h3>
+        <nav class="proj-nav" aria-label="Project categories">
+          <ul>
+            <li class="kind-data">
+              <a href="#projects-data">Data engineering</a
+              ><span class="proj-count">4<span class="sr-only"> projects</span></span>
+            </li>
+            <li class="kind-ai">
+              <a href="#projects-ai">AI</a
+              ><span class="proj-count">3<span class="sr-only"> projects</span></span>
+            </li>
+            <li class="kind-ml">
+              <a href="#projects-ml">Machine learning</a
+              ><span class="proj-count">3<span class="sr-only"> projects</span></span>
+            </li>
+          </ul>
+        </nav>
+
+        <section
+          class="proj-cat kind-data"
+          id="projects-data"
+          aria-labelledby="projects-data-title"
+          data-subpanel
+        >
+          <h3 class="sr-only" id="projects-data-title">Data engineering projects</h3>
+
+          <article class="proj" id="project-fallout" aria-labelledby="project-fallout-title">
+            <header class="proj-meta">
+              <figure class="proj-shot">
                 <a
-                  href="https://github.com/Kartik11082/MidnightCommits"
+                  href="https://fallout-smoky.vercel.app"
+                  tabindex="-1"
+                  aria-hidden="true"
                   data-umami-event="project-click"
-                  data-umami-event-project="MidnightCommits"
+                  data-umami-event-project="Fallout (demo)"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >MidnightCommits<span class="sr-only"> (opens in new tab)</span></a
                 >
-              </h3>
-              <p class="card-star">
-                <strong>Challenge:</strong> GitHub's public events feed shows activity from around
-                the world, but not where it happens or whether it's day or night there.
-              </p>
-              <p class="card-star">
-                <strong>Action:</strong> Built a Kafka streaming pipeline that polls the GitHub
-                events API, geocodes each committer, tags the event day or night at their location,
-                and fans it out to a live globe and to PostgreSQL.
-              </p>
-              <p class="card-result">
-                <strong>Result:</strong> Events stream to a React 3D globe over WebSockets as they
-                arrive, while FastAPI REST serves hourly volume, top-city and total-count aggregates
-                from PostgreSQL.
-              </p>
-              <details class="tl-details">
-                <summary>How it works</summary>
-                <ul>
-                  <li>
-                    A producer polls GitHub's events API every 5 seconds and keeps push, create and
-                    delete events.
-                  </li>
-                  <li>
-                    Each committer's profile location is matched to a city for coordinates, and the
-                    local sunrise and sunset there decide whether the event is tagged day or night.
-                  </li>
-                  <li>
-                    Kafka feeds two consumers: an async aiokafka consumer that streams events to the
-                    browser over FastAPI WebSockets, and an indexer that writes to PostgreSQL with
-                    idempotent inserts (ON CONFLICT DO NOTHING).
-                  </li>
-                  <li>
-                    FastAPI serves SQL aggregates: top cities, commits by hour, totals, and "panic"
-                    pushes whose commit message mentions fix, hotfix or revert.
-                  </li>
-                  <li>Docker Compose runs Kafka, Zookeeper and PostgreSQL locally.</li>
-                </ul>
-              </details>
-              <ul class="tags" aria-label="Stack">
-                <li>Python</li>
-                <li>Kafka</li>
-                <li>PostgreSQL</li>
-                <li>FastAPI</li>
-                <li>WebSockets</li>
-                <li>Docker Compose</li>
-                <li>React</li>
-              </ul>
-              <ul class="card-links">
-                <li>
-                  <a
-                    href="https://github.com/Kartik11082/MidnightCommits"
-                    data-umami-event="project-click"
-                    data-umami-event-project="MidnightCommits"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Source<span class="sr-only"> (opens in new tab)</span></a
-                  >
-                </li>
-              </ul>
-            </div>
-          </li>
-          <li class="card">
-            <img
-              class="cover"
-              src="/src/assets/projects/fallout.svg"
-              alt=""
-              width="640"
-              height="360"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="card-body">
-              <p class="card-badges">
-                <span class="kind kind-data">Data engineering</span
-                ><span class="badge badge-quiet">Data Grand Prix 2026</span>
-              </p>
-              <h3>
+                  <img
+                    src="/src/assets/projects/fallout-dashboard.webp"
+                    alt="The Fallout dashboard: 2017 headline figures and a map of the change in lending by state"
+                    width="640"
+                    height="320"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </figure>
+              <h4 class="proj-title" id="project-fallout-title">
                 <a
-                  href="https://github.com/Kartik11082/Fallout"
+                  href="https://fallout-smoky.vercel.app"
                   data-umami-event="project-click"
-                  data-umami-event-project="Fallout"
+                  data-umami-event-project="Fallout (demo)"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Fallout: HMDA Mortgage Data Pipeline<span class="sr-only">
                     (opens in new tab)</span
                   ></a
                 >
-              </h3>
-              <p class="card-star">
-                <strong>Challenge:</strong> Show how U.S. mortgage lending changed after 2008, using
-                every home loan application lenders reported from 2007 to 2017 (187 million
-                records), to readers with no finance background.
-              </p>
-              <p class="card-star">
-                <strong>Action:</strong> Built an AWS lakehouse: Airflow lands the CFPB files in S3,
-                PySpark writes typed Parquet, and dbt on Athena models Iceberg tables that feed a
-                static React dashboard.
-              </p>
-              <p class="card-result">
-                <strong>Result:</strong> A live dashboard showing, for example, that applications
-                fell 44% from 2007 to 2017 while the denial rate dropped from 32% to 21%.
-              </p>
-              <details class="tl-details">
-                <summary>How it works</summary>
-                <ul>
-                  <li>
-                    Bronze, silver and gold layers on S3: the original files, typed Parquet written
-                    by PySpark, then Iceberg tables modeled with dbt on Athena and cataloged in
-                    Glue. Infrastructure is defined in Terraform.
-                  </li>
-                  <li>
-                    Data checks run at every stage. For each year, the number of records loaded must
-                    match the count the government publishes.
-                  </li>
-                  <li>
-                    The gold tables export JSON and Parquet files that the dashboard reads directly,
-                    so the live site needs no database.
-                  </li>
-                  <li>
-                    Typed questions such as "Compare Texas and Florida applications and denials" go
-                    to a model that picks from a fixed list of chart options, so it never writes
-                    SQL. DuckDB-WASM then runs the query in the visitor's browser.
-                  </li>
-                  <li>
-                    State-level forecasts of applications and lending are scored against the years
-                    that followed, and a denial classifier is trained without race, ethnicity or
-                    sex.
-                  </li>
-                </ul>
-              </details>
-              <ul class="tags" aria-label="Stack">
-                <li>Airflow</li>
-                <li>PySpark</li>
-                <li>dbt</li>
-                <li>Athena</li>
-                <li>Iceberg</li>
-                <li>S3</li>
-                <li>Terraform</li>
-                <li>React</li>
-              </ul>
-              <ul class="card-links">
+              </h4>
+              <p class="proj-context">Personal project</p>
+              <ul class="proj-links">
                 <li>
                   <a
                     href="https://github.com/Kartik11082/Fallout"
@@ -611,87 +506,88 @@
                   >
                 </li>
               </ul>
-            </div>
-          </li>
-          <li class="card" id="project-traceline">
-            <img
-              class="cover"
-              src="/src/assets/projects/traceline.svg"
-              alt=""
-              width="640"
-              height="360"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="card-body">
-              <p class="card-badges">
-                <span class="kind kind-data">Data engineering</span>
-                <span class="badge badge-quiet">Hackathon project</span
-                ><span class="badge">Winner, RCP Track · TidalHack 2026</span>
+              <ul class="tags" aria-label="Stack">
+                <li>Airflow</li>
+                <li>PySpark</li>
+                <li>dbt</li>
+                <li>Athena</li>
+                <li>Iceberg</li>
+                <li>S3</li>
+                <li>Terraform</li>
+                <li>DuckDB-WASM</li>
+                <li>React</li>
+              </ul>
+            </header>
+            <div class="proj-story">
+              <p>
+                Built an end-to-end data pipeline on AWS for 187 million U.S. mortgage records
+                (2007–2017), turning raw government files into a public dashboard anyone can
+                explore.
               </p>
-              <h3>
+              <p>
+                <strong>Airflow</strong> schedules the ingestion, <strong>PySpark</strong> cleans
+                and converts the raw files, and <strong>dbt</strong> models them into
+                analytics-ready tables in an S3 data lake, with the infrastructure written as code
+                in Terraform. Data quality checks run at every step, and each year's row count must
+                match the official total.
+              </p>
+              <p>
+                The dashboard reads pre-built files directly, so it needs no database to run.
+                Visitors can ask questions in plain English and an AI model answers with a chart,
+                choosing from approved chart types rather than writing SQL, so it can't produce a
+                broken query. The project also includes forecasting models and a loan-denial
+                classifier trained without race, ethnicity or sex.
+              </p>
+              <p class="proj-outcome">
+                The live dashboard shows, for example, that
+                <strong>applications fell 44% from 2007 to 2017</strong> while
+                <strong>the denial rate dropped from 32% to 21%</strong>.
+              </p>
+            </div>
+          </article>
+          <article class="proj" id="project-traceline" aria-labelledby="project-traceline-title">
+            <header class="proj-meta">
+              <figure class="proj-visual" aria-hidden="true">
                 <a
-                  href="https://github.com/Kartik11082/Traceline-TidalHack2026"
+                  href="http://tidalfrontend.s3-website-us-east-1.amazonaws.com/"
+                  tabindex="-1"
+                  aria-hidden="true"
                   data-umami-event="project-click"
-                  data-umami-event-project="Traceline (source)"
+                  data-umami-event-project="Traceline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 240 120" focusable="false">
+                    <path class="i" d="M16 40h208M16 84h208" />
+                    <path
+                      class="i"
+                      d="M24 35v10M48 35v10M72 35v10M96 35v10M120 35v10M144 35v10M168 35v10M192 35v10M216 35v10M24.0 79v10M49.2 79v10M74.4 79v10M99.6 79v10M124.8 79v10M150.0 79v10M175.2 79v10M200.4 79v10"
+                    />
+                    <path class="i d" d="M24 46v32M168 46l7.2 32" />
+                    <path class="k d" d="M66 45l3 34M130 45l5.5 33" />
+                    <circle class="i bg" cx="66" cy="40" r="3" />
+                    <circle class="i bg" cx="130" cy="40" r="3.5" />
+                    <circle class="k kt" cx="69" cy="84" r="5" />
+                    <circle class="k kt" cx="135.5" cy="84" r="6.5" />
+                  </svg>
+                </a>
+              </figure>
+              <h4 class="proj-title" id="project-traceline-title">
+                <a
+                  href="http://tidalfrontend.s3-website-us-east-1.amazonaws.com/"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Traceline"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Traceline: Pipeline Inspection Data Alignment<span class="sr-only">
                     (opens in new tab)</span
                   ></a
                 >
-              </h3>
-              <p class="card-star">
-                <strong>Challenge:</strong> Track pipeline corrosion across 15+ years of RCP Inc.
-                inspection runs (2007–2022) from two vendors whose odometer readings drifted by up
-                to ~178 ft.
+              </h4>
+              <p class="proj-context">
+                TidalHack 2026 <span class="badge">Winner, RCP Track</span>
               </p>
-              <p class="card-star">
-                <strong>Action:</strong> Built a Pandas ingestion and alignment pipeline that
-                anchors each run on girth welds to correct odometer drift, then matches anomalies by
-                weighted distance, clock position and feature type to compute growth rates.
-              </p>
-              <p class="card-result">
-                <strong>Result:</strong> 11,346 records processed and ~1,300 defects linked across
-                runs.
-              </p>
-              <details class="tl-details">
-                <summary>How it works</summary>
-                <ul>
-                  <li>
-                    Girth welds with the same joint number in both runs give distance offsets, and a
-                    piecewise-linear correction maps old-run footage onto the new run.
-                  </li>
-                  <li>
-                    A match must sit within 2.0 ft after correction, 1.5 clock hours and a
-                    compatible feature type. Similarity weights distance 0.4, clock position 0.3 and
-                    length and width 0.3, and each anomaly ends up matched, uncertain, new or
-                    missing.
-                  </li>
-                  <li>
-                    Depth growth is converted to % per year, with flags for rapid (over 3% a year)
-                    or negative growth and for length mismatches.
-                  </li>
-                  <li>
-                    The pipe is split into 100 ft segments and scored for risk with a Random Forest
-                    trained on the 2007→2015 and 2015→2022 run pairs.
-                  </li>
-                  <li>
-                    FastAPI services run as Lambda container images behind API Gateway (AWS SAM),
-                    with a React front end for upload, a pipe view and statistics.
-                  </li>
-                </ul>
-              </details>
-              <ul class="tags" aria-label="Stack">
-                <li>Python</li>
-                <li>Pandas</li>
-                <li>NumPy</li>
-                <li>scikit-learn</li>
-                <li>FastAPI</li>
-                <li>AWS Lambda</li>
-                <li>React</li>
-              </ul>
-              <ul class="card-links">
+              <ul class="proj-links">
                 <li>
                   <a
                     href="https://github.com/Kartik11082/Traceline-TidalHack2026"
@@ -713,54 +609,253 @@
                   >
                 </li>
               </ul>
-            </div>
-          </li>
-          <li class="card">
-            <img
-              class="cover"
-              src="/src/assets/projects/waypoint.svg"
-              alt=""
-              width="640"
-              height="360"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="card-body">
-              <p class="card-badges">
-                <span class="kind kind-ai">AI</span
-                ><span class="badge badge-quiet">Personal project</span>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>Pandas</li>
+                <li>NumPy</li>
+                <li>scikit-learn</li>
+                <li>FastAPI</li>
+                <li>AWS Lambda</li>
+                <li>React</li>
+              </ul>
+            </header>
+            <div class="proj-story">
+              <p>
+                Built a data pipeline that lines up 15+ years of pipeline inspection data from two
+                vendors, so corrosion can be tracked over time even though their distance readings
+                drifted by up to ~178 ft.
               </p>
-              <h3>
+              <p>
+                Using <strong>Pandas</strong>, it anchors each inspection on reference points that
+                appear in every run and corrects the drift between them. It then matches each defect
+                across runs by location, position and type, labeling every one as matched,
+                uncertain, new or missing.
+              </p>
+              <p>
+                Matched defects give a growth rate per year, with fast or unusual growth flagged,
+                and a <strong>Random Forest</strong> model scores each 100 ft section of pipe for
+                risk. The app runs serverless on AWS Lambda with a React front end.
+              </p>
+              <p class="proj-outcome">
+                <strong>11,346 records processed and ~1,300 defects linked across runs</strong>, and
+                first place in the RCP track at TidalHack 2026.
+              </p>
+            </div>
+          </article>
+          <article
+            class="proj"
+            id="project-midnightcommits"
+            aria-labelledby="project-midnightcommits-title"
+          >
+            <header class="proj-meta">
+              <figure class="proj-visual" aria-hidden="true">
+                <a
+                  href="https://github.com/Kartik11082/MidnightCommits"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  data-umami-event="project-click"
+                  data-umami-event-project="MidnightCommits"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 240 120" focusable="false">
+                    <rect class="i" x="16" y="52" width="10" height="16" rx="1.5" />
+                    <rect class="i" x="30" y="52" width="10" height="16" rx="1.5" />
+                    <rect class="i" x="44" y="52" width="10" height="16" rx="1.5" />
+                    <rect class="kf" x="58" y="52" width="10" height="16" rx="1.5" />
+                    <rect class="kf" x="72" y="52" width="10" height="16" rx="1.5" />
+                    <path class="k" d="M88 60h40" />
+                    <path class="if" d="M170 18a42 42 0 0 1 0 84z" />
+                    <circle class="i" cx="170" cy="60" r="42" />
+                    <ellipse class="i" cx="170" cy="60" rx="16" ry="42" />
+                    <path class="i" d="M128 60h84" />
+                    <circle class="kf" cx="148" cy="44" r="2.5" />
+                    <circle class="kf" cx="146" cy="74" r="2.5" />
+                    <circle class="kf" cx="158" cy="88" r="2" />
+                    <circle class="k" cx="148" cy="44" r="6" />
+                    <circle class="if dot" cx="188" cy="40" r="2.5" />
+                    <circle class="if dot" cx="196" cy="68" r="2.5" />
+                    <circle class="if dot" cx="182" cy="82" r="2" />
+                  </svg>
+                </a>
+              </figure>
+              <h4 class="proj-title" id="project-midnightcommits-title">
+                <a
+                  href="https://github.com/Kartik11082/MidnightCommits"
+                  data-umami-event="project-click"
+                  data-umami-event-project="MidnightCommits"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >MidnightCommits: Real-Time GitHub Commit Streaming<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h4>
+              <p class="proj-context">Personal project</p>
+              <ul class="proj-links">
+                <li>
+                  <a
+                    href="https://github.com/Kartik11082/MidnightCommits"
+                    data-umami-event="project-click"
+                    data-umami-event-project="MidnightCommits"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>Kafka</li>
+                <li>PostgreSQL</li>
+                <li>FastAPI</li>
+                <li>WebSockets</li>
+                <li>Docker Compose</li>
+                <li>React</li>
+              </ul>
+            </header>
+            <div class="proj-story">
+              <p>
+                Built a real-time streaming pipeline that follows GitHub commits as they happen,
+                finds where each developer is, and marks whether it was day or night there.
+              </p>
+              <p>
+                A producer pulls new events every 5 seconds and publishes them to
+                <strong>Kafka</strong>. One consumer pushes each event straight to the browser over
+                WebSockets, and another stores it in <strong>PostgreSQL</strong>, skipping
+                duplicates so a replay never double-counts. A FastAPI service answers questions over
+                the stored data, such as the busiest hours and top cities, and the whole stack runs
+                in Docker.
+              </p>
+              <p class="proj-outcome">
+                <strong>Commits land on a live 3D globe as they happen</strong>, alongside hourly,
+                city and total counts, including "panic" pushes that mention a fix or a revert.
+              </p>
+            </div>
+          </article>
+          <article class="proj" id="project-denialiq" aria-labelledby="project-denialiq-title">
+            <header class="proj-meta">
+              <figure class="proj-visual" aria-hidden="true">
+                <a
+                  href="https://github.com/Kartik11082/denialIQ-Spinsci"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  data-umami-event="project-click"
+                  data-umami-event-project="DenialIQ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 240 120" focusable="false">
+                    <rect class="i" x="16" y="16" width="64" height="88" rx="3" />
+                    <rect class="i" x="112" y="16" width="64" height="88" rx="3" />
+                    <path
+                      class="i"
+                      d="M26 32h44M122 32h44M26 44h44M122 44h44M26 56h44M122 56h44M26 68h44M122 68h44M26 80h44M122 80h44M26 92h44M122 92h44"
+                    />
+                    <path class="k" d="M70 44c26 0 26 36 52 36M70 80c26 0 26-48 52-48" />
+                    <path class="k" d="M176 60h16" />
+                    <rect class="i" x="192" y="34" width="32" height="12" rx="6" />
+                    <rect class="k kt" x="192" y="54" width="32" height="12" rx="6" />
+                    <rect class="i" x="192" y="74" width="32" height="12" rx="6" />
+                  </svg>
+                </a>
+              </figure>
+              <h4 class="proj-title" id="project-denialiq-title">
+                <a
+                  href="https://github.com/Kartik11082/denialIQ-Spinsci"
+                  data-umami-event="project-click"
+                  data-umami-event-project="DenialIQ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >DenialIQ: Healthcare Claim Denial Ingestion<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h4>
+              <p class="proj-context">SpinSci Healthcare AI Hackathon</p>
+              <ul class="proj-links">
+                <li>
+                  <a
+                    href="https://github.com/Kartik11082/denialIQ-Spinsci"
+                    data-umami-event="project-click"
+                    data-umami-event-project="DenialIQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>Pydantic</li>
+                <li>X12 EDI (835, 837P)</li>
+              </ul>
+            </header>
+            <div class="proj-story">
+              <p>
+                Built a data ingestion service that helps hospitals see why insurance claims get
+                denied, by linking each denial back to the claim it came from.
+              </p>
+              <p>
+                Hospitals receive claims and denials as two separate industry-standard file formats.
+                <strong>Python</strong> parsers turn both into clean, consistent records, and a
+                <strong>FastAPI</strong> service matches every denial to its claim. A rules-based
+                classifier then gives each denial one of nine root causes, such as missing
+                pre-approval or a coverage gap, along with the step in the process where it went
+                wrong and a suggested fix.
+              </p>
+              <p class="proj-outcome">
+                <strong>47 sample files combined into one linked set of claims and denials</strong>,
+                with summary stats on revenue at risk, match rate and the most common causes.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="proj-cat kind-ai"
+          id="projects-ai"
+          aria-labelledby="projects-ai-title"
+          data-subpanel
+        >
+          <h3 class="sr-only" id="projects-ai-title">AI projects</h3>
+
+          <article class="proj" id="project-waypoint" aria-labelledby="project-waypoint-title">
+            <header class="proj-meta">
+              <figure class="proj-shot">
+                <a
+                  href="https://github.com/Kartik11082/Waypoint"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Waypoint"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src="/src/assets/projects/waypoint-gameplay.webp"
+                    alt="A Waypoint round: three AI-written clues beside the world map, with a guess pinned"
+                    width="640"
+                    height="320"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </figure>
+              <h4 class="proj-title" id="project-waypoint-title">
                 <a
                   href="https://github.com/Kartik11082/Waypoint"
                   data-umami-event="project-click"
                   data-umami-event-project="Waypoint"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Waypoint<span class="sr-only"> (opens in new tab)</span></a
+                  >Waypoint: An LLM-Powered Daily News Geography Game<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
                 >
-              </h3>
-              <p class="card-star">
-                <strong>Challenge:</strong> Map where each day's news happens without calling an LLM
-                for every visitor.
-              </p>
-              <p class="card-star">
-                <strong>Action:</strong> A daily serverless job pulls headlines, uses Amazon Bedrock
-                to extract each event's location as a bounding box, and caches one story set in
-                DynamoDB.
-              </p>
-              <p class="card-result">
-                <strong>Result:</strong> Every user is served from that one cached set.
-              </p>
-              <ul class="tags" aria-label="Stack">
-                <li>AWS Lambda</li>
-                <li>FastAPI</li>
-                <li>DynamoDB</li>
-                <li>Bedrock</li>
-                <li>CloudFront</li>
-                <li>AWS SAM</li>
-              </ul>
-              <ul class="card-links">
+              </h4>
+              <p class="proj-context">Personal project</p>
+              <ul class="proj-links">
                 <li>
                   <a
                     href="https://github.com/Kartik11082/Waypoint"
@@ -772,53 +867,308 @@
                   >
                 </li>
               </ul>
-            </div>
-          </li>
-          <li class="card" id="project-3lc">
-            <img
-              class="cover"
-              src="/src/assets/projects/chihuahua-muffin.svg"
-              alt=""
-              width="640"
-              height="360"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="card-body">
-              <p class="card-badges">
-                <span class="kind kind-ai">AI</span>
-                <span class="badge badge-quiet">Hackathon project</span
-                ><span class="badge">3rd place · 3LC × AWS Club Hackathon</span>
+              <ul class="tags" aria-label="Stack">
+                <li>Amazon Bedrock</li>
+                <li>Claude 3 Haiku</li>
+                <li>FastAPI</li>
+                <li>AWS Lambda</li>
+                <li>DynamoDB</li>
+                <li>CloudFront</li>
+                <li>AWS SAM</li>
+                <li>React</li>
+                <li>Leaflet</li>
+              </ul>
+            </header>
+            <div class="proj-story">
+              <p>
+                Built an AI-powered daily geography game: players read five real news stories,
+                unlock up to three AI-written hints, and drop a pin where each story happened.
               </p>
-              <h3>
+              <p>
+                Once a day, a serverless backend on AWS Lambda collects fresh headlines and keeps
+                the ones tied to a clear place. An LLM on <strong>Amazon Bedrock</strong> works out
+                where each event happened and writes the hints. The day's game is generated once and
+                cached in <strong>DynamoDB</strong>, so every player gets the same set without a new
+                AI call.
+              </p>
+              <p>
+                Scores depend on how close a guess lands, how many hints were used and how fast the
+                answer came. The React front end is served through CloudFront, and the whole stack
+                deploys from one infrastructure-as-code template.
+              </p>
+              <p class="proj-outcome">
+                <strong>One AI build a day serves every player</strong>, behind a game with a
+                60-second timer, a daily leaderboard and player stats.
+              </p>
+            </div>
+          </article>
+          <article class="proj" id="project-duo" aria-labelledby="project-duo-title">
+            <header class="proj-meta">
+              <figure class="proj-visual" aria-hidden="true">
                 <a
-                  href="https://github.com/Kartik11082/3LCxAWSHackathon#images---accuracy935"
+                  href="https://github.com/Kartik11082/Duo-Agent"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Duo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 240 120" focusable="false">
+                    <path class="i" d="M28 60H212" />
+                    <circle class="i bg" cx="28" cy="60" r="6" />
+                    <rect class="i bg" x="54" y="52" width="9" height="16" rx="1.5" />
+                    <rect class="i bg" x="66" y="52" width="9" height="16" rx="1.5" />
+                    <rect class="i bg" x="78" y="52" width="9" height="16" rx="1.5" />
+                    <circle class="i bg" cx="122" cy="60" r="12" />
+                    <circle class="kf" cx="122" cy="60" r="4" />
+                    <path class="i d" d="M170 74v22h-36" />
+                    <ellipse class="i bg" cx="122" cy="92" rx="12" ry="3.5" />
+                    <path class="i" d="M110 92v10a12 3.5 0 0 0 24 0v-10" />
+                    <circle class="k bg" cx="170" cy="60" r="14" />
+                    <rect class="kf" x="164" y="53" width="4" height="14" rx="1" />
+                    <rect class="kf" x="172" y="53" width="4" height="14" rx="1" />
+                    <circle class="k kt" cx="212" cy="60" r="11" />
+                    <path class="k" d="M207 60l4 4 7-8" />
+                  </svg>
+                </a>
+              </figure>
+              <h4 class="proj-title" id="project-duo-title">
+                <a
+                  href="https://github.com/Kartik11082/Duo-Agent"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Duo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Duo: Human-Approved GitHub Agent<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h4>
+              <p class="proj-context">Personal project · in progress</p>
+              <ul class="proj-links">
+                <li>
+                  <a
+                    href="https://github.com/Kartik11082/Duo-Agent"
+                    data-umami-event="project-click"
+                    data-umami-event-project="Duo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+              <ul class="tags" aria-label="Stack">
+                <li>LangGraph</li>
+                <li>LangChain</li>
+                <li>Ollama</li>
+                <li>MCP</li>
+                <li>FastAPI</li>
+                <li>PostgreSQL</li>
+                <li>Telegram</li>
+              </ul>
+            </header>
+            <div class="proj-story">
+              <p>
+                Building an always-on AI agent that sorts new GitHub issues with a local LLM, and
+                asks for approval on Telegram before it takes any action.
+              </p>
+              <p>
+                Incoming GitHub events land in a job queue, and a worker picks them up one at a
+                time. An agent built with <strong>LangGraph</strong> on a local
+                <strong>Ollama</strong> model suggests a label with a short reason and drafts a
+                reply, and a chat assistant can answer questions and search the web.
+              </p>
+              <p>
+                Anything that changes GitHub waits for a human yes or no, unless it has been
+                explicitly allowed to run on its own. The agent saves its progress to Postgres, and
+                automated tests and checks run on every change.
+              </p>
+              <p class="proj-outcome">
+                New issues arrive on Telegram as a suggested label and reply with Approve and Reject
+                buttons, and
+                <strong>paused work picks up where it left off after a restart</strong>.
+              </p>
+            </div>
+          </article>
+          <article
+            class="proj"
+            id="project-noisy-to-nice"
+            aria-labelledby="project-noisy-to-nice-title"
+          >
+            <header class="proj-meta">
+              <figure class="proj-visual" aria-hidden="true">
+                <a
+                  href="https://github.com/Kartik11082/Noisy-to-Nice"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Noisy to Nice"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 240 120" focusable="false">
+                    <rect class="if" x="16" y="20" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="33" y="20" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="50" y="20" width="14" height="10" rx="1.5" />
+                    <rect class="i d" x="67" y="20" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="84" y="20" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="16" y="33" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="33" y="33" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="50" y="33" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="67" y="33" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="84" y="33" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="16" y="46" width="14" height="10" rx="1.5" />
+                    <rect class="i d" x="33" y="46" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="50" y="46" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="67" y="46" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="84" y="46" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="16" y="59" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="33" y="59" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="50" y="59" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="67" y="59" width="14" height="10" rx="1.5" />
+                    <rect class="i d" x="84" y="59" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="16" y="72" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="33" y="72" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="50" y="72" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="67" y="72" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="84" y="72" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="16" y="85" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="33" y="85" width="14" height="10" rx="1.5" />
+                    <rect class="i d" x="50" y="85" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="67" y="85" width="14" height="10" rx="1.5" />
+                    <rect class="if" x="84" y="85" width="14" height="10" rx="1.5" />
+                    <path class="k" d="M108 57h20M123 52l5 5-5 5" />
+                    <rect class="kt" x="140" y="28" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="157" y="28" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="174" y="28" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="191" y="28" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="208" y="28" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="140" y="41" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="157" y="41" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="174" y="41" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="191" y="41" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="208" y="41" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="140" y="54" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="157" y="54" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="174" y="54" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="191" y="54" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="208" y="54" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="140" y="67" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="157" y="67" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="174" y="67" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="191" y="67" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="208" y="67" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="140" y="80" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="157" y="80" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="174" y="80" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="191" y="80" width="14" height="10" rx="1.5" />
+                    <rect class="kt" x="208" y="80" width="14" height="10" rx="1.5" />
+                  </svg>
+                </a>
+              </figure>
+              <h4 class="proj-title" id="project-noisy-to-nice-title">
+                <a
+                  href="https://github.com/Kartik11082/Noisy-to-Nice"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Noisy to Nice"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Noisy to Nice: ML Dataset Quality Analyzer<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h4>
+              <p class="proj-context">Personal project</p>
+              <ul class="proj-links">
+                <li>
+                  <a
+                    href="https://github.com/Kartik11082/Noisy-to-Nice"
+                    data-umami-event="project-click"
+                    data-umami-event-project="Noisy to Nice"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+              <ul class="tags" aria-label="Stack">
+                <li>Amazon Bedrock</li>
+                <li>Flask</li>
+                <li>Pandas</li>
+                <li>YData Profiling</li>
+                <li>S3</li>
+                <li>DynamoDB</li>
+                <li>React</li>
+              </ul>
+            </header>
+            <div class="proj-story">
+              <p>
+                Built a tool that checks whether a dataset is ready for machine learning the moment
+                it is uploaded, and explains in plain language what to fix.
+              </p>
+              <p>
+                A Flask API stores each uploaded CSV on S3, profiles it with
+                <strong>Pandas</strong>, and gives it a 0–100 quality score based on missing values,
+                duplicate rows, mostly empty columns and too-small samples. Those results go to an
+                LLM on <strong>Amazon Bedrock</strong>, which writes an assessment and cleanup
+                steps, saved so they are generated only once.
+              </p>
+              <p class="proj-outcome">
+                Upload a CSV and get
+                <strong>a quality score, a full data profile and AI-written cleanup steps</strong>,
+                tested on clean, medium and messy sample datasets.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section
+          class="proj-cat kind-ml"
+          id="projects-ml"
+          aria-labelledby="projects-ml-title"
+          data-subpanel
+        >
+          <h3 class="sr-only" id="projects-ml-title">Machine learning projects</h3>
+
+          <article class="proj" id="project-3lc" aria-labelledby="project-3lc-title">
+            <header class="proj-meta">
+              <figure class="proj-shot">
+                <a
+                  href="https://github.com/Kartik11082/Data-centric-chihuahua-vs-muffin"
+                  tabindex="-1"
+                  aria-hidden="true"
                   data-umami-event="project-click"
                   data-umami-event-project="Data-Centric AI Hackathon"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Data-Centric AI Hackathon<span class="sr-only"> (opens in new tab)</span></a
                 >
-              </h3>
-              <p class="card-star">
-                <strong>Challenge:</strong> Improve a fixed ResNet-18 classifier by changing only
-                its training data: no architecture changes, external data or pretrained weights.
-              </p>
-              <p class="card-star">
-                <strong>Action:</strong> Relabeled low-confidence samples, rebalanced classes and
-                reweighted samples using embedding analysis.
-              </p>
-              <p class="card-result"><strong>Result:</strong> 93.5% validation accuracy.</p>
-              <ul class="tags" aria-label="Stack">
-                <li>Python</li>
-                <li>ResNet-18</li>
-                <li>3LC</li>
-                <li>AWS</li>
-              </ul>
-              <ul class="card-links">
+                  <img
+                    src="/src/assets/projects/3lc-embeddings.webp"
+                    alt="The 3LC embedding view of the training images, with the two classes forming separate clusters"
+                    width="640"
+                    height="320"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </figure>
+              <h4 class="proj-title" id="project-3lc-title">
+                <a
+                  href="https://github.com/Kartik11082/Data-centric-chihuahua-vs-muffin"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Data-Centric AI Hackathon"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Chihuahua or Muffin: Data-Centric Image Classification<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h4>
+              <p class="proj-context">3LC × AWS Club Hackathon <span class="badge">Winner</span></p>
+              <ul class="proj-links">
                 <li>
                   <a
-                    href="https://github.com/Kartik11082/Data-centric-chihuahua-vs-muffin#images---accuracy935"
+                    href="https://github.com/Kartik11082/Data-centric-chihuahua-vs-muffin"
                     data-umami-event="project-click"
                     data-umami-event-project="Data-Centric AI Hackathon"
                     target="_blank"
@@ -827,74 +1177,296 @@
                   >
                 </li>
               </ul>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>PyTorch</li>
+                <li>ResNet-18</li>
+                <li>3LC</li>
+                <li>Embeddings</li>
+              </ul>
+            </header>
+            <div class="proj-story">
+              <p>
+                Raised an image classifier's accuracy by improving only its training data: the model
+                was fixed, no outside data was allowed, and only 200 of 4,733 training images had
+                labels.
+              </p>
+              <p>
+                The work started from a small set of trusted images, with wrong labels fixed and
+                unclear images set aside. The rest were labeled in rounds:
+                <strong>embeddings</strong> grouped similar images, confident groups were checked
+                and labeled in bulk, and the <strong>PyTorch</strong> model retrained after each
+                round. The hardest images were reviewed by hand, and any that even a person couldn't
+                call were left out.
+              </p>
+              <p class="proj-outcome">
+                <strong>93.5% accuracy without touching the model</strong>, up from about 87% on the
+                trusted set alone, and a win at the hackathon.
+              </p>
             </div>
-          </li>
-        </ul>
-
-        <h3 class="more-title">Other work</h3>
-        <ul class="more-list">
-          <li>
-            <a
-              href="https://github.com/Kartik11082/Noisy-to-Nice---Data-Centric"
-              data-umami-event="project-click"
-              data-umami-event-project="Noisy to Nice"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Noisy to Nice<span class="sr-only"> (opens in new tab)</span></a
-            >: messy CSVs need cleaning before analysis, so it runs deterministic quality checks
-            (missing and null values, duplicate rows), then uses Amazon Bedrock to draft cleanup
-            recommendations.
-          </li>
-          <li>
-            <a
-              href="https://devpost.com/software/potionwatch"
-              data-umami-event="project-click"
-              data-umami-event-project="PotionWatch"
-              target="_blank"
-              rel="noopener noreferrer"
-              >PotionWatch<span class="sr-only"> (opens in new tab)</span></a
-            >: to surface suspicious oil and gas transactions, it runs anomaly detection and flags
-            unusual records for review (HackUTD 2025).
-          </li>
-          <li id="project-duo">
-            <a
-              href="https://github.com/Kartik11082/duo-agent"
-              data-umami-event="project-click"
-              data-umami-event-project="Duo"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Duo<span class="sr-only"> (opens in new tab)</span></a
-            >
-            (in progress): to automate GitHub event handling while keeping a person in control, a
-            LangGraph workflow with durable checkpoints acts only after approval over Telegram.
-          </li>
-        </ul>
+          </article>
+          <article class="proj" id="project-finhack" aria-labelledby="project-finhack-title">
+            <header class="proj-meta">
+              <figure class="proj-visual" aria-hidden="true">
+                <a
+                  href="https://github.com/Kartik11082/Finhack2026"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Finhack"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 240 120" focusable="false">
+                    <path class="i" d="M16 22h70M16 32h56M16 42h64" />
+                    <path class="k hl" d="M40 32h26" />
+                    <path class="k d" d="M86 32q46 0 46 20" />
+                    <rect class="kt" x="132" y="52" width="44" height="52" />
+                    <path class="i d" d="M132 52v52" />
+                    <path class="i" d="M16 92l12-4 12 6 12-10 12 4 12-8 12 6 12-8 12 4 12-6 8 4" />
+                    <path class="k" d="M132 80l10-8 10 2 10-10 14 2" />
+                    <path class="i faint" d="M176 66l10 4 12-4 12 6 12-4" />
+                  </svg>
+                </a>
+              </figure>
+              <h4 class="proj-title" id="project-finhack-title">
+                <a
+                  href="https://github.com/Kartik11082/Finhack2026"
+                  data-umami-event="project-click"
+                  data-umami-event-project="Finhack"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >AI Hype Decoded: Earnings Sentiment and Stock Moves<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h4>
+              <p class="proj-context">Finhack 2026</p>
+              <ul class="proj-links">
+                <li>
+                  <a
+                    href="https://github.com/Kartik11082/Finhack2026"
+                    data-umami-event="project-click"
+                    data-umami-event-project="Finhack"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>FinBERT</li>
+                <li>Transformers</li>
+                <li>scikit-learn</li>
+                <li>Pandas</li>
+                <li>yfinance</li>
+                <li>React</li>
+              </ul>
+            </header>
+            <div class="proj-story">
+              <p>
+                Built a machine learning pipeline to test whether the tone of earnings calls and
+                news headlines helps predict how a stock moves in the week after earnings.
+              </p>
+              <p>
+                Stock prices and earnings dates come from Yahoo Finance and become features such as
+                recent momentum, volatility and trading volume. <strong>FinBERT</strong>, a language
+                model trained on financial text, scores each headline and call transcript as
+                positive or negative. Two <strong>Random Forest</strong> models built the same way,
+                one on prices alone and one with sentiment added, were tested with time-ordered
+                cross-validation so neither ever learned from the future.
+              </p>
+              <p class="proj-outcome">
+                The sentiment model reached <strong>ROC-AUC 0.556 and F1 0.615</strong>, against
+                0.407 and 0.415 for prices alone, presented in a six-slide React deck.
+              </p>
+            </div>
+          </article>
+          <article
+            class="proj"
+            id="project-potionwatch"
+            aria-labelledby="project-potionwatch-title"
+          >
+            <header class="proj-meta">
+              <figure class="proj-visual" aria-hidden="true">
+                <a
+                  href="https://devpost.com/software/potionwatch"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  data-umami-event="project-click"
+                  data-umami-event-project="PotionWatch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 240 120" focusable="false">
+                    <path class="i" d="M16 80l44-40 4 38 48-36 4 38 48-42" />
+                    <path class="k strong" d="M164 38l4 38" />
+                    <path class="i" d="M168 76l48-32" />
+                    <path class="i faint" d="M16 100h208" />
+                    <path class="i d" d="M62 80v14M114 80v14M166 80v14" />
+                    <rect class="i bg" x="59" y="97" width="6" height="6" rx="1" />
+                    <rect class="i bg" x="111" y="97" width="6" height="6" rx="1" />
+                    <circle class="k d" cx="166" cy="100" r="5" />
+                  </svg>
+                </a>
+              </figure>
+              <h4 class="proj-title" id="project-potionwatch-title">
+                <a
+                  href="https://devpost.com/software/potionwatch"
+                  data-umami-event="project-click"
+                  data-umami-event-project="PotionWatch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >PotionWatch: Drain and Ticket Discrepancy Detection<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h4>
+              <p class="proj-context">HackUTD 2025 · EOG challenge</p>
+              <ul class="proj-links">
+                <li>
+                  <a
+                    href="https://github.com/Kartik11082/EOG-HackUTD25"
+                    data-umami-event="project-click"
+                    data-umami-event-project="PotionWatch (source)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://devpost.com/software/potionwatch"
+                    data-umami-event="project-click"
+                    data-umami-event-project="PotionWatch"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Devpost<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>Pandas</li>
+                <li>Flask</li>
+                <li>React</li>
+                <li>Leaflet</li>
+                <li>Plotly</li>
+              </ul>
+            </header>
+            <div class="proj-story">
+              <p>
+                Built an anomaly detection pipeline that compares level readings from a network of
+                storage tanks with the delivery records logged for them, to catch withdrawals that
+                don't add up.
+              </p>
+              <p>
+                Using <strong>Pandas</strong>, it learns each tank's normal fill rate and flags
+                sharp drops as withdrawals, sized by how far the level fell. A
+                <strong>Flask</strong> API checks every withdrawal against that day's records and
+                labels it a match, a mismatch, a drop with no record, or a record with no drop. A
+                React dashboard shows the network on a map, level history with records overlaid, and
+                a planner for pickup routes.
+              </p>
+              <p class="proj-outcome">
+                <strong>Every tank-day classified, with a match rate</strong>, so unexplained drops
+                and missing records stand out at a glance.
+              </p>
+            </div>
+          </article>
+        </section>
       </section>
 
       <section class="band" id="skills" aria-labelledby="skills-title" data-panel>
         <h2 id="skills-title">Skills</h2>
-        <dl class="skills">
-          <div>
-            <dt><span class="kind">Languages</span></dt>
-            <dd>Python, SQL, TypeScript</dd>
+        <div class="skill-grid">
+          <div class="skill-group kind-data">
+            <h3>Data engineering</h3>
+            <ul class="tags">
+              <li>Apache Spark (PySpark)</li>
+              <li>Kafka</li>
+              <li>Airflow</li>
+              <li>dbt</li>
+              <li>Apache Iceberg</li>
+              <li>Athena</li>
+              <li>DuckDB</li>
+              <li>Pandas</li>
+              <li>NumPy</li>
+              <li>Batch ingestion</li>
+              <li>Event-driven pipelines</li>
+            </ul>
           </div>
-          <div>
-            <dt><span class="kind kind-data">Data engineering</span></dt>
-            <dd>Batch ingestion, event-driven APIs, Apache Spark (PySpark), Kafka</dd>
+          <div class="skill-group kind-data">
+            <h3>Cloud and infrastructure</h3>
+            <ul class="tags">
+              <li>AWS Lambda</li>
+              <li>S3</li>
+              <li>EventBridge</li>
+              <li>DynamoDB Streams</li>
+              <li>AppSync</li>
+              <li>CloudFront</li>
+              <li>AWS SAM</li>
+              <li>Terraform</li>
+              <li>Docker</li>
+              <li>Docker Compose</li>
+            </ul>
           </div>
-          <div>
-            <dt><span class="kind kind-data">Databases</span></dt>
-            <dd>PostgreSQL, DynamoDB, Elasticsearch</dd>
+          <div class="skill-group kind-data">
+            <h3>Databases</h3>
+            <ul class="tags">
+              <li>PostgreSQL</li>
+              <li>DynamoDB</li>
+              <li>Elasticsearch</li>
+            </ul>
           </div>
-          <div>
-            <dt><span class="kind">Cloud and infrastructure</span></dt>
-            <dd>AWS Lambda, EventBridge, DynamoDB Streams, AppSync, S3, Docker</dd>
+          <div class="skill-group kind-api">
+            <h3>Backend and APIs</h3>
+            <ul class="tags">
+              <li>FastAPI</li>
+              <li>Flask</li>
+              <li>Pydantic</li>
+              <li>REST APIs</li>
+              <li>GraphQL (Hasura)</li>
+              <li>WebSockets</li>
+              <li>pytest</li>
+              <li>Git</li>
+              <li>X12 EDI</li>
+            </ul>
           </div>
-          <div>
-            <dt><span class="kind kind-api">APIs and tools</span></dt>
-            <dd>FastAPI, REST APIs, GraphQL (Hasura), WebSockets, pytest, Git</dd>
+          <div class="skill-group kind-ai">
+            <h3>AI and LLMs</h3>
+            <ul class="tags">
+              <li>Amazon Bedrock</li>
+              <li>LangGraph</li>
+              <li>LangChain</li>
+              <li>Ollama</li>
+              <li>MCP</li>
+            </ul>
           </div>
-        </dl>
+          <div class="skill-group kind-ml">
+            <h3>Machine learning</h3>
+            <ul class="tags">
+              <li>PyTorch</li>
+              <li>scikit-learn</li>
+              <li>Hugging Face Transformers</li>
+              <li>FinBERT</li>
+              <li>Embeddings</li>
+              <li>3LC</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Languages and frontend</h3>
+            <ul class="tags">
+              <li>Python</li>
+              <li>SQL</li>
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Leaflet</li>
+              <li>Plotly</li>
+            </ul>
+          </div>
+        </div>
       </section>
     </main>
 

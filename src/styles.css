@@ -10,6 +10,7 @@
  *   --badge  #92400e on #fef3c7           6.37:1
  *   --ai-fg  #7a2f6b on --ai-bg #f6e9f2    7.30:1  (8.22:1 on --paper)
  *   --api-fg #1d4f85 on --api-bg #e5edf6   7.08:1  (8.02:1 on --paper)
+ *   --ml-fg  #4f5d12 on --ml-bg  #eef1dc   6.28:1  (6.92:1 on --paper)
  *   --accent on --accent-wash              6.44:1
  *   white on --accent                     7.58:1
  *
@@ -17,6 +18,7 @@
  *   teal  = data (pipelines, streaming, databases)  - the brand accent
  *   plum  = AI
  *   blue  = backend and APIs
+ *   olive = machine learning
  *   amber = awards (the existing badge colour)
  * Every coloured chip also names its kind in text, so colour is never the only cue.
  */
@@ -44,6 +46,8 @@
   --ai-bg: #f6e9f2;
   --api-fg: #1d4f85;
   --api-bg: #e5edf6;
+  --ml-fg: #4f5d12;
+  --ml-bg: #eef1dc;
   --serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --wide: 64rem;
@@ -181,8 +185,8 @@ a:hover {
 .icon-links,
 .timeline,
 .tags,
-.cards,
-.card-links {
+.proj-nav ul,
+.proj-links {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -192,8 +196,8 @@ a:hover {
 .icon-links > li::before,
 .timeline > li::before,
 .tags > li::before,
-.cards > li::before,
-.card-links > li::before {
+.proj-nav li::before,
+.proj-links > li::before {
   content: "\200B";
   position: absolute;
 }
@@ -260,7 +264,6 @@ a:hover {
 }
 
 /* The item a hero link jumps to (e.g. #exp-kapi) gets a quiet outline */
-.card:target,
 .tl-item:target .tl-body {
   outline: 2px solid var(--accent);
   outline-offset: 0.5rem;
@@ -467,7 +470,7 @@ a:hover {
   text-underline-offset: 0.18em;
 }
 
-/* Awards wear the award colour, matching the winner badges on the project cards */
+/* Awards wear the award colour, matching the winner badges on the project entries */
 .tags-award > li {
   background: var(--badge-bg);
 }
@@ -666,48 +669,6 @@ a:hover {
   color: var(--muted);
 }
 
-/* Expandable highlights on project cards */
-.tl-details {
-  max-width: var(--measure);
-  margin-top: 0.5rem;
-}
-
-.tl-details summary {
-  display: inline-block;
-  color: var(--accent);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-
-.tl-details summary::-webkit-details-marker {
-  display: none;
-}
-
-.tl-details summary::after {
-  content: " +";
-}
-
-.tl-details[open] summary::after {
-  content: " −";
-}
-
-.tl-details summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.tl-details ul {
-  margin: 0.5rem 0 0;
-  padding-left: 1.15rem;
-  font-size: 0.9375rem;
-}
-
-.tl-details li + li {
-  margin-top: 0.35rem;
-}
-
 /* ---------- Tags and badges ---------- */
 .tags {
   display: flex;
@@ -726,18 +687,12 @@ a:hover {
 
 .badge {
   display: inline-block;
-  margin: 0 0 0.5rem;
   padding: 0.1rem 0.5rem;
   border-radius: 4px;
   background: var(--badge-bg);
   color: var(--badge-fg);
   font-size: 0.8125rem;
   font-weight: 600;
-}
-
-.badge-quiet {
-  background: var(--tag-bg);
-  color: var(--tag-fg);
 }
 
 /* Kind-of-work chip. Without a kind modifier it falls back to the neutral tag colours. */
@@ -768,165 +723,343 @@ a:hover {
   --kind-bg: var(--api-bg);
 }
 
+.kind-ml {
+  --kind-fg: var(--ml-fg);
+  --kind-bg: var(--ml-bg);
+}
+
 /* The same colours as plain text, for the Intro statement that introduces them */
 .kind-text {
   color: var(--kind-fg);
   white-space: nowrap; /* keep "backend services" in one colour on one line */
 }
 
-/* ---------- Project cards ---------- */
-/*
- * The grid breaks out of the 64rem column to at most 76rem on wide screens,
- * centred on the page; the heading and filter stay on the text column.
- * min(0px, …) stops it from ever shrinking narrower than the column.
+/* ---------- Projects ----------
+ * A category bar, switched by src/tabs.js like the main nav, over one category at a time.
+ * Each project is a two-column case study: name, context, links and stack on the left;
+ * on the right, the story of what was built, opening with a one-line summary and
+ * closing on its outcome.
  */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
-  gap: 1.75rem;
-  margin-inline: min(0px, calc(50% - min(38rem, 50vw - 1.5rem)));
+#projects {
+  --subnav-h: 3.5rem;
 }
 
-/* Elevation is the shadow alone: ink-tinted, a tight contact edge plus a soft lift */
-.card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--card);
-  box-shadow:
-    0 0 0 1px rgb(26 31 30 / 0.05),
-    0 1px 2px rgb(26 31 30 / 0.06),
-    0 10px 28px -10px rgb(26 31 30 / 0.16);
+/* Deep links (#project-3lc) land below both sticky bars */
+#projects [id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--subnav-h) + 1.5rem);
 }
 
-.card:hover,
-.card:focus-within {
-  box-shadow:
-    0 0 0 1px rgb(17 94 89 / 0.18),
-    0 2px 4px rgb(26 31 30 / 0.06),
-    0 18px 40px -12px rgb(26 31 30 / 0.24);
-}
-
-.cover {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+/* Sticks under the site nav, so the categories stay in reach through a long category */
+.proj-nav {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 5;
+  background: var(--paper);
   border-bottom: 1px solid var(--rule);
-  background: var(--tag-bg);
 }
 
-.card-body {
+.proj-nav ul {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1.25rem 1.25rem 1.375rem;
+  align-items: center;
+  gap: 2.25rem;
+  min-height: var(--subnav-h);
+  padding-block: 0.25rem;
+  /* Below ~340px the bar scrolls sideways instead of wrapping; the cut-off label shows it can */
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  white-space: nowrap;
 }
 
-.card h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.375rem;
-}
-
-.card h3 a {
+.proj-nav a {
   color: var(--ink);
   text-decoration: none;
+  text-underline-offset: 0.4em;
 }
 
-.card h3 a:hover {
-  color: var(--accent);
+.proj-nav a:hover {
+  color: var(--kind-fg);
   text-decoration: underline;
   text-decoration-thickness: 1px;
 }
 
-.card-body > p:not(.badge) {
-  margin-bottom: 0;
+/* The open category (set by src/tabs.js) takes its colour, like the open tab above */
+.proj-nav a[aria-current="true"] {
+  color: var(--kind-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+.proj-count {
+  margin-left: 0.375rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.proj {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: 1.25rem 3.5rem;
+  padding-block: 3rem;
+}
+
+.proj + .proj {
+  border-top: 1px solid var(--rule);
+}
+
+.proj:target {
+  outline: 2px solid var(--kind-fg);
+  outline-offset: 0.75rem;
+  border-radius: 8px;
+}
+
+/*
+ * One small diagram per project of what it does (drawn inline in index.html, so it can
+ * take the category colour). A shared vocabulary keeps them a set: ink lines for the
+ * system, the category colour for the part the project is about, dashes for what is
+ * missing, pending or matched.
+ */
+.proj-visual {
+  --pv-bg: color-mix(in srgb, var(--kind-bg) 55%, var(--paper));
+  margin: 0 0 1.25rem;
+  border-radius: 10px;
+  background: var(--pv-bg);
+}
+
+.proj-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.proj-visual .i {
+  stroke: var(--ink);
+  stroke-opacity: 0.45;
+  stroke-width: 1.25;
+}
+
+.proj-visual .k {
+  stroke: var(--kind-fg);
+  stroke-width: 1.75;
+}
+
+.proj-visual .d {
+  stroke-dasharray: 3 4;
+}
+
+.proj-visual .kf {
+  fill: var(--kind-fg);
+}
+
+.proj-visual .kt {
+  fill: color-mix(in srgb, var(--kind-fg) 16%, var(--pv-bg));
+}
+
+.proj-visual .if {
+  fill: color-mix(in srgb, var(--ink) 10%, var(--pv-bg));
+}
+
+.proj-visual .bg {
+  fill: var(--pv-bg);
+}
+
+.proj-visual .dot {
+  fill: color-mix(in srgb, var(--ink) 45%, var(--pv-bg));
+}
+
+.proj-visual .soft {
+  fill-opacity: 0.55;
+}
+
+.proj-visual .faint {
+  stroke-opacity: 0.2;
+}
+
+.proj-visual .hl {
+  stroke-width: 5;
+  stroke-opacity: 0.3;
+}
+
+.proj-visual .strong {
+  stroke-width: 2.5;
+}
+
+/* A real screenshot, where the project has one, in the same slot and shape as a diagram.
+   The hairline keeps a light screenshot from melting into the page. */
+.proj-shot {
+  margin: 0 0 1.25rem;
+}
+
+.proj-shot img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px rgb(26 31 30 / 0.1);
+}
+
+/* The picture opens the same page as the title (the live demo when there is one);
+   a ring in the category colour on hover says it is a link */
+.proj-visual a,
+.proj-shot a {
+  display: block;
+  border-radius: 10px;
+}
+
+.proj-visual:hover,
+.proj-shot a:hover img {
+  box-shadow: 0 0 0 2px var(--kind-fg);
+}
+
+/* The project's name and facts stay in view while its story scrolls past */
+.proj-meta {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--subnav-h) + 1.5rem);
+  align-self: start;
+}
+
+.proj-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.proj-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.proj-title a:hover {
+  color: var(--kind-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.proj-context {
+  margin: 0.5rem 0 0;
   color: var(--muted);
   font-size: 0.9375rem;
 }
 
-.card-body .tags {
-  margin-top: auto;
-  padding-top: 1rem;
+.proj-context .badge {
+  margin-left: 0.375rem;
 }
 
-.card-links {
+.proj-links {
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
   margin-top: 0.75rem;
   font-size: 0.9375rem;
 }
 
-.card-body > p.card-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin: 0 0 0.5rem;
+.proj-meta .tags {
+  margin-top: 1.25rem;
 }
 
-.card-badges .badge {
+.proj-story {
+  max-width: 66ch;
+}
+
+.proj-story p {
   margin: 0;
 }
 
-.card-body > p.card-result {
-  margin-top: 0.625rem;
-  color: var(--ink);
+.proj-story p + p {
+  margin-top: 1rem;
 }
 
-.card-body > p.card-star + p.card-star {
-  margin-top: 0.5rem;
+/* The opening line says what was built, set in the display face as the story's lede */
+.proj-story > p:first-child {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.45;
 }
 
-.card-star strong {
-  color: var(--ink);
-  font-weight: 650;
+/* The outcome closes the story, set off by a short rule in the category's colour */
+.proj-story > .proj-outcome {
+  margin-top: 1.5rem;
+}
+
+.proj-outcome::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-bottom: 1rem;
+  background: var(--kind-fg);
 }
 
 [hidden] {
   display: none !important;
 }
 
-/* src/tabs.js focuses a panel after a tab switch so keyboard users land in its content.
+/* src/tabs.js focuses a panel (or project category) after a switch so keyboard users land in its content.
    A panel isn't a control, so it gets no focus ring. */
-[data-panel]:focus {
+[data-panel]:focus,
+[data-subpanel]:focus {
   outline: none;
 }
 
-.more-title {
-  margin: 2.5rem 0 0.75rem;
+/* ---------- Skills ----------
+ * A grid of category cards. Each card takes its kind colour (.kind-data, .kind-ai, ...)
+ * for its top rule, heading and chips; a card without a kind uses the neutral tag colours.
+ * Data engineering comes first and spans two columns, so the main area reads first.
+ */
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.skill-group {
+  padding: 1.25rem 1.25rem 1.375rem;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--kind-fg, var(--muted));
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.skill-group h3 {
+  color: var(--kind-fg, var(--ink));
   font-size: 1.25rem;
 }
 
-.more-list {
-  max-width: 48rem;
-  padding-left: 1.15rem;
-  color: var(--muted);
+.skill-group .tags > li {
+  background: var(--kind-bg, var(--tag-bg));
+  color: var(--kind-fg, var(--tag-fg));
+  font-size: 0.875rem;
 }
 
-.more-list li + li {
-  margin-top: 0.35rem;
+/* Two columns: the Data card takes a full row, the other six pair up */
+@media (min-width: 40rem) {
+  .skill-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skill-group:first-child {
+    grid-column: span 2;
+  }
 }
 
-/* ---------- Skills ---------- */
-.skills {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  align-items: baseline; /* the category chip sits on the skills' first line */
-  gap: 0.75rem 1.5rem;
-  margin: 0;
-}
+/* Three columns: Data and the last card each span two, so every row is full */
+@media (min-width: 56rem) {
+  .skill-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 
-.skills > div {
-  display: contents;
-}
-
-.skills dt {
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.skills dd {
-  margin: 0;
+  .skill-group:last-child {
+    grid-column: span 2;
+  }
 }
 
 /* ---------- Footer ---------- */
@@ -942,6 +1075,24 @@ a:hover {
 
 .site-footer p {
   margin: 0;
+}
+
+/* ---------- Narrow screens: case studies stack ---------- */
+@media (max-width: 52rem) {
+  .proj {
+    grid-template-columns: 1fr;
+    padding-block: 2.25rem;
+  }
+
+  .proj-meta {
+    position: static;
+  }
+
+  /* Same size as in the desktop column, so the diagram doesn't push the title off a phone screen */
+  .proj-visual,
+  .proj-shot {
+    max-width: 16rem;
+  }
 }
 
 /* ---------- Small screens ---------- */
@@ -981,17 +1132,17 @@ a:hover {
     flex-direction: column;
   }
 
-  .skills {
-    grid-template-columns: 1fr;
-    gap: 0;
+  #projects {
+    --subnav-h: 3rem;
   }
 
-  .skills dt {
-    margin-bottom: 0.25rem;
+  .proj-nav ul {
+    gap: 1.125rem;
+    font-size: 1rem;
   }
 
-  .skills dd {
-    margin-bottom: 0.875rem;
+  .proj-story > p:first-child {
+    font-size: 1.125rem;
   }
 }
 
@@ -999,8 +1150,8 @@ a:hover {
 @media print {
   .site-nav,
   .skip-link,
-  .hero-lines,
-  .cover {
+  .proj-nav,
+  .hero-lines {
     display: none;
   }
 
@@ -1010,16 +1161,9 @@ a:hover {
     font-size: 11pt;
   }
 
-  .tl-details > ul {
-    display: block;
-  }
-
-  .tl-details summary {
-    display: none;
-  }
-
-  /* Print every tab, not only the open one */
-  [data-panel][hidden] {
+  /* Print every tab and category, not only the open one */
+  [data-panel][hidden],
+  [data-subpanel][hidden] {
     display: block !important;
   }
 
@@ -1028,17 +1172,12 @@ a:hover {
     font-size: 0.875em;
   }
 
-  .card,
-  .tl-item {
+  .tl-item,
+  .proj {
     break-inside: avoid;
   }
 
-  .cards {
-    margin-inline: 0;
-  }
-
-  .card {
-    border: 1px solid #cccccc;
-    box-shadow: none;
+  .proj-meta {
+    position: static;
   }
 }

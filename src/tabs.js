@@ -2,6 +2,9 @@
 // The nav links stay ordinary #links, so deep links, Back/Forward and "copy link" all work.
 // Every panel is in the HTML: without JavaScript the page is one long scroll, and bots,
 // ATS parsers and AI screeners still read everything.
+//
+// Projects is split once more into category sub-panels ([data-subpanel]: Data engineering,
+// AI, Machine learning), switched the same way by its own category bar.
 
 export function initTabs() {
   const panels = [...document.querySelectorAll("[data-panel]")];
@@ -25,23 +28,48 @@ export function initTabs() {
     }
   }
 
-  for (const panel of panels) panel.tabIndex = -1; // lets focus move to a panel
+  // Shows one sub-panel of a panel that has them, and returns it (or null if it has none).
+  // The hash target's own sub-panel wins (#projects-ai, or #project-3lc inside ML). Otherwise
+  // the sub-panel already showing stays, so going back to the Projects tab keeps the category.
+  // On first load nothing is hidden yet, so that falls through to the first one.
+  function activateSub(panel, target) {
+    const subs = [...panel.querySelectorAll("[data-subpanel]")];
+    if (!subs.length) return null;
+    const sub = target?.closest("[data-subpanel]") ?? subs.find((s) => !s.hidden) ?? subs[0];
+    for (const s of subs) s.hidden = s !== sub;
+    for (const link of panel.querySelectorAll("nav a[href^='#']")) {
+      if (link.hash === `#${sub.id}`) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    return sub;
+  }
+
+  // Lets focus move to a panel or sub-panel
+  for (const el of document.querySelectorAll("[data-panel], [data-subpanel]")) el.tabIndex = -1;
 
   const initial = resolve();
-  activate(initial.panel ?? panels[0]);
+  const initialPanel = initial.panel ?? panels[0];
+  activate(initialPanel);
+  const initialSub = activateSub(initialPanel, initial.target);
+  // Hiding panels moves content up, so a deep link to one project (#project-3lc) needs
+  // scrolling again once only its panel and category are showing.
+  if (initial.target && initial.target !== initialPanel && initial.target !== initialSub) {
+    initial.target.scrollIntoView();
+  }
 
   window.addEventListener("hashchange", () => {
     const { target, panel } = resolve();
     if (!panel) return;
     activate(panel);
-    if (target && target !== panel) {
+    const sub = activateSub(panel, target);
+    if (target && target !== panel && target !== sub) {
       // A link to something inside a panel, such as #education: show it in place.
       target.scrollIntoView();
     } else {
-      // Switching tabs: start at the top and move keyboard and screen-reader focus to the
-      // new panel, so the next Tab press goes into its content.
+      // Switching tabs or categories: start at the top and move keyboard and screen-reader
+      // focus to what just appeared, so the next Tab press goes into its content.
       window.scrollTo(0, 0);
-      panel.focus({ preventScroll: true });
+      (target === sub && sub ? sub : panel).focus({ preventScroll: true });
     }
   });
 }
