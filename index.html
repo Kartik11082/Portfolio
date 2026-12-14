@@ -547,6 +547,86 @@
               </p>
             </div>
           </article>
+          <article
+            class="proj"
+            id="project-midnightcommits"
+            aria-labelledby="project-midnightcommits-title"
+          >
+            <header class="proj-meta">
+              <figure class="proj-shot">
+                <a
+                  href="https://dr1j0koth1jr9.cloudfront.net/"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  data-umami-event="project-click"
+                  data-umami-event-project="MidnightCommits"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src="/src/assets/projects/midnightcommits-dashboard.webp"
+                    alt="The MidnightCommits dashboard: a globe dotted where developers were recently active, beside event counts and the busiest city"
+                    width="640"
+                    height="320"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </figure>
+              <h4 class="proj-title" id="project-midnightcommits-title">
+                <a
+                  href="https://dr1j0koth1jr9.cloudfront.net/"
+                  data-umami-event="project-click"
+                  data-umami-event-project="MidnightCommits"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >MidnightCommits: Real-Time GitHub Commit Streaming<span class="sr-only">
+                    (opens in new tab)</span
+                  ></a
+                >
+              </h4>
+              <p class="proj-context">Personal project</p>
+              <ul class="proj-links">
+                <li>
+                  <a
+                    href="https://dr1j0koth1jr9.cloudfront.net/"
+                    data-umami-event="project-click"
+                    data-umami-event-project="MidnightCommits"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+              </ul>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>Kafka</li>
+                <li>PostgreSQL</li>
+                <li>FastAPI</li>
+                <li>WebSockets</li>
+                <li>Docker Compose</li>
+                <li>React</li>
+              </ul>
+            </header>
+            <div class="proj-story">
+              <p>
+                Built a real-time streaming pipeline that follows GitHub commits as they happen,
+                finds where each developer is, and marks whether it was day or night there.
+              </p>
+              <p>
+                A producer pulls new events every 5 seconds and publishes them to
+                <strong>Kafka</strong>. One consumer pushes each event straight to the browser over
+                WebSockets, and another stores it in <strong>PostgreSQL</strong>, skipping
+                duplicates so a replay never double-counts. A FastAPI service answers questions over
+                the stored data, such as the busiest hours and top cities, and the whole stack runs
+                in Docker.
+              </p>
+              <p class="proj-outcome">
+                <strong>Commits land on a live 3D globe as they happen</strong>, alongside hourly,
+                city and total counts, including "panic" pushes that mention a fix or a revert.
+              </p>
+            </div>
+          </article>
           <article class="proj" id="project-traceline" aria-labelledby="project-traceline-title">
             <header class="proj-meta">
               <figure class="proj-visual" aria-hidden="true">
@@ -641,97 +721,6 @@
               <p class="proj-outcome">
                 <strong>11,346 records processed and ~1,300 defects linked across runs</strong>, and
                 first place in the RCP track at TidalHack 2026.
-              </p>
-            </div>
-          </article>
-          <article
-            class="proj"
-            id="project-midnightcommits"
-            aria-labelledby="project-midnightcommits-title"
-          >
-            <header class="proj-meta">
-              <figure class="proj-visual" aria-hidden="true">
-                <a
-                  href="https://dr1j0koth1jr9.cloudfront.net/"
-                  tabindex="-1"
-                  aria-hidden="true"
-                  data-umami-event="project-click"
-                  data-umami-event-project="MidnightCommits"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg viewBox="0 0 240 120" focusable="false">
-                    <rect class="i" x="16" y="52" width="10" height="16" rx="1.5" />
-                    <rect class="i" x="30" y="52" width="10" height="16" rx="1.5" />
-                    <rect class="i" x="44" y="52" width="10" height="16" rx="1.5" />
-                    <rect class="kf" x="58" y="52" width="10" height="16" rx="1.5" />
-                    <rect class="kf" x="72" y="52" width="10" height="16" rx="1.5" />
-                    <path class="k" d="M88 60h40" />
-                    <path class="if" d="M170 18a42 42 0 0 1 0 84z" />
-                    <circle class="i" cx="170" cy="60" r="42" />
-                    <ellipse class="i" cx="170" cy="60" rx="16" ry="42" />
-                    <path class="i" d="M128 60h84" />
-                    <circle class="kf" cx="148" cy="44" r="2.5" />
-                    <circle class="kf" cx="146" cy="74" r="2.5" />
-                    <circle class="kf" cx="158" cy="88" r="2" />
-                    <circle class="k" cx="148" cy="44" r="6" />
-                    <circle class="if dot" cx="188" cy="40" r="2.5" />
-                    <circle class="if dot" cx="196" cy="68" r="2.5" />
-                    <circle class="if dot" cx="182" cy="82" r="2" />
-                  </svg>
-                </a>
-              </figure>
-              <h4 class="proj-title" id="project-midnightcommits-title">
-                <a
-                  href="https://dr1j0koth1jr9.cloudfront.net/"
-                  data-umami-event="project-click"
-                  data-umami-event-project="MidnightCommits"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >MidnightCommits: Real-Time GitHub Commit Streaming<span class="sr-only">
-                    (opens in new tab)</span
-                  ></a
-                >
-              </h4>
-              <p class="proj-context">Personal project</p>
-              <ul class="proj-links">
-                <li>
-                  <a
-                    href="https://dr1j0koth1jr9.cloudfront.net/"
-                    data-umami-event="project-click"
-                    data-umami-event-project="MidnightCommits"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Source<span class="sr-only"> (opens in new tab)</span></a
-                  >
-                </li>
-              </ul>
-              <ul class="tags" aria-label="Stack">
-                <li>Python</li>
-                <li>Kafka</li>
-                <li>PostgreSQL</li>
-                <li>FastAPI</li>
-                <li>WebSockets</li>
-                <li>Docker Compose</li>
-                <li>React</li>
-              </ul>
-            </header>
-            <div class="proj-story">
-              <p>
-                Built a real-time streaming pipeline that follows GitHub commits as they happen,
-                finds where each developer is, and marks whether it was day or night there.
-              </p>
-              <p>
-                A producer pulls new events every 5 seconds and publishes them to
-                <strong>Kafka</strong>. One consumer pushes each event straight to the browser over
-                WebSockets, and another stores it in <strong>PostgreSQL</strong>, skipping
-                duplicates so a replay never double-counts. A FastAPI service answers questions over
-                the stored data, such as the busiest hours and top cities, and the whole stack runs
-                in Docker.
-              </p>
-              <p class="proj-outcome">
-                <strong>Commits land on a live 3D globe as they happen</strong>, alongside hourly,
-                city and total counts, including "panic" pushes that mention a fix or a revert.
               </p>
             </div>
           </article>
