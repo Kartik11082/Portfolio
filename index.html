@@ -580,7 +580,7 @@
                   data-umami-event-project="MidnightCommits"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >MidnightCommits: Real-Time GitHub Commit Streaming<span class="sr-only">
+                  >MidnightCommits: Real-Time GitHub Event Streaming<span class="sr-only">
                     (opens in new tab)</span
                   ></a
                 >
@@ -589,41 +589,54 @@
               <ul class="proj-links">
                 <li>
                   <a
+                    href="https://github.com/Kartik11082/MidnightCommits"
+                    data-umami-event="project-click"
+                    data-umami-event-project="MidnightCommits (source)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                  >
+                </li>
+                <li>
+                  <a
                     href="https://dr1j0koth1jr9.cloudfront.net/"
                     data-umami-event="project-click"
                     data-umami-event-project="MidnightCommits"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Source<span class="sr-only"> (opens in new tab)</span></a
+                    >Live demo<span class="sr-only"> (opens in new tab)</span></a
                   >
                 </li>
               </ul>
               <ul class="tags" aria-label="Stack">
                 <li>Python</li>
                 <li>Kafka</li>
-                <li>PostgreSQL</li>
+                <li>TimescaleDB</li>
                 <li>FastAPI</li>
                 <li>WebSockets</li>
                 <li>Docker Compose</li>
+                <li>AWS</li>
+                <li>Terraform</li>
                 <li>React</li>
               </ul>
             </header>
             <div class="proj-story">
               <p>
-                Built a real-time streaming pipeline that follows GitHub commits as they happen,
-                finds where each developer is, and marks whether it was day or night there.
+                Built a real-time streaming pipeline that follows public GitHub activity, works out
+                where each developer is, and marks whether the sun was up there at that moment.
               </p>
               <p>
-                A producer pulls new events every 5 seconds and publishes them to
-                <strong>Kafka</strong>. One consumer pushes each event straight to the browser over
-                WebSockets, and another stores it in <strong>PostgreSQL</strong>, skipping
-                duplicates so a replay never double-counts. A FastAPI service answers questions over
-                the stored data, such as the busiest hours and top cities, and the whole stack runs
-                in Docker.
+                A poller reads GitHub's public event feed into <strong>Kafka</strong> every minute.
+                A second service looks up each author's profile and matches its free-text location
+                against an offline list of world cities. Events then stream to the browser over
+                WebSockets and are stored in <strong>TimescaleDB</strong>, which skips duplicates
+                and keeps hourly counts pre-computed. It all runs in Docker on <strong>AWS</strong>,
+                set up with Terraform and served through CloudFront.
               </p>
               <p class="proj-outcome">
-                <strong>Commits land on a live 3D globe as they happen</strong>, alongside hourly,
-                city and total counts, including "panic" pushes that mention a fix or a revert.
+                <strong>A live dashboard plots activity on a day and night globe</strong> and
+                answers questions such as who is coding right now, what time developers actually
+                work, and how often a push is a fix.
               </p>
             </div>
           </article>
