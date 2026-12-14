@@ -630,8 +630,8 @@
                 A second service looks up each author's profile and matches its free-text location
                 against an offline list of world cities. Events then stream to the browser over
                 WebSockets and are stored in <strong>TimescaleDB</strong>, which skips duplicates
-                and keeps hourly counts pre-computed. It all runs in Docker on <strong>AWS</strong>,
-                set up with Terraform and served through CloudFront.
+                and keeps hourly counts pre-computed. The pipeline runs in Docker on
+                <strong>AWS</strong>, set up with Terraform, and CloudFront serves the dashboard.
               </p>
               <p class="proj-outcome">
                 <strong>A live dashboard plots activity on a day and night globe</strong> and
