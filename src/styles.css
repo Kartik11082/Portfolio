@@ -2,11 +2,10 @@
  * Portfolio: "engineer's notebook". Warm paper, ink, one teal accent.
  * Newsreader (self-hosted) for display; system sans for reading.
  *
- * Contrast (WCAG 2.x):
+ * Light theme contrast (WCAG 2.x):
  *   --ink    #1a1f1e on --paper #fbfaf7  15.98:1
  *   --muted  #56615e on --paper           6.16:1  (5.69:1 on --sheet)
  *   --accent #115e59 on --paper           7.27:1  (6.72:1 on --sheet)
- *   --tag-fg #34433f on --tag-bg          9.20:1
  *   --badge  #92400e on #fef3c7           6.37:1
  *   --ai-fg  #7a2f6b on --ai-bg #f6e9f2    7.30:1  (8.22:1 on --paper)
  *   --api-fg #1d4f85 on --api-bg #e5edf6   7.08:1  (8.02:1 on --paper)
@@ -14,13 +13,13 @@
  *   --accent on --accent-wash              6.44:1
  *   white on --accent                     7.58:1
  *
- * Colour by kind of work, used the same way on every tab:
+ * Colour by kind of work, used the same way on every section:
  *   teal  = data (pipelines, streaming, databases)  - the brand accent
  *   plum  = AI
  *   blue  = backend and APIs
  *   olive = machine learning
  *   amber = awards (the existing badge colour)
- * Every coloured chip also names its kind in text, so colour is never the only cue.
+ * Category headings also name each kind of work in text.
  */
 @import "@fontsource-variable/newsreader/opsz.css";
 
@@ -36,8 +35,6 @@
   --accent-ink: #0b3f3c;
   --accent-wash: #e3efec;
   --rule: #e4e1d9;
-  --tag-fg: #34433f;
-  --tag-bg: #eef2ef;
   --badge-fg: #92400e;
   --badge-bg: #fef3c7;
   --data-fg: var(--accent);
@@ -50,9 +47,34 @@
   --ml-bg: #eef1dc;
   --serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --wide: 64rem;
-  --measure: 40rem;
-  --nav-h: 3.75rem;
+  --wide: 62.5rem;
+  --nav-h: 0rem;
+  /* Reserve matching margins so the content stays centered on the viewport. */
+  --sidebar: clamp(13rem, 50% - var(--wide) / 2, 16.5rem);
+  --gutter: max(0px, (100% - var(--wide)) / 2 - var(--sidebar));
+}
+
+@media screen {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #252b30;
+    --sheet: #2a3137;
+    --card: #30383e;
+    --ink: #f2f0ea;
+    --muted: #bdc8cc;
+    --accent: #88d9c7;
+    --accent-ink: #b9f0e4;
+    --accent-wash: #334d4b;
+    --rule: #465158;
+    --badge-fg: #ffda92;
+    --badge-bg: #514332;
+    --ai-fg: #edb5dc;
+    --ai-bg: #50394c;
+    --api-fg: #aacff6;
+    --api-bg: #304760;
+    --ml-fg: #c6d991;
+    --ml-bg: #404b33;
+  }
 }
 
 /* ---------- Reset and motion safety net ---------- */
@@ -62,8 +84,7 @@
   box-sizing: border-box;
 }
 
-/* No animation or transition anywhere, except the dot grids' pointer response,
-   which src/dot-grid.js switches off under reduced motion. */
+/* Only the margin dots respond to movement. Reduced motion hides them. */
 :not(.dot-grid *),
 ::before,
 ::after {
@@ -88,7 +109,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--paper);
 }
 
 p,
@@ -159,7 +180,7 @@ a:hover {
   z-index: 20;
   padding: 0.5rem 0.75rem;
   background: var(--ink);
-  color: #ffffff;
+  color: var(--paper);
   font-weight: 600;
   clip-path: inset(50%);
   width: 1px;
@@ -169,7 +190,7 @@ a:hover {
 }
 
 .skip-link:hover {
-  color: #ffffff;
+  color: var(--paper);
 }
 
 .skip-link:focus {
@@ -177,78 +198,307 @@ a:hover {
   width: auto;
   height: auto;
   overflow: visible;
-  color: #ffffff;
+  color: var(--paper);
 }
 
 /* ---------- Unstyled lists (zero-width space keeps list semantics in Safari) ---------- */
 .nav-links,
+.wins,
+.credentials,
 .icon-links,
-.timeline,
-.tags,
-.proj-nav ul,
-.proj-links {
+.timeline {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .nav-links > li::before,
+.wins > li::before,
+.credentials > li::before,
 .icon-links > li::before,
-.timeline > li::before,
-.tags > li::before,
-.proj-nav li::before,
-.proj-links > li::before {
+.timeline > li::before {
   content: "\200B";
   position: absolute;
 }
 
-/* ---------- Navbar ---------- */
+/* ---------- Navigation ---------- */
 .site-nav {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 auto 0 var(--gutter);
   z-index: 10;
+  width: var(--sidebar);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2.5rem 1.5rem;
+  border-right: 1px solid var(--rule);
   background: var(--paper);
-  border-bottom: 1px solid var(--rule);
 }
 
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: var(--wide);
-  min-height: var(--nav-h);
-  margin: 0 auto;
-  padding: 0.5rem 1.25rem;
+main,
+.site-footer {
+  margin-inline: var(--sidebar);
 }
 
-/* The four tabs, set large in the display serif so the sections read as the page's map */
-.nav-links {
+.site-nav a {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 0.25rem 2.75rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-name,
+.nav-links > li > a {
   font-family: var(--serif);
   font-size: 1.375rem;
 }
 
-.nav-links a {
+.nav-name {
+  align-self: flex-start;
+  font-weight: 600;
+}
+
+.theme-toggle {
+  position: absolute;
+  right: 1rem;
+  top: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
   color: var(--ink);
-  text-decoration: none;
-  text-underline-offset: 0.4em;
+  background: transparent;
+  cursor: pointer;
 }
 
-.nav-links a:hover {
+.theme-toggle:hover {
+  background: var(--accent-wash);
   color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
 }
 
-/* The open tab (set by src/tabs.js). No weight change, so the nav doesn't shift. */
-.nav-links a[aria-current="page"] {
+.theme-toggle svg {
+  display: block;
+  margin: auto;
+  width: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.theme-toggle[aria-pressed="true"] .moon,
+.theme-toggle[aria-pressed="false"] .sun {
+  display: none;
+}
+
+.nav-links > li + li {
+  margin-top: 0.625rem;
+}
+
+.nav-path {
+  position: relative;
+  margin-left: 0.375rem;
+}
+
+.nav-path::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem auto 1.25rem 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--accent) 30%, var(--paper));
+}
+
+.nav-path a {
+  position: relative;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.nav-path a::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.nav-path a:has(small) {
+  padding-block: 0.375rem;
+  line-height: 1.4;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.nav-path small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.nav-path:has(small)::before {
+  inset-block: 1.65rem;
+}
+
+.nav-path a[aria-current]::before {
+  background: var(--accent);
+  outline: 4px solid var(--accent-wash);
+}
+
+.nav-links li:has([aria-current]) > a,
+.nav-path a[aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-links li:has([aria-current]) > a,
+.site-nav a:hover {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+.nav-contact {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.nav-contact a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.section-links {
+  display: none;
+}
+
+@media (max-height: 52rem) {
+  .theme-toggle {
+    top: 1rem;
+  }
+
+  .site-nav {
+    padding-block: 1rem;
+    gap: 1rem;
+  }
+
+  .nav-links > li + li {
+    margin-top: 0.25rem;
+  }
+}
+
+@media (min-width: 76rem) and (max-width: 95rem) {
+  .site-nav {
+    padding-inline: 0.75rem;
+  }
+
+  .nav-name {
+    font-size: 1.1875rem;
+  }
+
+  .theme-toggle {
+    right: 0.375rem;
+  }
+
+  .nav-path small {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 76rem) {
+  :root {
+    --sidebar: 0rem;
+    --gutter: 0rem;
+    --nav-h: 3.5rem;
+  }
+
+  .site-nav {
+    position: sticky;
+    flex-direction: row-reverse;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .theme-toggle {
+    position: static;
+    flex: none;
+  }
+
+  .nav-inner {
+    min-width: 0;
+  }
+
+  .site-nav .nav-name,
+  .nav-contact,
+  .nav-path {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: safe center;
+    gap: clamp(0.375rem, 1.8vw, 2rem);
+    min-height: var(--nav-h);
+    padding: 0 0.5rem;
+    overflow-x: auto;
+  }
+
+  .nav-links > li + li {
+    margin: 0;
+  }
+
+  .nav-links > li > a {
+    font-size: clamp(0.875rem, 4vw, 1.25rem);
+    white-space: nowrap;
+  }
+
+  .section-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin: -1rem 0 1.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .section-links a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .theme-toggle {
+    width: 2.25rem;
+  }
+
+  .nav-links {
+    gap: 0.3125rem;
+    padding-inline: 0.375rem 0;
+  }
+
+  .nav-links > li > a {
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
+  }
 }
 
 /* ---------- Layout bands ---------- */
@@ -263,32 +513,25 @@ a:hover {
   scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 
-/* The item a hero link jumps to (e.g. #exp-kapi) gets a quiet outline */
-.tl-item:target .tl-body {
-  outline: 2px solid var(--accent);
-  outline-offset: 0.5rem;
-  border-radius: 8px;
-}
-
-.subsection {
-  padding-top: 4.5rem;
+/* Keep the category in view when a win links to its first project. */
+.proj:first-of-type {
+  scroll-margin-top: calc(var(--nav-h) + 2.75rem);
 }
 
 .band {
-  padding-top: 4.5rem;
-  padding-bottom: 4.5rem;
+  padding-block: 3.5rem;
 }
 
 .band h2 {
   margin-bottom: 2rem;
-  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  font-size: clamp(2.25rem, 4vw, 3rem);
   letter-spacing: -0.01em;
 }
 
 /* ---------- Hero: a centred title page that fills the first screen ---------- */
 .hero {
   position: relative;
-  isolation: isolate;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -300,7 +543,7 @@ a:hover {
 }
 
 .hero h1 {
-  font-size: clamp(3rem, 2rem + 5vw, 5.5rem);
+  font-size: clamp(3rem, 2rem + 4vw, 4.75rem);
   font-weight: 450;
   letter-spacing: -0.025em;
   line-height: 1;
@@ -324,6 +567,10 @@ a:hover {
 
 .hero-sub strong {
   color: var(--ink);
+}
+
+.hero-sub a {
+  white-space: nowrap;
 }
 
 /* Current role, with a small accent dot for "now" */
@@ -356,66 +603,13 @@ a:hover {
   background: var(--accent);
 }
 
-/* ---------- Dot grids: a quiet heatmap behind the content ----------
- * Two of them: .hero-grid behind the Intro, .page-grid in the side margins of the other tabs.
- * Without JavaScript they are plain grey dots, drawn as one repeating background.
- * src/dot-grid.js swaps that for one element per dot (.is-live), colours some
- * of them by kind of work, and grows the dots near the pointer.
- * --cell is read by that script, so the two always agree on the spacing. */
+/* One fixed field fades out before it reaches the reading column. */
 .dot-grid {
-  --cell: 32px;
-  --dot: 12px;
-  z-index: -1;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, var(--cell));
-  grid-auto-rows: var(--cell);
-  justify-content: center;
-  align-content: center;
-  background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--rule) 60%, transparent) calc(var(--dot) / 2),
-      transparent calc(var(--dot) / 2 + 0.5px)
-    )
-    center / var(--cell) var(--cell);
-  pointer-events: none;
-}
-
-.dot-grid.is-live {
-  background: none;
-}
-
-.dot-grid span {
-  place-self: center;
-  width: var(--dot);
-  aspect-ratio: 1;
-  border-radius: 3px;
-  background: var(--kind-fg, var(--rule));
-  opacity: var(--o, 0.6);
-  scale: var(--s, 1);
-  transition:
-    opacity 0.4s ease,
-    scale 0.4s ease;
-}
-
-/* Intro: fills the hero, with the middle cleared so the text stays easy to read */
-.hero-grid {
-  position: absolute;
-  inset: 1.5rem 0;
-  mask-image: radial-gradient(ellipse 50% 62% at 50% 50%, transparent 62%, #000 100%);
-}
-
-/* On phones the text fills the hero edge to edge, leaving no clear space for dots */
-@media (max-width: 40rem) {
-  .hero-grid {
-    display: none;
-  }
-}
-
-/* Other tabs: fixed behind the page, showing only in the margins beside the content
-   column, so on screens without margins it shows nothing at all */
-.page-grid {
   position: fixed;
-  inset: var(--nav-h) 0 0;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
   mask-image: linear-gradient(
     to right,
     #000,
@@ -425,90 +619,133 @@ a:hover {
   );
 }
 
-/* The Intro has its own grid */
-main:has(#intro:not([hidden])) + .page-grid {
-  display: none;
+.dot-grid span {
+  position: absolute;
+  width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(128 128 128 / 12%);
+  scale: var(--s, 1);
+  transition: scale 0.4s ease;
+}
+
+@media (max-width: 62.5rem), (prefers-reduced-motion: reduce) {
+  .dot-grid {
+    display: none;
+  }
 }
 
 .hero-meta {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.625rem;
-  margin: 1.75rem 0 0;
-}
-
-.hero-meta > div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-
-.hero-meta dt {
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 650;
+  width: min(100%, 38rem);
+  gap: 1.25rem;
+  margin: 2rem 0 0;
 }
 
 .hero-meta dd {
   margin: 0;
 }
 
-.hero-meta .tags {
+.hero-meta dt {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+.hero-meta dt::before,
+.hero-meta dt::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.wins,
+.credentials {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 0.75rem;
+  margin-top: 0.375rem;
+}
+
+.credentials a {
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  margin-top: 0;
+  min-height: 3rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.hero-meta .tags > li {
-  padding: 0.25rem 0.625rem;
-}
-
-/* Certification tags open the credential, so they read as links */
-.tags a {
+.wins a:hover,
+.credentials a:hover,
+.icon-link:hover {
   color: var(--accent-ink);
-  text-decoration-color: var(--accent);
-  text-underline-offset: 0.18em;
+  text-decoration: underline;
 }
 
-/* Awards wear the award colour, matching the winner badges on the project entries */
-.tags-award > li {
-  background: var(--badge-bg);
+.win-detail,
+.credentials span {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 
-.tags-award a {
-  color: var(--badge-fg);
-  text-decoration-color: currentColor;
+.wins a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.75rem;
+  text-align: left;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wins .badge {
+  grid-row: span 2;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 34rem) {
+  .wins {
+    flex-direction: column;
+    max-width: 24rem;
+    margin-inline: auto;
+  }
 }
 
 .hero-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  margin-top: 2.25rem;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
 }
 
 .icon-links {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem clamp(0.75rem, 3vw, 1.5rem);
 }
 
 .icon-link {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
-  background: var(--card);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
   color: var(--ink);
-}
-
-.icon-link:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .icon-link svg {
@@ -544,19 +781,16 @@ main:has(#intro:not([hidden])) + .page-grid {
 .button-primary {
   border-color: var(--accent);
   background: var(--accent);
-  color: #ffffff;
+  color: var(--paper);
 }
 
 .button-primary:hover {
   border-color: var(--accent-ink);
   background: var(--accent-ink);
-  color: #ffffff;
+  color: var(--paper);
 }
 
-/* ---------- Timeline (Experience and Education) ----------
-   A rail on the left runs the full width of the band. Each entry has a header line
-   (role on the left, dates on the right), the company under it, then its work
-   categories side by side; they wrap to fewer columns as space runs out. */
+/* ---------- Timeline (Experience and Education) ---------- */
 .tl-item {
   --pad: 2.25rem; /* space between the item's left edge and its text */
   --rail-x: 0.5rem; /* where the rail sits, from the item's left edge */
@@ -600,7 +834,7 @@ main:has(#intro:not([hidden])) + .page-grid {
   content: "";
   position: absolute;
   z-index: 1;
-  top: 0.45rem;
+  top: calc(var(--node-y) - 5.5px);
   left: calc(var(--rail-x) - var(--pad) - 5px);
   width: 11px;
   height: 11px;
@@ -612,6 +846,10 @@ main:has(#intro:not([hidden])) + .page-grid {
 /* The current role gets a filled node */
 .tl-now .tl-body::before {
   background: var(--accent);
+}
+
+.tl-item:target .tl-body::before {
+  outline: 4px solid var(--accent-wash);
 }
 
 /* Role and dates share a line; the dates drop below the role when space is short */
@@ -639,18 +877,27 @@ main:has(#intro:not([hidden])) + .page-grid {
   color: var(--muted);
 }
 
-/* What the role covered: one column per category, side by side */
-.tl-work {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.25rem 2.5rem;
-  margin-top: 1.25rem;
-  font-size: 0.9375rem;
+#experience .tl-item {
+  --node-y: clamp(0.875rem, 1.5vw, 1.125rem);
 }
 
-/* A lone category would otherwise stretch across the band; keep its lines readable */
-.tl-group:only-child {
-  max-width: var(--measure);
+#experience h3 {
+  font-size: clamp(1.625rem, 2.75vw, 2.125rem);
+}
+
+#experience .tl-org {
+  font-size: 1.125rem;
+}
+
+#experience .tl-org a {
+  font-weight: 600;
+}
+
+.tl-work {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  font-size: 1rem;
 }
 
 .tl-group h4 {
@@ -667,26 +914,16 @@ main:has(#intro:not([hidden])) + .page-grid {
   margin-top: 0.35rem;
 }
 
+.tl-work strong,
+.proj-outcome strong {
+  color: var(--accent);
+}
+
 .tl-group li::marker {
   color: var(--muted);
 }
 
-/* ---------- Tags and badges ---------- */
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin-top: 0.875rem;
-}
-
-.tags > li {
-  padding: 0.1rem 0.5rem;
-  border-radius: 4px;
-  background: var(--tag-bg);
-  color: var(--tag-fg);
-  font-size: 0.8125rem;
-}
-
+/* ---------- Awards and work categories ---------- */
 .badge {
   display: inline-block;
   padding: 0.1rem 0.5rem;
@@ -697,17 +934,12 @@ main:has(#intro:not([hidden])) + .page-grid {
   font-weight: 600;
 }
 
-/* Kind-of-work chip. Without a kind modifier it falls back to the neutral tag colours. */
-.kind {
-  display: inline-block;
-  padding: 0.1rem 0.5rem;
-  border-radius: 4px;
-  background: var(--kind-bg, var(--tag-bg));
-  color: var(--kind-fg, var(--tag-fg));
-  font-family: var(--sans);
-  font-size: 0.8125rem;
+/* Work categories use the same colors as the introduction. */
+#experience .kind {
+  color: var(--kind-fg);
+  font-size: 1.125rem;
   font-weight: 600;
-  line-height: 1.6;
+  line-height: 1.35;
 }
 
 .kind-data {
@@ -736,204 +968,59 @@ main:has(#intro:not([hidden])) + .page-grid {
   white-space: nowrap; /* keep "backend services" in one colour on one line */
 }
 
-/* ---------- Projects ----------
- * A category bar, switched by src/tabs.js like the main nav, over one category at a time.
- * Each project is a two-column case study: name, context, links and stack on the left;
- * on the right, the story of what was built, opening with a one-line summary and
- * closing on its outcome.
- */
-#projects {
-  --subnav-h: 3.5rem;
-}
-
-/* Deep links (#project-3lc) land below both sticky bars */
-#projects [id] {
-  scroll-margin-top: calc(var(--nav-h) + var(--subnav-h) + 1.5rem);
-}
-
-/* Sticks under the site nav, so the categories stay in reach through a long category */
-.proj-nav {
-  position: sticky;
-  top: var(--nav-h);
-  z-index: 5;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule);
-}
-
-.proj-nav ul {
+/* ---------- Projects ---------- */
+.proj-cat > h3 {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
-  min-height: var(--subnav-h);
-  padding-block: 0.25rem;
-  /* Below ~340px the bar scrolls sideways instead of wrapping; the cut-off label shows it can */
-  overflow-x: auto;
-  scrollbar-width: none;
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  white-space: nowrap;
-}
-
-.proj-nav a {
-  color: var(--ink);
-  text-decoration: none;
-  text-underline-offset: 0.4em;
-}
-
-.proj-nav a:hover {
+  gap: 1rem;
   color: var(--kind-fg);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+  font: 600 1.25rem/1.35 var(--sans);
 }
 
-/* The open category (set by src/tabs.js) takes its colour, like the open tab above */
-.proj-nav a[aria-current="true"] {
-  color: var(--kind-fg);
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
+.proj-cat > h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--kind-fg) 30%, var(--paper));
 }
 
-.proj-count {
-  margin-left: 0.375rem;
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
+.proj-cat + .proj-cat {
+  margin-top: 3.5rem;
 }
 
 .proj {
-  display: grid;
-  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
-  gap: 1.25rem 3.5rem;
-  padding-block: 3rem;
+  padding-block: 2.25rem 3rem;
 }
 
 .proj + .proj {
+  padding-top: 3rem;
   border-top: 1px solid var(--rule);
 }
 
-.proj:target {
-  outline: 2px solid var(--kind-fg);
-  outline-offset: 0.75rem;
-  border-radius: 8px;
+.proj-cat .proj:last-child {
+  padding-bottom: 0;
 }
 
-/*
- * One small diagram per project of what it does (drawn inline in index.html, so it can
- * take the category colour). A shared vocabulary keeps them a set: ink lines for the
- * system, the category colour for the part the project is about, dashes for what is
- * missing, pending or matched.
- */
-.proj-visual {
-  --pv-bg: color-mix(in srgb, var(--kind-bg) 55%, var(--paper));
-  margin: 0 0 1.25rem;
-  border-radius: 10px;
-  background: var(--pv-bg);
+.proj-head,
+.proj-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
 }
 
-.proj-visual svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.proj-visual .i {
-  stroke: var(--ink);
-  stroke-opacity: 0.45;
-  stroke-width: 1.25;
-}
-
-.proj-visual .k {
-  stroke: var(--kind-fg);
-  stroke-width: 1.75;
-}
-
-.proj-visual .d {
-  stroke-dasharray: 3 4;
-}
-
-.proj-visual .kf {
-  fill: var(--kind-fg);
-}
-
-.proj-visual .kt {
-  fill: color-mix(in srgb, var(--kind-fg) 16%, var(--pv-bg));
-}
-
-.proj-visual .if {
-  fill: color-mix(in srgb, var(--ink) 10%, var(--pv-bg));
-}
-
-.proj-visual .bg {
-  fill: var(--pv-bg);
-}
-
-.proj-visual .dot {
-  fill: color-mix(in srgb, var(--ink) 45%, var(--pv-bg));
-}
-
-.proj-visual .soft {
-  fill-opacity: 0.55;
-}
-
-.proj-visual .faint {
-  stroke-opacity: 0.2;
-}
-
-.proj-visual .hl {
-  stroke-width: 5;
-  stroke-opacity: 0.3;
-}
-
-.proj-visual .strong {
-  stroke-width: 2.5;
-}
-
-/* A real screenshot, where the project has one, in the same slot and shape as a diagram.
-   The hairline keeps a light screenshot from melting into the page. */
-.proj-shot {
-  margin: 0 0 1.25rem;
-}
-
-.proj-shot img {
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-  border-radius: 10px;
-  background: var(--sheet);
-  box-shadow: 0 0 0 1px rgb(26 31 30 / 0.1);
-}
-
-/* The picture opens the same page as the title (the live demo when there is one);
-   a ring in the category colour on hover says it is a link */
-.proj-visual a,
-.proj-shot a {
-  display: block;
-  border-radius: 10px;
-}
-
-.proj-visual:hover,
-.proj-shot a:hover img {
-  box-shadow: 0 0 0 2px var(--kind-fg);
-}
-
-/* The project's name and facts stay in view while its story scrolls past */
-.proj-meta {
-  position: sticky;
-  top: calc(var(--nav-h) + var(--subnav-h) + 1.5rem);
-  align-self: start;
+.proj-head {
+  justify-content: space-between;
 }
 
 .proj-title {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 1.375rem;
-  font-weight: 500;
-  line-height: 1.3;
-  text-wrap: balance;
+  font: 500 clamp(1.875rem, 3vw, 2.25rem)/1.15 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.proj-featured .proj-title {
+  font-size: clamp(2.125rem, 3.75vw, 2.75rem);
 }
 
 .proj-title a {
@@ -942,54 +1029,68 @@ main:has(#intro:not([hidden])) + .page-grid {
 }
 
 .proj-title a:hover {
-  color: var(--kind-fg);
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
 }
 
 .proj-context {
-  margin: 0.5rem 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin: 0.25rem 0 0;
   color: var(--muted);
   font-size: 0.9375rem;
 }
 
-.proj-context .badge {
-  margin-left: 0.375rem;
-}
-
 .proj-links {
-  display: flex;
-  gap: 1.25rem;
-  margin-top: 0.75rem;
   font-size: 0.9375rem;
+  font-weight: 600;
 }
 
-.proj-meta .tags {
-  margin-top: 1.25rem;
+.proj-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.proj-lede {
+  margin: 1rem 0 1.5rem;
+  font: 400 clamp(1.25rem, 2vw, 1.5rem)/1.35 var(--serif);
+  text-wrap: pretty;
+}
+
+.proj-body figure {
+  margin: 0 0 1.25rem;
+}
+
+.proj-body figure a {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  outline: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--kind-bg) 35%, var(--paper));
+}
+
+.proj-body figure a:is(:hover, :focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.proj-body img,
+.proj-body svg {
+  display: block;
+  width: 100%;
 }
 
 .proj-story {
-  max-width: 66ch;
+  font-size: 1rem;
+  text-wrap: pretty;
 }
 
-.proj-story p {
-  margin: 0;
-}
-
-.proj-story p + p {
-  margin-top: 1rem;
-}
-
-/* The opening line says what was built, set in the display face as the story's lede */
-.proj-story > p:first-child {
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  line-height: 1.45;
-}
-
-/* The outcome closes the story, set off by a short rule in the category's colour */
-.proj-story > .proj-outcome {
-  margin-top: 1.5rem;
+.proj-outcome {
+  margin-bottom: 0;
+  font-weight: 500;
 }
 
 .proj-outcome::before {
@@ -997,116 +1098,192 @@ main:has(#intro:not([hidden])) + .page-grid {
   display: block;
   width: 2.5rem;
   height: 2px;
-  margin-bottom: 1rem;
+  margin: 1.25rem 0 1rem;
   background: var(--kind-fg);
 }
 
-[hidden] {
-  display: none !important;
+/* Keep diagram labels proportional to the surrounding text on wide screens. */
+.proj-body svg {
+  max-height: 22rem;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
 }
 
-/* src/tabs.js focuses a panel (or project category) after a switch so keyboard users land in its content.
-   A panel isn't a control, so it gets no focus ring. */
-[data-panel]:focus,
-[data-subpanel]:focus {
-  outline: none;
+.proj-body text {
+  fill: var(--ink);
 }
 
-/* ---------- Skills ----------
- * A grid of category cards. Each card takes its kind colour (.kind-data, .kind-ai, ...)
- * for its top rule, heading and chips; a card without a kind uses the neutral tag colours.
- * Data engineering comes first and spans two columns, so the main area reads first.
- */
-.skill-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+.proj-body .label,
+.proj-body .points {
+  fill: var(--kind-fg);
+  font-weight: 650;
 }
 
-.skill-group {
-  padding: 1.25rem 1.25rem 1.375rem;
-  border: 1px solid var(--rule);
-  border-top: 3px solid var(--kind-fg, var(--muted));
-  border-radius: 8px;
-  background: var(--card);
+.proj-body .baseline {
+  fill: var(--muted);
 }
 
-.skill-group h3 {
-  color: var(--kind-fg, var(--ink));
-  font-size: 1.25rem;
+.proj-body .tint {
+  fill: var(--kind-bg);
 }
 
-.skill-group .tags > li {
-  background: var(--kind-bg, var(--tag-bg));
-  color: var(--kind-fg, var(--tag-fg));
-  font-size: 0.875rem;
+.proj-body .rule,
+.proj-body .line {
+  stroke: var(--muted);
+  opacity: 0.5;
 }
 
-/* Two columns: the Data card takes a full row, the other six pair up */
-@media (min-width: 40rem) {
-  .skill-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .skill-group:first-child {
-    grid-column: span 2;
-  }
+.proj-body .rule {
+  opacity: 0.25;
 }
 
-/* Three columns: Data and the last card each span two, so every row is full */
-@media (min-width: 56rem) {
-  .skill-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .skill-group:last-child {
-    grid-column: span 2;
-  }
+.proj-body .guide {
+  stroke: var(--kind-fg);
+  stroke-dasharray: 4 4;
+  stroke-width: 1.5;
 }
 
-/* ---------- Narrow screens: case studies stack ---------- */
+.proj-body .highlight {
+  stroke: var(--kind-fg);
+  stroke-width: 2.5;
+}
+
 @media (max-width: 52rem) {
-  .proj {
+  .proj-links {
+    gap: 0.25rem 0.75rem;
+  }
+}
+
+/* ---------- Education details ---------- */
+.education-activities {
+  margin: 0.75rem 0 0;
+  padding-inline-start: 1.1rem;
+  list-style: disc;
+  font-size: 1rem;
+}
+
+.education-activities li + li {
+  margin-top: 0.25rem;
+}
+
+.education-activities li::marker {
+  color: var(--muted);
+}
+
+/* ---------- Skills ---------- */
+.skill-list {
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1rem;
+}
+
+.skill-list > div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.skill-list dt {
+  font-weight: 650;
+}
+
+.skill-list dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 36rem) {
+  .skill-list > div {
     grid-template-columns: 1fr;
-    padding-block: 2.25rem;
   }
+}
 
-  .proj-meta {
-    position: static;
-  }
+/* ---------- Contact footer ---------- */
+.site-footer .band {
+  padding-block: 3rem 4rem;
+  border-top: 1px solid var(--rule);
+}
 
-  /* Same size as in the desktop column, so the diagram doesn't push the title off a phone screen */
-  .proj-visual,
-  .proj-shot {
-    max-width: 16rem;
-  }
+.site-footer h2 {
+  margin-bottom: 0.75rem;
+  font-size: 2rem;
+}
+
+.footer-email,
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.footer-email {
+  font-weight: 600;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  font-size: 0.9375rem;
 }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 40rem) {
-  .nav-inner {
-    padding: 0.5rem 1rem;
-  }
-
-  .nav-links {
-    gap: 0.25rem 1.25rem;
-    font-size: 1.0625rem;
+  .band {
+    padding-block: 2.5rem;
   }
 
   .hero {
-    padding-block: 2.5rem 3rem;
+    padding-block: 1.5rem;
+  }
+
+  .hero-statement {
+    margin-top: 1rem;
   }
 
   .hero-current {
-    margin-top: 1.5rem;
+    margin-top: 1rem;
+    padding-inline: 0.75rem;
   }
 
   .hero-meta {
-    margin-top: 1.5rem;
+    margin-top: 1rem;
+    gap: 0.75rem;
   }
 
   .hero-actions {
-    margin-top: 1.75rem;
+    margin-top: 0.875rem;
+  }
+
+  .icon-links {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 0 1.5rem;
+  }
+
+  .credentials {
+    flex-direction: column;
+    gap: 0;
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+
+  .credentials a {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    text-align: left;
+  }
+
+  .credentials span {
+    text-align: right;
   }
 
   .tl-item {
@@ -1118,18 +1295,30 @@ main:has(#intro:not([hidden])) + .page-grid {
   .tl-head {
     flex-direction: column;
   }
+}
 
-  #projects {
-    --subnav-h: 3rem;
+@media (min-width: 40.0625rem) and (max-height: 48rem) {
+  .hero {
+    padding-block: 1.5rem;
   }
 
-  .proj-nav ul {
-    gap: 1.125rem;
-    font-size: 1rem;
+  .hero-meta {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 25rem) {
+  .proj-links {
+    font-size: 0.875rem;
+    gap: 0.5rem;
   }
 
-  .proj-story > p:first-child {
-    font-size: 1.125rem;
+  .proj-links .button {
+    padding-inline: 0.75rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 12.75vw, 3.25rem);
   }
 }
 
@@ -1137,7 +1326,6 @@ main:has(#intro:not([hidden])) + .page-grid {
 @media print {
   .site-nav,
   .skip-link,
-  .proj-nav,
   .dot-grid {
     display: none;
   }
@@ -1148,13 +1336,13 @@ main:has(#intro:not([hidden])) + .page-grid {
     font-size: 11pt;
   }
 
-  /* Print every tab and category, not only the open one */
-  [data-panel][hidden],
-  [data-subpanel][hidden] {
-    display: block !important;
+  main,
+  .site-footer {
+    margin: 0;
   }
 
-  main a[href^="http"]::after {
+  main a[href^="http"]:not(.proj a)::after,
+  .proj-links a::after {
     content: " (" attr(href) ")";
     font-size: 0.875em;
   }
@@ -1162,9 +1350,5 @@ main:has(#intro:not([hidden])) + .page-grid {
   .tl-item,
   .proj {
     break-inside: avoid;
-  }
-
-  .proj-meta {
-    position: static;
   }
 }

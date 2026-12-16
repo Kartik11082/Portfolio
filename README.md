@@ -10,18 +10,20 @@ A single static, semantic HTML page (`index.html`) with one stylesheet (`src/sty
 
 ## Notable details
 
-- **Tabs:** the page is split into Intro, Experience, Projects and Skills panels, and the nav shows one at a time based on the URL hash (`#intro`, `#experience`, `#projects`, `#skills`). Hero links such as the current-role pill jump straight to an item inside another panel (`#exp-kapi`, `#project-traceline`). Without JavaScript all panels show as one scrolling page.
+- **Navigation** uses native links on one scrolling page. The desktop sidebar tracks the current company or project category. On smaller screens the main links stay at the top, with shortcuts inside Experience and Projects. Direct links such as `#exp-kapi` and `#project-traceline` work even without JavaScript.
+- **Project stories** pair a screenshot or inline SVG with implementation details and an outcome. Each project links to its source and any available demo.
 - **Analytics:** optional, cookie-free [Umami](https://umami.is/). Disabled unless `VITE_UMAMI_WEBSITE_ID` is set (see `.env.example`). Clicks are tracked with `data-umami-event` attributes in the markup.
 
 ## Layout
 
 ```
-index.html                 the whole page: intro, experience (with education), projects, skills
+index.html                 intro, experience, projects, education, skills and contact
 src/styles.css             all styles
-src/main.js                entry point; starts analytics and the tabs
-src/tabs.js                shows one panel at a time from the URL hash
+src/main.js                starts analytics, navigation and the dot pattern
+src/navigation.js          marks the current link as the visitor scrolls
+src/dot-grid.js            responds to pointer movement when motion is allowed
 src/analytics.js           loads Umami when a website ID is set
-src/assets/projects/       project cover illustrations (SVG)
+src/assets/projects/       project screenshots (WebP)
 public/                    resume.pdf and og-image.png, copied as-is into the build
 .github/workflows/deploy.yml   GitHub Pages deploy
 ```
