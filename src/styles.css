@@ -48,7 +48,6 @@
   --serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --wide: 62.5rem;
-  --measure: 40rem;
   --nav-h: 0rem;
   /* Reserve matching margins so the content stays centered on the viewport. */
   --sidebar: clamp(13rem, 50% - var(--wide) / 2, 16.5rem);
@@ -1061,23 +1060,16 @@ main,
   text-wrap: pretty;
 }
 
-.proj-body {
-  display: grid;
-  grid-template-columns: 36% minmax(0, 1fr);
-  gap: 1.25rem clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.proj-featured .proj-body {
-  grid-template-columns: 48% minmax(0, 1fr);
-}
-
 .proj-body figure {
-  margin: 0;
+  margin: 0 0 1.25rem;
 }
 
 .proj-body figure a {
   display: block;
+  overflow: hidden;
+  border-radius: 10px;
   outline: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--kind-bg) 35%, var(--paper));
 }
 
 .proj-body figure a:is(:hover, :focus-visible) {
@@ -1110,9 +1102,9 @@ main,
   background: var(--kind-fg);
 }
 
-/* Diagrams share the category colour. */
+/* Keep diagram labels proportional to the surrounding text on wide screens. */
 .proj-body svg {
-  background: color-mix(in srgb, var(--kind-bg) 35%, var(--paper));
+  max-height: 22rem;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1160,19 +1152,6 @@ main,
 }
 
 @media (max-width: 52rem) {
-  .proj-body,
-  .proj-featured .proj-body {
-    grid-template-columns: 1fr;
-  }
-
-  .proj-body figure {
-    max-width: 30rem;
-  }
-
-  .proj-featured figure {
-    max-width: var(--measure);
-  }
-
   .proj-links {
     gap: 0.25rem 0.75rem;
   }
@@ -1340,11 +1319,6 @@ main,
 
   .hero h1 {
     font-size: clamp(2.5rem, 12.75vw, 3.25rem);
-  }
-
-  /* The wider before/after diagram scales down further on a phone. */
-  .proj-featured svg {
-    font-size: 20px;
   }
 }
 
