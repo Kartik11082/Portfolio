@@ -3,6 +3,35 @@ export function initNavigation() {
   const links = [...document.querySelectorAll(".nav-links a")];
   const targets = links.map((link) => document.querySelector(link.hash));
   const header = document.querySelector(".site-nav");
+  const menu = header.querySelector(".menu-toggle");
+  const phone = window.matchMedia("(max-width: 40rem)");
+
+  function setMenu(open) {
+    menu.setAttribute("aria-expanded", String(open));
+    menu.textContent = open ? "Close" : "Menu";
+  }
+
+  function syncMenu() {
+    menu.hidden = !phone.matches;
+    setMenu(false);
+  }
+
+  syncMenu();
+  phone.addEventListener("change", syncMenu);
+  menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("click", (event) => {
+    if (event.target !== menu && menu.getAttribute("aria-expanded") === "true") setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  header.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+  });
+
   let current;
 
   function update() {
